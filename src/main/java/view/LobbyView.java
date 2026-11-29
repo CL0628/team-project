@@ -2,6 +2,8 @@ package view;
 
 import interface_adapter.lobby.LobbyViewModel;
 import interface_adapter.lobby.LobbyViewModelListener;
+
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import java.awt.*;
@@ -119,6 +121,15 @@ public class LobbyView extends BackgroundPanel
      */
     public void addViewStatsListener(ActionListener listener) {
         playerStatsButton.addActionListener(listener);
+    }
+
+    /**
+     * Registers a listener for the start-game button.
+     *
+     * @param listener handles the request to start a game
+     */
+    public void addStartGameListener(ActionListener listener) {
+        startGameButton.addActionListener(listener);
     }
 
     /**

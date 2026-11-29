@@ -13,8 +13,8 @@ import entity.card.WildDrawFourCard;
  */
 public class DeckFactory {
 
-    private DeckFactory() {
-        // Prevent instantiation.
+    public DeckFactory() {
+        // Factory instances are supplied to use cases by AppBuilder.
     }
 
     public Deck createStandardDeck() {
