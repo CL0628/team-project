@@ -29,6 +29,14 @@ public class Deck {
     }
 
     /**
+     * Draws one card from the Deck.
+     * @return the card from the top of the deck.
+     */
+    public Card drawCard() {
+        return cardPile.remove(cardPile.size() - 1);
+    }
+
+    /**
      * Extracts a specified number of cards from the top of the Deck.
      * @param n number of cards to draw from the Deck
      * @return returns n cards from the Deck

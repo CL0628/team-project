@@ -2,7 +2,10 @@ package app;
 
 import data_access.FilePlayerDataAccessObject;
 import data_access.InMemoryGameDataAccessObject;
+import entity.DeckFactory;
+import entity.GameFactory;
 import entity.PlayerDataFactory;
+import entity.PlayerFactory;
 import interface_adapter.*;
 import interface_adapter.login.*;
 import interface_adapter.signup.*;
@@ -11,6 +14,7 @@ import interface_adapter.declareuno.*;
 import interface_adapter.playcard.*;
 import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
+import interface_adapter.startgame.*;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -18,6 +22,7 @@ import use_case.ingame.*;
 import use_case.playcard.*;
 import use_case.declareUno.*;
 import use_case.drawcard.*;
+import use_case.startgame.*;
 import use_case.viewplayerstats.*;
 
 import view.*;
@@ -47,13 +52,15 @@ public class AppBuilder {
     // One shared storage object, so login, sign up and stats all see the same players
     private final FilePlayerDataAccessObject playerDataAccessObject =
             new FilePlayerDataAccessObject(PLAYER_FILE);
-    private InMemoryGameDataAccessObject gameDataAccessObject = null;
+    private final InMemoryGameDataAccessObject gameDataAccessObject =
+            new InMemoryGameDataAccessObject();
 
     private LoginViewModel loginViewModel;
     private LoginView loginView;
     private SignupViewModel signupViewModel;
     private SignupView signupView;
     private LobbyViewModel lobbyViewModel;
+    private LobbyView lobbyView;
     private InGameView inGameView;
     private InGameViewModel inGameViewModel;
 
@@ -95,8 +102,7 @@ public class AppBuilder {
      */
     public AppBuilder addLobbyView() {
         lobbyViewModel = new LobbyViewModel();
-        final LobbyView lobbyView =
-                new LobbyView(lobbyViewModel);
+        lobbyView = new LobbyView(lobbyViewModel);
 
         lobbyView.addViewStatsListener(event -> {
             viewManagerModel.setState(
@@ -104,10 +110,6 @@ public class AppBuilder {
             viewManagerModel.notifyViewChanged();
         });
 
-        lobbyView.addStartGameListener(event -> {
-            viewManagerModel.setState(InGameViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
         cardPanel.add(lobbyView, LobbyViewModel.VIEW_NAME);
         return this;
     }
@@ -181,6 +183,24 @@ public class AppBuilder {
 
         final PlayCardController playCardController = new PlayCardController(playCardInteractor);
         inGameView.setPlayCardController(playCardController);
+        return this;
+    }
+
+    /**
+     * Wires the Start Game action from the lobby to the start-game use case.
+     *
+     * @return this builder
+     */
+    public AppBuilder addStartGameUseCase() {
+        final StartGameOutputBoundary startGamePresenter = new StartGamePresenter(
+                viewManagerModel, inGameViewModel);
+        final StartGameInputBoundary startGameInteractor = new StartGameInteractor(
+                gameDataAccessObject, startGamePresenter, new DeckFactory(),
+                new PlayerFactory(), new GameFactory());
+        final StartGameController startGameController = new StartGameController(startGameInteractor);
+
+        lobbyView.addStartGameListener(event -> startGameController.execute(
+                lobbyViewModel.getState().getUsername()));
         return this;
     }
 

@@ -21,6 +21,7 @@ public class Main {
                 .addViewPlayerStatsView()
                 .addLoginUseCase()
                 .addSignupUseCase()
+                .addStartGameUseCase()
                 .addPlayCardUseCase()
                 .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
