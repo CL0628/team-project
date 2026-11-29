@@ -17,9 +17,13 @@ public class Main {
                 .addLoginView()
                 .addSignupView()
                 .addLobbyView()
+                .addInGameView()
                 .addViewPlayerStatsView()
                 .addLoginUseCase()
                 .addSignupUseCase()
+                .addPlayCardUseCase()
+                .addPlayCardUseCase()
+                .addDeclareUnoUseCase()
                 .build();
 
         application.pack();

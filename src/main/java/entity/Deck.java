@@ -50,6 +50,15 @@ public class Deck {
     }
 
     /**
+     * Returns the number of cards remaining in the deck.
+     *
+     * @return the current draw-pile size
+     */
+    public int size() {
+        return cardPile.size();
+    }
+
+    /**
      * Deal cards from cardPile to players one by one. Called at the start of a game.
      *
      * @param numCards number of cards dealt for each player

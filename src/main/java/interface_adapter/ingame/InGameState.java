@@ -10,10 +10,11 @@ import java.util.List;
  */
 public class InGameState {
 
-    private String currentPlayerId;
+    private String localPlayerId = ""; // the player using the InGameView: "you"
+    private String activePlayerId = ""; // the player whose turn it currently is.
 
-    private List<Card> currentPlayerHand;
-    private List<PlayerViewModel> otherPlayers;
+    private List<Card> currentPlayerHand = List.of();
+    private List<PlayerViewModel> otherPlayers = List.of();
 
     private Card topDiscardCard;
     private int drawPileCount;
@@ -22,18 +23,26 @@ public class InGameState {
 
     private String statusMessage;
 
-    private boolean declareUnoVisible;
+    private boolean declareUnoVisible; // whether declareUno button is displayed.
     private boolean gameFinished;
     private String winnerId;
 
     // ------- Getter & setter methods -------
 
-    public String getCurrentPlayerId() {
-        return currentPlayerId;
+    public String getLocalPlayerId() {
+        return localPlayerId;
     }
 
-    public void setCurrentPlayerId(String currentPlayerId) {
-        this.currentPlayerId = currentPlayerId;
+    public void setLocalPlayerId(String localPlayerId) {
+        this.localPlayerId = localPlayerId == null ? "" : localPlayerId;
+    }
+
+    public String getActivePlayerId() {
+        return activePlayerId;
+    }
+
+    public void setActivePlayerId(String activePlayerId) {
+        this.activePlayerId = activePlayerId == null ? "" : activePlayerId;
     }
 
     public List<Card> getCurrentPlayerHand() {
@@ -41,7 +50,8 @@ public class InGameState {
     }
 
     public void setCurrentPlayerHand(List<Card> currentPlayerHand) {
-        this.currentPlayerHand = currentPlayerHand;
+        this.currentPlayerHand = currentPlayerHand == null
+                ? List.of() : List.copyOf(currentPlayerHand);
     }
 
     public List<PlayerViewModel> getOtherPlayers() {
@@ -49,7 +59,8 @@ public class InGameState {
     }
 
     public void setOtherPlayers(List<PlayerViewModel> otherPlayers) {
-        this.otherPlayers = otherPlayers;
+        this.otherPlayers = otherPlayers == null
+                ? List.of() : List.copyOf(otherPlayers);
     }
 
     public Card getTopDiscardCard() {

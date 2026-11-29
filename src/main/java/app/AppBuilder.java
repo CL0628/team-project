@@ -1,27 +1,26 @@
 package app;
 
 import data_access.FilePlayerDataAccessObject;
+import data_access.InMemoryGameDataAccessObject;
 import entity.PlayerDataFactory;
-import interface_adapter.ViewManagerModel;
-import interface_adapter.lobby.LobbyViewModel;
-import interface_adapter.login.LoginController;
-import interface_adapter.login.LoginPresenter;
-import interface_adapter.login.LoginViewModel;
-import interface_adapter.signup.SignupController;
-import interface_adapter.signup.SignupPresenter;
-import interface_adapter.signup.SignupViewModel;
-import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
-import use_case.login.LoginInputBoundary;
-import use_case.login.LoginInteractor;
-import use_case.login.LoginOutputBoundary;
-import use_case.signup.SignupInputBoundary;
-import use_case.signup.SignupInteractor;
-import use_case.signup.SignupOutputBoundary;
-import view.LobbyView;
-import view.LoginView;
-import view.SignupView;
-import view.ViewManager;
-import view.ViewPlayerStatsView;
+import interface_adapter.*;
+import interface_adapter.login.*;
+import interface_adapter.signup.*;
+import interface_adapter.viewplayerstats.*;
+import interface_adapter.declareuno.*;
+import interface_adapter.playcard.*;
+import interface_adapter.ingame.*;
+import interface_adapter.lobby.*;
+
+import use_case.login.*;
+import use_case.signup.*;
+import use_case.ingame.*;
+import use_case.playcard.*;
+import use_case.declareUno.*;
+import use_case.drawcard.*;
+import use_case.viewplayerstats.*;
+
+import view.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -48,12 +47,15 @@ public class AppBuilder {
     // One shared storage object, so login, sign up and stats all see the same players
     private final FilePlayerDataAccessObject playerDataAccessObject =
             new FilePlayerDataAccessObject(PLAYER_FILE);
+    private InMemoryGameDataAccessObject gameDataAccessObject = null;
 
     private LoginViewModel loginViewModel;
     private LoginView loginView;
     private SignupViewModel signupViewModel;
     private SignupView signupView;
     private LobbyViewModel lobbyViewModel;
+    private InGameView inGameView;
+    private InGameViewModel inGameViewModel;
 
     /**
      * Creates an empty builder.
@@ -101,6 +103,11 @@ public class AppBuilder {
                     ViewPlayerStatsViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
+
+        lobbyView.addStartGameListener(event -> {
+            viewManagerModel.setState(InGameViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
         cardPanel.add(lobbyView, LobbyViewModel.VIEW_NAME);
         return this;
     }
@@ -127,6 +134,14 @@ public class AppBuilder {
 
         return this;
     }
+
+    public AppBuilder addInGameView() {
+        inGameViewModel = new InGameViewModel();
+        inGameView = new InGameView(inGameViewModel);
+        cardPanel.add(inGameView, InGameViewModel.VIEW_NAME);
+        return this;
+    }
+
     /**
      * Wires the Login use case. Call after the login, sign up and lobby views are added.
      *
@@ -137,7 +152,8 @@ public class AppBuilder {
                 viewManagerModel, loginViewModel, signupViewModel, lobbyViewModel);
         final LoginInputBoundary loginInteractor = new LoginInteractor(
                 playerDataAccessObject, loginPresenter);
-        loginView.setLoginController(new LoginController(loginInteractor));
+        LoginController loginController = new LoginController(loginInteractor);
+        loginView.setLoginController(loginController);
         return this;
     }
 
@@ -151,7 +167,30 @@ public class AppBuilder {
                 viewManagerModel, signupViewModel, loginViewModel);
         final SignupInputBoundary signupInteractor = new SignupInteractor(
                 playerDataAccessObject, signupPresenter, new PlayerDataFactory());
-        signupView.setSignupController(new SignupController(signupInteractor));
+        SignupController signupController = new SignupController(signupInteractor);
+        signupView.setSignupController(signupController);
+        return this;
+    }
+
+    public AppBuilder addPlayCardUseCase() {
+        final PlayCardOutputBoundary playCardOutputBoundary = new PlayCardPresenter(
+                viewManagerModel, inGameViewModel);
+
+        final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
+                gameDataAccessObject, playCardOutputBoundary);
+
+        final PlayCardController playCardController = new PlayCardController(playCardInteractor);
+        inGameView.setPlayCardController(playCardController);
+        return this;
+    }
+
+    public AppBuilder addDeclareUnoUseCase() {
+        // TODO: implement this method.
+        return this;
+    }
+
+    public AppBuilder addDrawCardUseCase() {
+        // TODO: implement this method.
         return this;
     }
 

@@ -2,6 +2,7 @@ package use_case.playcard;
 
 import entity.card.Card;
 import entity.card.CardColor;
+import use_case.ingame.InGameSnapshot;
 
 import java.util.List;
 
@@ -17,10 +18,12 @@ public class PlayCardOutputData {
     private final String effectMessage;
     private final boolean gameFinished;
     private final String winnerId;
+    private final InGameSnapshot inGameSnapshot;
 
     public PlayCardOutputData(Card playedCard, List<Card> updatedHand, String nextPlayerId,
                               CardColor currentColor, String effectMessage,
-                              boolean gameFinished, String winnerId) {
+                              boolean gameFinished, String winnerId,
+                              InGameSnapshot inGameSnapshot) {
         this.playedCard = playedCard;
         this.updatedHand = updatedHand;
         this.nextPlayerId = nextPlayerId;
@@ -28,6 +31,7 @@ public class PlayCardOutputData {
         this.effectMessage = effectMessage;
         this.gameFinished = gameFinished;
         this.winnerId = winnerId;
+        this.inGameSnapshot = inGameSnapshot;
     }
 
     public Card getPlayedCard() {
@@ -56,5 +60,14 @@ public class PlayCardOutputData {
 
     public String getWinnerId() {
         return winnerId;
+    }
+
+    /**
+     * Returns the complete table state after this play, ready for the presenter.
+     *
+     * @return an immutable table snapshot
+     */
+    public InGameSnapshot getInGameSnapshot() {
+        return inGameSnapshot;
     }
 }
