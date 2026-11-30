@@ -15,6 +15,9 @@ import interface_adapter.playcard.*;
 import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
 import interface_adapter.startgame.*;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
+import interface_adapter.completegame.*;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -24,6 +27,7 @@ import use_case.declareUno.*;
 import use_case.drawcard.*;
 import use_case.startgame.*;
 import use_case.viewplayerstats.*;
+import use_case.completegame.*;
 
 import view.*;
 
@@ -63,6 +67,7 @@ public class AppBuilder {
     private LobbyView lobbyView;
     private InGameView inGameView;
     private InGameViewModel inGameViewModel;
+    private CompleteGameController completeGameController;
 
     /**
      * Creates an empty builder.
@@ -133,6 +138,45 @@ public class AppBuilder {
         cardPanel.add(
                 statsView,
                 ViewPlayerStatsViewModel.VIEW_NAME);
+
+        return this;
+    }
+
+    /**
+     * Creates and registers the completion screen using the shared DAOs.
+     */
+    public AppBuilder addCompleteGameView() {
+        final CompleteGameViewModel completeGameViewModel =
+                new CompleteGameViewModel();
+
+        final CompleteGameOutputBoundary completeGamePresenter =
+                new CompleteGamePresenter(
+                        viewManagerModel, completeGameViewModel);
+
+        final CompleteGameInputBoundary completeGameInteractor =
+                new CompleteGameInteractor(
+                        gameDataAccessObject,
+                        playerDataAccessObject,
+                        playerDataAccessObject,
+                        completeGamePresenter);
+
+        completeGameController =
+                new CompleteGameController(completeGameInteractor);
+
+        final CompleteGameView completeGameView =
+                new CompleteGameView(
+                        completeGameViewModel, completeGameController);
+
+        completeGameView.addBackListener(event -> {
+            viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
+        cardPanel.add(
+                completeGameView, CompleteGameViewModel.VIEW_NAME);
+
+        inGameViewModel.addListener(new CompleteGameTrigger(
+                inGameViewModel, completeGameController));
 
         return this;
     }
@@ -217,8 +261,23 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Connects the Draw Card use case to the in-game view.
+     *
+     * @return this builder
+     */
     public AppBuilder addDrawCardUseCase() {
-        // TODO: implement this method.
+        final DrawCardOutputBoundary presenter =
+                new DrawCardPresenter(inGameViewModel);
+
+        final DrawCardInputBoundary interactor =
+                new DrawCardInteractor(gameDataAccessObject, presenter);
+
+        final DrawCardController controller =
+                new DrawCardController(interactor);
+
+        inGameView.setDrawCardController(controller);
+
         return this;
     }
 
