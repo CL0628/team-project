@@ -4,7 +4,7 @@ public final class StartGameInputData {
     private final String playerId;
     // cardsDealt and numBots set with defaults value for now. Can change if we add a page for
     // modifying these parameters.
-    private final int cardsDealt = 5;
+    private final int cardsDealt = 7;
     private final int numBots = 3;
 
     public StartGameInputData(String playerId) {
