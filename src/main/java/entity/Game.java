@@ -168,6 +168,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Card getTopDiscard() {
         return cardPileManager.getTopDiscard();
     }
+
     /**
      * Advances to the next player in the current direction.
      * If a skip is pending, moves two positions and then clears the skip flag.
@@ -180,6 +181,8 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
         if (isFinished()) {
             throw new IllegalStateException(
                     "Cannot advance the turn after the game has finished.");
+        } else {
+            turnManager.advanceTurn();
         }
 
         turnManager.advanceTurn();
