@@ -113,7 +113,7 @@ public final class GameSetupView {
             catch (ParseException exception) {
                 JOptionPane.showMessageDialog(
                         dialog,
-                        "please enter a whole number between 4 and 15.",
+                        "please enter a whole number between 4 and 10.",
                         "Invalid hand size",
                         JOptionPane.ERROR_MESSAGE
                 );
@@ -131,7 +131,7 @@ public final class GameSetupView {
 
     private static JSpinner createCardsSpinner() {
         JSpinner spinner = new JSpinner(
-                new SpinnerNumberModel(7, 4, 15, 1)
+                new SpinnerNumberModel(7, 4, 10, 1)
         );
 
         spinner.setFont(
