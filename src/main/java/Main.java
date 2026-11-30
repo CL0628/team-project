@@ -20,10 +20,10 @@ public class Main {
                 .addInGameView()
                 .addDrawCardUseCase()
                 .addViewPlayerStatsView()
+                .addCompleteGameView()
                 .addLoginUseCase()
                 .addSignupUseCase()
                 .addStartGameUseCase()
-                .addPlayCardUseCase()
                 .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
                 .build();
