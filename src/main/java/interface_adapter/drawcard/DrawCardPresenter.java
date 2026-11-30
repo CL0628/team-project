@@ -38,10 +38,14 @@ public class DrawCardPresenter implements DrawCardOutputBoundary {
         inGameViewModel.notifyStateChanged();
     }
 
+    /**
+     * Displays an error without replacing the table state.
+     *
+     * @param errorMessage the reason the draw failed
+     */
     @Override
     public void prepareFailView(String errorMessage) {
         inGameViewModel.getState().setStatusMessage(errorMessage);
         inGameViewModel.notifyStateChanged();
     }
-
 }
