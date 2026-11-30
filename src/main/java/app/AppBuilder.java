@@ -15,6 +15,8 @@ import interface_adapter.playcard.*;
 import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
 import interface_adapter.startgame.*;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
 import interface_adapter.completegame.*;
 
 import use_case.login.*;
@@ -251,8 +253,23 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Connects the Draw Card use case to the in-game view.
+     *
+     * @return this builder
+     */
     public AppBuilder addDrawCardUseCase() {
-        // TODO: implement this method.
+        final DrawCardOutputBoundary presenter =
+                new DrawCardPresenter(inGameViewModel);
+
+        final DrawCardInputBoundary interactor =
+                new DrawCardInteractor(gameDataAccessObject, presenter);
+
+        final DrawCardController controller =
+                new DrawCardController(interactor);
+
+        inGameView.setDrawCardController(controller);
+
         return this;
     }
 
