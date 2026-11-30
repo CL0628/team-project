@@ -18,3 +18,7 @@ target/
 
 # IntelliJ module files
 *.iml
+.idea/workspace.xml
+
+# Project Files
+players.csv
