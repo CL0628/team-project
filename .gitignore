@@ -17,3 +17,4 @@ target/
 
 # IntelliJ module files
 *.iml
+.idea/workspace.xml
