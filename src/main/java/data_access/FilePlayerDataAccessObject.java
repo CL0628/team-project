@@ -7,6 +7,7 @@ import use_case.signup.SignupDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
 import use_case.completegame.CompleteGamePlayerDataAccessInterface;
+import use_case.logout.LogoutSessionInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -34,7 +35,8 @@ public class FilePlayerDataAccessObject implements
         ViewPlayerStatsDataAccessInterface,
         ViewPlayerStatsSessionInterface,
         CompleteGameSessionInterface,
-        CompleteGamePlayerDataAccessInterface{
+        CompleteGamePlayerDataAccessInterface,
+        LogoutSessionInterface{
 
     private static final String HEADER = "username,password,games_played,game_win,uno_calls_made,achievements";
     private static final int COLUMNS = 6;
@@ -167,5 +169,14 @@ public class FilePlayerDataAccessObject implements
     @Override
     public String getCurrentPlayerId() {
         return currentPlayerId;
+    }
+
+    /**
+     * Clears the current player's login identity.
+     * Saved accounts and statistics are retained.
+     */
+    @Override
+    public void clearCurrentPlayerId() {
+        this.currentPlayerId = null;
     }
 }
