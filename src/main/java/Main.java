@@ -26,6 +26,7 @@ public class Main {
                 .addStartGameUseCase()
                 .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
+                .addLogoutUseCase()
                 .build();
 
         application.pack();

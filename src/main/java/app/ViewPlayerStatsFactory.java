@@ -20,29 +20,44 @@ public final class ViewPlayerStatsFactory {
     }
 
     /**
-     * Creates a statistics screen using the supplied adapters.
+     * Creates a statistics screen with a new view model.
      *
      * @param dataAccess provides stored player statistics
-     * @param session    provides the current player's identity
+     * @param session provides the current player's identity
      * @return the assembled statistics screen
      */
     public static ViewPlayerStatsView create(
             ViewPlayerStatsDataAccessInterface dataAccess,
             ViewPlayerStatsSessionInterface session) {
+        return create(
+                dataAccess,
+                session,
+                new ViewPlayerStatsViewModel());
+    }
 
-        ViewPlayerStatsViewModel viewModel =
-                new ViewPlayerStatsViewModel();
+    /**
+     * Creates a statistics screen using a shared view model.
+     *
+     * @param dataAccess provides stored player statistics
+     * @param session provides the current player's identity
+     * @param viewModel the shared statistics view model
+     * @return the assembled statistics screen
+     */
+    public static ViewPlayerStatsView create(
+            ViewPlayerStatsDataAccessInterface dataAccess,
+            ViewPlayerStatsSessionInterface session,
+            ViewPlayerStatsViewModel viewModel) {
 
-        ViewPlayerStatsPresenter presenter =
+        final ViewPlayerStatsPresenter presenter =
                 new ViewPlayerStatsPresenter(viewModel);
 
-        ViewPlayerStatsInteractor interactor =
+        final ViewPlayerStatsInteractor interactor =
                 new ViewPlayerStatsInteractor(
                         dataAccess,
                         session,
                         presenter);
 
-        ViewPlayerStatsController controller =
+        final ViewPlayerStatsController controller =
                 new ViewPlayerStatsController(interactor);
 
         return new ViewPlayerStatsView(viewModel, controller);
