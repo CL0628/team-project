@@ -420,7 +420,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         final int designX = (int) ((event.getX() - boardOffsetX()) / scale());
         final int designY = (int) ((event.getY() - boardOffsetY()) / scale());
         if (DRAW_PILE_BOUNDS.contains(designX, designY) && drawCardController != null) {
-            drawCardController.execute();
+            drawCardController.execute( inGameViewModel.getState().getLocalPlayerId());
             return;
         }
 
