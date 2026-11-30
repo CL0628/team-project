@@ -120,6 +120,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Main.executor": "Run",
+    "Application.UnoApplication.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
@@ -160,26 +161,20 @@
       <recent name="interface_adapter.ingameview" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.UnoApplication">
+  <component name="RunManager" selected="Application.Main">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="TeamProject" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="UnoApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="interface_adapter.InGameTestView.UnoApplication" />
       <module name="TeamProject" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="interface_adapter.InGameTestView.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ViewPlayerStatsView" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="view.ViewPlayerStatsView" />
-      <module name="TeamProject" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="view.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -236,11 +231,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Main" />
         <item itemvalue="Application.UnoApplication" />
         <item itemvalue="JUnit.PlayCardInteractorTest.successPlayNumberCardTest" />
         <item itemvalue="JUnit.PlayCardInteractorTest" />
         <item itemvalue="JUnit.CardImageProviderTest.loadsImagesForEverySupportedCard" />
-        <item itemvalue="Application.ViewPlayerStatsView" />
       </list>
     </recent_temporary>
   </component>

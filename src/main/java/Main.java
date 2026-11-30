@@ -23,7 +23,6 @@ public class Main {
                 .addSignupUseCase()
                 .addStartGameUseCase()
                 .addPlayCardUseCase()
-                .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
                 .build();
 
