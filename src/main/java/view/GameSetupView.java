@@ -6,13 +6,8 @@ import java.awt.Cursor;
 import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Image;
 import java.awt.Window;
-import java.awt.GridLayout;
-import java.net.URL;
 import java.text.ParseException;
-import java.util.Objects;
 
 import javax.swing.*;
 
@@ -146,13 +141,6 @@ public final class GameSetupView {
                 BorderFactory.createLineBorder(NAVY, 2, true)
         );
 
-        spinner.setFont(
-                new Font(Font.SANS_SERIF, Font.BOLD, 28)
-        );
-        spinner.setBorder(
-                BorderFactory.createLineBorder(NAVY, 2, true)
-        );
-
         JSpinner.NumberEditor editor =
                 (JSpinner.NumberEditor) spinner.getEditor();
 
@@ -192,37 +180,5 @@ public final class GameSetupView {
         button.setCursor(
                 Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return button;
-    }
-
-    private static final class BackgroundPanel extends JPanel {
-
-        private final Image backgroundImage;
-
-        private BackgroundPanel() {
-            URL imageUrl = GameSetupView.class.getResource(
-                    "/backgrounds/Game_setup.png"
-            );
-
-            backgroundImage = new ImageIcon(
-                    Objects.requireNonNull(
-                            imageUrl,
-                            "Missing background: /backgrounds/Game_setup.png"
-                    )
-            ).getImage();
-        }
-
-        @Override
-        protected void paintComponent(Graphics graphics) {
-            super.paintComponent(graphics);
-
-            graphics.drawImage(
-                    backgroundImage,
-                    0,
-                    0,
-                    getWidth(),
-                    getHeight(),
-                    this
-            );
-        }
     }
 }
