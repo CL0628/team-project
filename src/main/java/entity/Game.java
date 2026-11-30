@@ -345,11 +345,34 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      * Draws cards for the current player without advancing the turn.
      *
      * @param count the number of cards to draw
+     * @throws IllegalArgumentException if count is negative
+     * @throws IllegalStateException if the game has finished
+     *         or the draw pile contains too few cards
      */
     public void drawCardsForCurrentPlayer(int count) {
-        // TODO: Draw cards from the deck and give them to the current player.
-        throw new UnsupportedOperationException(
-                "Drawing cards is not implemented yet.");
+        if (count < 0) {
+            throw new IllegalArgumentException(
+                    "Card count cannot be negative.");
+        }
+
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot draw cards after the game has finished.");
+        }
+
+        if (count == 0) {
+            return;
+        }
+
+        final Deck drawPile = getDrawPile();
+
+        if (drawPile.size() < count) {
+            throw new IllegalStateException(
+                    "There are not enough cards to draw.");
+        }
+
+        final List<Card> drawnCards = drawPile.drawCards(count);
+        getCurrentPlayer().takeCards(drawnCards);
     }
 
     /**

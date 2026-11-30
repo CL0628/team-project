@@ -4,11 +4,11 @@ import entity.Game;
 import use_case.completegame.CompleteGameDataAccessInterface;
 import use_case.playcard.PlayCardDataAccessInterface;
 import use_case.startgame.StartGameDataAccessInterface;
+import use_case.drawcard.DrawCardDataAccessInterface;
 
 public class InMemoryGameDataAccessObject
-        implements PlayCardDataAccessInterface,
-        StartGameDataAccessInterface,
-        CompleteGameDataAccessInterface {
+        implements PlayCardDataAccessInterface, StartGameDataAccessInterface, DrawCardDataAccessInterface, 
+        PlayCardDataAccessInterface, StartGameDataAccessInterface, CompleteGameDataAccessInterface {
 
     private Game currentGame;
 

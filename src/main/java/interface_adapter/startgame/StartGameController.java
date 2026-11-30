@@ -22,4 +22,17 @@ public class StartGameController {
     public void execute(String playerId) {
         startGameInteractor.execute(new StartGameInputData(playerId));
     }
+
+    /**
+     * Starts a game with the selected initial hand size.
+     *
+     * @param playerId the human player's ID
+     * @param cardsDealt the initial number of cards per player
+     */
+    public void execute(String playerId, int cardsDealt) {
+        StartGameInputData inputData =
+                new StartGameInputData(playerId, cardsDealt);
+
+        startGameInteractor.execute(inputData);
+    }
 }

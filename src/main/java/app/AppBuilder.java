@@ -15,6 +15,8 @@ import interface_adapter.playcard.*;
 import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
 import interface_adapter.startgame.*;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
 import interface_adapter.completegame.*;
 
 import use_case.login.*;
@@ -241,8 +243,16 @@ public class AppBuilder {
                 new PlayerFactory(), new GameFactory());
         final StartGameController startGameController = new StartGameController(startGameInteractor);
 
-        lobbyView.addStartGameListener(event -> startGameController.execute(
-                lobbyViewModel.getState().getUsername()));
+        lobbyView.addStartGameListener(event -> {
+            Integer cardsDealt = GameSetupView.showDialog(lobbyView);
+
+            if (cardsDealt != null) {
+                startGameController.execute(
+                        lobbyViewModel.getState().getUsername(),
+                        cardsDealt
+                );
+            }
+        });
         return this;
     }
 
@@ -251,8 +261,23 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Connects the Draw Card use case to the in-game view.
+     *
+     * @return this builder
+     */
     public AppBuilder addDrawCardUseCase() {
-        // TODO: implement this method.
+        final DrawCardOutputBoundary presenter =
+                new DrawCardPresenter(inGameViewModel);
+
+        final DrawCardInputBoundary interactor =
+                new DrawCardInteractor(gameDataAccessObject, presenter);
+
+        final DrawCardController controller =
+                new DrawCardController(interactor);
+
+        inGameView.setDrawCardController(controller);
+
         return this;
     }
 
