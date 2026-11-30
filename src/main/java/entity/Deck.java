@@ -17,11 +17,23 @@ public class Deck {
     // and the front of the list represents the bottom of the deck
     private List<Card> cardPile;
 
+    public Deck() {
+        cardPile = new ArrayList<>();
+    }
+
     /**
      * Shuffles the cards in the cardPile.
      */
     public void shuffle() {
         Collections.shuffle(cardPile);
+    }
+
+    /**
+     * Draws one card from the Deck.
+     * @return the card from the top of the deck.
+     */
+    public Card drawCard() {
+        return cardPile.remove(cardPile.size() - 1);
     }
 
     /**
@@ -43,6 +55,15 @@ public class Deck {
      */
     public void addCard(Card card) {
         cardPile.add(card);
+    }
+
+    /**
+     * Returns the number of cards remaining in the deck.
+     *
+     * @return the current draw-pile size
+     */
+    public int size() {
+        return cardPile.size();
     }
 
     /**
