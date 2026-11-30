@@ -45,7 +45,7 @@ public class StartGameInteractor implements StartGameInputBoundary {
             presenter.prepareFailView("A game must have between one and three bots.");
             return;
         }
-        if (inputData.getCardsDealt() < 1) {
+        if (inputData.getCardsDealt() < 4 || inputData.getCardsDealt() > 15) {
             presenter.prepareFailView("Each player must be dealt at least one card.");
             return;
         }

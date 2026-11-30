@@ -8,6 +8,7 @@ import entity.Player;
 import entity.gameSetting;
 import entity.card.CardColor;
 import entity.card.NumberCard;
+import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
 import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
