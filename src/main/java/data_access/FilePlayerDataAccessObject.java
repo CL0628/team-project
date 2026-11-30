@@ -1,10 +1,12 @@
 package data_access;
 
 import entity.playerData;
+import use_case.completegame.CompleteGameSessionInterface;
 import use_case.login.LoginDataAccessInterface;
 import use_case.signup.SignupDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
+import use_case.completegame.CompleteGamePlayerDataAccessInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -26,10 +28,13 @@ import java.util.Map;
  * and achievements (separated by ";"). Text values are URL-encoded so that commas,
  * semicolons or line breaks inside a value can't break the file.</p>
  */
-public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
+public class FilePlayerDataAccessObject implements
+        LoginDataAccessInterface,
         SignupDataAccessInterface,
         ViewPlayerStatsDataAccessInterface,
-        ViewPlayerStatsSessionInterface {
+        ViewPlayerStatsSessionInterface,
+        CompleteGameSessionInterface,
+        CompleteGamePlayerDataAccessInterface{
 
     private static final String HEADER = "username,password,games_played,game_win,uno_calls_made,achievements";
     private static final int COLUMNS = 6;

@@ -10,6 +10,7 @@ import entity.card.CardColor;
 import entity.card.NumberCard;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
+import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
