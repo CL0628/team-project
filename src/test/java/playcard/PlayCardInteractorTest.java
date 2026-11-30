@@ -56,6 +56,14 @@ public class PlayCardInteractorTest {
                                 ((NumberCard) outputData.getPlayedCard()).getColor());
                         assertEquals(1,
                                 ((NumberCard) outputData.getPlayedCard()).getNumber());
+                        assertEquals("alice", outputData.getInGameSnapshot().getLocalPlayerId());
+                        assertEquals("alice", outputData.getInGameSnapshot().getActivePlayerId());
+                        assertEquals(1, outputData.getInGameSnapshot().getLocalPlayerHand().size());
+                        assertEquals(1, outputData.getInGameSnapshot().getOpponents().size());
+                        assertEquals("bob", outputData.getInGameSnapshot()
+                                .getOpponents().get(0).getPlayerId());
+                        assertEquals(0, outputData.getInGameSnapshot().getDrawPileCount());
+                        assertSame(matchingCard, outputData.getInGameSnapshot().getTopDiscardCard());
                     }
 
                     @Override

@@ -2,9 +2,10 @@ package data_access;
 
 import entity.Game;
 import use_case.playcard.PlayCardDataAccessInterface;
+import use_case.startgame.StartGameDataAccessInterface;
 
 public class InMemoryGameDataAccessObject
-        implements PlayCardDataAccessInterface {
+        implements PlayCardDataAccessInterface, StartGameDataAccessInterface {
 
     private Game currentGame;
 
