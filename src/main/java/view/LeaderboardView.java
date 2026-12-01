@@ -41,7 +41,7 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
     private static final Color NAVY = new Color(0x0E3460);
     private static final Color MUTED_NAVY = new Color(0x2B4A73);
 
-    private static final String IMAGE_DIR = "/interface_adapter/leaderboard/";
+    private static final String IMAGE_DIR = "/leaderboard/";
 
     // Layout in design pixels
     private static final int MARGIN = 56;

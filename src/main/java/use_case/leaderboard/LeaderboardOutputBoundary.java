@@ -6,6 +6,11 @@ package use_case.leaderboard;
 public interface LeaderboardOutputBoundary {
 
     /**
+     * Shows that the leaderboard is loading.
+     */
+    void prepareLoadingView();
+
+    /**
      * Shows the loaded leaderboard.
      *
      * @param outputData the ranked players

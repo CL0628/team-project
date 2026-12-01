@@ -25,6 +25,8 @@ public class Main {
                 .addPlayCardUseCase()
                 .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
+                .addLeaderboardView()
+                .addLeaderboardUseCase()
                 .build();
 
         application.pack();

@@ -9,7 +9,7 @@ import java.util.Objects;
  */
 public final class LeaderboardViewModel {
 
-    public static final String VIEW_NAME = "interface_adapter/leaderboard";
+    public static final String VIEW_NAME = "leaderboard";
 
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private LeaderboardState state = LeaderboardState.empty();

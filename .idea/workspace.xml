@@ -5,38 +5,40 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/entity/LeaderboardEntry.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardPresenter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardState.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardViewModel.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardDataAccessInterface.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardInputBoundary.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardInputData.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardInteractor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardOutputBoundary.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardOutputData.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardSessionInterface.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/view/LeaderboardView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/backgrounds/leaderboard-background.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/avatar.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/avatar_small.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/back_button.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/crown.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/list_panel.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/pill_label.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/podium_1st.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/podium_2nd.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/podium_3rd.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/row.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/row_you.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/sparkles.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/icons/trophy.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/data_access/HttpTransport.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/data_access/LocalLeaderboardDataAccessObject.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/data_access/LootLockerLeaderboardDataAccessObject.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entity/LeaderboardRanking.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardDataAccessException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardPlayerDataAccessInterface.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/background.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/players.csv" beforeDir="false" afterPath="$PROJECT_DIR$/players.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/data_access/FilePlayerDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/FilePlayerDataAccessObject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/leaderboard/LeaderboardViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/leaderboard/LeaderboardOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/LeaderboardView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/LeaderboardView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/LobbyView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/LobbyView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/ViewPlayerStatsView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/ViewPlayerStatsView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/avatar_small.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/avatar_small.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/back_button.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/back_button.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/crown.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/crown.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/list_panel.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/list_panel.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/pill_label.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/pill_label.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/podium_1st.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/podium_1st.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/podium_2nd.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/podium_2nd.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/podium_3rd.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/podium_3rd.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/row.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/row.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/row_you.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/row_you.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/sparkles.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/sparkles.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/icons/trophy.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/leaderboard/trophy.png" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,61 +72,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4352780483509797" />
-      <entry key="MS500" value="3.9120811766793744" />
-      <entry key="S2" value="8.025883088522765" />
-      <entry key="S5" value="10.492439532940248" />
-      <entry key="S10" value="11.635638403378945" />
-      <entry key="S30" value="12.517802083634969" />
-      <entry key="S60" value="12.755410209957255" />
-      <entry key="M2" value="12.941280219719635" />
-      <entry key="M5" value="15.694054910607896" />
-      <entry key="M10" value="26.69358355587343" />
-      <entry key="M15" value="45.04908471465303" />
-      <entry key="M30" value="107.91996312768168" />
-      <entry key="H1" value="188.58167851117543" />
-      <entry key="H2" value="255.0176947433333" />
-      <entry key="H4" value="297.9278745380787" />
-      <entry key="D1" value="339.8571931066184" />
-      <entry key="W1" value="347.6775263252869" />
+      <entry key="MS100" value="1.0000767220077222" />
+      <entry key="MS500" value="1.1503086561122722" />
+      <entry key="S2" value="1.6226528753434792" />
+      <entry key="S5" value="1.8273673893250946" />
+      <entry key="S10" value="1.9095973775935673" />
+      <entry key="S30" value="1.968909170845318" />
+      <entry key="S60" value="1.9843431671188552" />
+      <entry key="M2" value="1.99735278897242" />
+      <entry key="M5" value="2.5157390448283543" />
+      <entry key="M10" value="6.975017871151442" />
+      <entry key="M15" value="14.181816460933248" />
+      <entry key="M30" value="39.44991838454139" />
+      <entry key="H1" value="99.52111422943699" />
+      <entry key="H2" value="196.35262253775102" />
+      <entry key="H4" value="291.82517904747294" />
+      <entry key="D1" value="416.2682154793143" />
+      <entry key="W1" value="443.3023359836659" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.854681980669831E-209" />
-      <entry key="S10" value="4.306601886255369E-105" />
-      <entry key="S30" value="1.6269651191053884E-35" />
-      <entry key="S60" value="4.033565567962639E-18" />
-      <entry key="M2" value="2.0083738616011305E-9" />
-      <entry key="M5" value="3.3199980162719147E-4" />
-      <entry key="M10" value="0.018220861714726654" />
-      <entry key="M15" value="0.0692435419350644" />
-      <entry key="M30" value="0.2631416765452866" />
-      <entry key="H1" value="0.5129733682612452" />
-      <entry key="H2" value="0.7162215915910692" />
-      <entry key="H4" value="0.846298760244318" />
-      <entry key="D1" value="0.9725694363395978" />
-      <entry key="W1" value="0.9960344826262062" />
+      <entry key="S5" value="2.1546048059950406E-161" />
+      <entry key="S10" value="4.641782605026065E-81" />
+      <entry key="S30" value="1.700236799765176E-27" />
+      <entry key="S60" value="4.8763789560440776E-14" />
+      <entry key="M2" value="3.2758676771161166E-7" />
+      <entry key="M5" value="0.004728774362076558" />
+      <entry key="M10" value="0.11832877955345267" />
+      <entry key="M15" value="0.3473151491025896" />
+      <entry key="M30" value="1.03388373687826" />
+      <entry key="H1" value="1.8676680750877606" />
+      <entry key="H2" value="2.635205220640745" />
+      <entry key="H4" value="3.208476275820781" />
+      <entry key="D1" value="3.848365841490193" />
+      <entry key="W1" value="3.977779670798439" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3803480443782985" />
-      <entry key="MS500" value="3.866785848436343" />
-      <entry key="S2" value="7.9747007628698325" />
-      <entry key="S5" value="10.458660143379163" />
-      <entry key="S10" value="11.61544639771455" />
-      <entry key="S30" value="12.510199257959009" />
-      <entry key="S60" value="12.751489678299047" />
-      <entry key="M2" value="12.939229217255557" />
-      <entry key="M5" value="15.692285270930336" />
-      <entry key="M10" value="26.69147940461164" />
-      <entry key="M15" value="45.04702140950842" />
-      <entry key="M30" value="107.9183058617126" />
-      <entry key="H1" value="188.58057050760573" />
-      <entry key="H2" value="255.01704236723566" />
-      <entry key="H4" value="297.9275187418093" />
-      <entry key="D1" value="339.85712917701005" />
-      <entry key="W1" value="347.67751707160573" />
+      <entry key="MS100" value="2.309726180956023E-4" />
+      <entry key="MS500" value="0.20459221765501548" />
+      <entry key="S2" value="1.0201628011532238" />
+      <entry key="S5" value="1.5119941748459338" />
+      <entry key="S10" value="1.7358805778433546" />
+      <entry key="S30" value="1.9070184265988526" />
+      <entry key="S60" value="1.9528706566435032" />
+      <entry key="M2" value="1.9814788951264681" />
+      <entry key="M5" value="2.513103370517286" />
+      <entry key="M10" value="7.082941044324383" />
+      <entry key="M15" value="14.514222099809698" />
+      <entry key="M30" value="40.451554747392095" />
+      <entry key="H1" value="101.25501596586275" />
+      <entry key="H2" value="198.6333319959646" />
+      <entry key="H4" value="294.440887385422" />
+      <entry key="D1" value="419.2004435409448" />
+      <entry key="W1" value="446.29255888478383" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -170,13 +172,23 @@
       <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\backgrounds" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources" />
+      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\icons\leaderboard" />
       <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\icons" />
       <recent name="C:\Users\20175\IdeaProjects\team-project\src\main\resources\backgrounds" />
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="submitscore" />
+    </option>
+  </component>
   <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <envs>
+        <env name="LOOTLOCKER_GAME_KEY" value="dev_7c021962603e4690adf1ad77104a4d80" />
+      </envs>
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="TeamProject" />
       <method v="2">

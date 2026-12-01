@@ -16,6 +16,7 @@ public final class LeaderboardPresenter implements LeaderboardOutputBoundary {
     static final int PODIUM_SIZE = 3;
     static final String EMPTY_MESSAGE = "No wins yet. Be the first!";
     static final String UNRANKED = "–";
+    static final String LOADING_MESSAGE = "Loading…";
 
     private final LeaderboardViewModel viewModel;
 
@@ -26,6 +27,11 @@ public final class LeaderboardPresenter implements LeaderboardOutputBoundary {
      */
     public LeaderboardPresenter(LeaderboardViewModel viewModel) {
         this.viewModel = Objects.requireNonNull(viewModel);
+    }
+
+    @Override
+    public void prepareLoadingView() {
+        viewModel.setState(new LeaderboardState(List.of(), List.of(), null, LOADING_MESSAGE));
     }
 
     @Override
