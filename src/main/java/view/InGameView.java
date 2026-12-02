@@ -296,11 +296,9 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         final int spacing = compressedSpacing(cardCount, 64, 720, CARD_WIDTH);
         final int handWidth = CARD_WIDTH + spacing * (cardCount - 1);
         final int startX = (DESIGN_WIDTH - handWidth) / 2;
-        final int raisedCard = cardCount / 2;
         for (int index = 0; index < cardCount; index++) {
-            final int lift = index == raisedCard ? 14 : 0;
             drawCard(g, imageProvider.getImage(hand.get(index)), startX + index * spacing,
-                    486 - lift, 0);
+                    486, 0);
         }
     }
 
@@ -447,8 +445,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         final int handWidth = CARD_WIDTH + spacing * (cardCount - 1);
         final int startX = (DESIGN_WIDTH - handWidth) / 2;
         for (int index = cardCount - 1; index >= 0; index--) {
-            final int lift = index == cardCount / 2 ? 14 : 0;
-            if (new Rectangle(startX + index * spacing, 486 - lift, CARD_WIDTH, CARD_HEIGHT)
+            if (new Rectangle(startX + index * spacing, 486, CARD_WIDTH, CARD_HEIGHT)
                     .contains(designX, designY)) {
                 return index;
             }
