@@ -64,11 +64,55 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
         }
 
         player.declareUno();
+
+        if (game.getPendingUnoPlayer() == player) {
+            game.closeUnoWindow();
+        }
+
         gameDataAccessObject.saveGame(game);
 
         final DeclareUnoOutputData outputData =
                 new DeclareUnoOutputData(createSnapshot(game, player));
         presenter.prepareSuccessView(outputData);
+    }
+
+    @Override
+    public void handleTimeout(UnoTimeoutInputData inputData) {
+        final Game game = gameDataAccessObject.getCurrentGame();
+
+        if (game == null || game.isFinished() || inputData == null) {
+            return;
+        }
+
+        if (!game.getGameId().equals(inputData.getGameId())
+                || game.getUnoWindowId() == null
+                || !game.getUnoWindowId().equals(inputData.getWindowId())) {
+            return;
+        }
+
+        final Player player = game.getPendingUnoPlayer();
+
+        if (player == null
+                || !player.getId().equals(inputData.getPlayerId())) {
+            return;
+        }
+
+        final boolean penaltyApplied;
+
+        try {
+            penaltyApplied = game.applyPendingUnoPenalty();
+        }
+        catch (IllegalStateException exception) {
+            presenter.prepareFailView(exception.getMessage());
+            return;
+        }
+
+        gameDataAccessObject.saveGame(game);
+
+        if (penaltyApplied) {
+            presenter.prepareTimeoutView(
+                    new DeclareUnoOutputData(createSnapshot(game, player)));
+        }
     }
 
     /**

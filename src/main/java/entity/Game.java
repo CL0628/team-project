@@ -39,6 +39,9 @@ public class Game {
     private CardColor currentColor;
     // ID of the winning player; null while no winner has been recorded.
     private String winnerId;
+    private Player pendingUnoPlayer;
+    private String unoWindowId;
+
     /**
      * Creates a game using the supplied players, deck and initial discard.
      * The first player starts the game in the clockwise direction.
@@ -406,4 +409,91 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
         final List<Card> drawnCards = drawPile.drawCards(count);
         getNextPlayer().takeCards(drawnCards);
     }
+
+    /**
+     * Opens a UNO declaration window for a player with one card.
+     *
+     * @param player the player who needs to declare UNO
+     */
+    public void openUnoWindow(Player player) {
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot open a UNO window after the game has finished.");
+        }
+
+        if (!players.contains(player)) {
+            throw new IllegalArgumentException(
+                    "The player is not in this game.");
+        }
+
+        if (player.getHand().size() != 1 || player.hasDeclaredUno()) {
+            throw new IllegalStateException(
+                    "The player does not need to declare UNO.");
+        }
+
+        pendingUnoPlayer = player;
+        unoWindowId = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the player waiting to declare UNO.
+     *
+     * @return the pending player, or null if no window is open
+     */
+    public Player getPendingUnoPlayer() {
+        return pendingUnoPlayer;
+    }
+
+    /**
+     * Returns the current UNO declaration window's ID.
+     *
+     * @return the window ID, or null if no window is open
+     */
+    public String getUnoWindowId() {
+        return unoWindowId;
+    }
+
+    /**
+     * Closes the UNO declaration window.
+     */
+    public void closeUnoWindow() {
+        pendingUnoPlayer = null;
+        unoWindowId = null;
+    }
+
+    /**
+     * Applies a two-card penalty if the pending player has not declared UNO.
+     *
+     * @return true if a penalty was applied, otherwise false
+     */
+    public boolean applyPendingUnoPenalty() {
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot apply a UNO penalty after the game has finished.");
+        }
+
+        if (pendingUnoPlayer == null) {
+            return false;
+        }
+
+        if (pendingUnoPlayer.hasDeclaredUno()
+                || pendingUnoPlayer.getHand().size() != 1) {
+            closeUnoWindow();
+            return false;
+        }
+
+        final Deck drawPile = getDrawPile();
+
+        if (drawPile.size() < 2) {
+            throw new IllegalStateException(
+                    "There are not enough cards to draw.");
+        }
+
+        final List<Card> penaltyCards = drawPile.drawCards(2);
+        pendingUnoPlayer.takeCards(penaltyCards);
+
+        closeUnoWindow();
+        return true;
+    }
+
 }

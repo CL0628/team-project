@@ -2,6 +2,7 @@ package interface_adapter.declareuno;
 
 import use_case.declareUno.DeclareUnoInputBoundary;
 import use_case.declareUno.DeclareUnoInputData;
+import use_case.declareUno.UnoTimeoutInputData;
 
 /**
  * Handles requests to declare UNO from the view.
@@ -28,5 +29,19 @@ public class DeclareUnoController {
             final DeclareUnoInputData inputData =
                     new DeclareUnoInputData(playerId);
             interactor.execute(inputData);
+    }
+
+    /**
+     * Passes an expired UNO timer to the use case.
+     *
+     * @param gameId the game associated with the timer
+     * @param windowId the declaration window associated with the timer
+     * @param playerId the player who needed to declare UNO
+     */
+    public void handleTimeout(
+            String gameId, String windowId, String playerId) {
+        final UnoTimeoutInputData inputData =
+                new UnoTimeoutInputData(gameId, windowId, playerId);
+        interactor.handleTimeout(inputData);
     }
 }

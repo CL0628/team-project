@@ -36,4 +36,13 @@ public class DeclareUnoPresenter implements DeclareUnoOutputBoundary {
         inGameViewModel.getState().setStatusMessage(errorMessage);
         inGameViewModel.notifyStateChanged();
     }
+
+    @Override
+    public void prepareTimeoutView(DeclareUnoOutputData outputData) {
+        inGameViewModel.setState(
+                stateMapper.map(
+                        outputData.getInGameSnapshot(),
+                        "UNO missed! You drew two penalty cards."));
+        inGameViewModel.notifyStateChanged();
+    }
 }

@@ -6,12 +6,17 @@
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/data_access/InMemoryGameDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/data_access/InMemoryGameDataAccessObject.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/entity/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/Game.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameStateMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameStateMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInputBoundary.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/InGameSnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/InGameSnapshot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/InGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/InGameView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

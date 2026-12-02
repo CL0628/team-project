@@ -47,6 +47,12 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
             return;
         }
 
+        if (game.getPendingUnoPlayer() != null) {
+            drawCardPresenter.prepareFailView(
+                    "Please declare UNO or wait for the five-second window to end.");
+            return;
+        }
+
         final Player currentPlayer = game.getCurrentPlayer();
 
         if (!currentPlayer.getId().equals(inputData.getPlayerId())) {

@@ -57,6 +57,10 @@ public class InGameView extends JPanel implements InGameViewModelListener {
     private PlayCardController playCardController;
     private DeclareUnoController declareUnoController;
 
+    private javax.swing.Timer unoTimer;
+    private String timedGameId;
+    private String timedUnoWindowId;
+
     /**
      * Creates the in-game table panel and connects it to its view model.
      *
@@ -163,6 +167,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
                 && canLocalPlayerAct() && declareUnoController != null);
         revalidate();
         repaint();
+        updateUnoTimer(state);
     }
 
     /**
@@ -622,5 +627,59 @@ public class InGameView extends JPanel implements InGameViewModelListener {
     public void setDeclareUnoController(DeclareUnoController declareUnoController) {
         this.declareUnoController = declareUnoController;
         stateChanged();
+    }
+
+    /**
+     * Starts one timer for each UNO declaration window.
+     */
+    private void updateUnoTimer(InGameState state) {
+        final String gameId = state.getGameId();
+        final String windowId = state.getUnoWindowId();
+
+        if (!state.isDeclareUnoVisible()
+                || state.isGameFinished()
+                || gameId == null
+                || windowId == null
+                || declareUnoController == null) {
+            stopUnoTimer();
+            return;
+        }
+
+        // Refreshing the same window must not restart its five seconds.
+        if (gameId.equals(timedGameId)
+                && windowId.equals(timedUnoWindowId)) {
+            return;
+        }
+
+        stopUnoTimer();
+
+        timedGameId = gameId;
+        timedUnoWindowId = windowId;
+        final String playerId = state.getLocalPlayerId();
+
+        unoTimer = new javax.swing.Timer(5000, event -> {
+            if (gameId.equals(timedGameId)
+                    && windowId.equals(timedUnoWindowId)
+                    && declareUnoController != null) {
+                declareUnoController.handleTimeout(
+                        gameId, windowId, playerId);
+            }
+        });
+
+        unoTimer.setRepeats(false);
+        unoTimer.start();
+    }
+
+    /**
+     * Stops the timer and clears its window identifiers.
+     */
+    private void stopUnoTimer() {
+        if (unoTimer != null) {
+            unoTimer.stop();
+            unoTimer = null;
+        }
+
+        timedGameId = null;
+        timedUnoWindowId = null;
     }
 }
