@@ -1,7 +1,32 @@
 package interface_adapter.declareuno;
 
-public class DeclareUnoController {
-    public void execute() {
+import use_case.declareUno.DeclareUnoInputBoundary;
+import use_case.declareUno.DeclareUnoInputData;
 
+/**
+ * Handles requests to declare UNO from the view.
+ */
+public class DeclareUnoController {
+
+    private final DeclareUnoInputBoundary interactor;
+
+    /**
+     * Creates the Declare UNO controller.
+     *
+     * @param interactor the Declare UNO use case
+     */
+    public DeclareUnoController(DeclareUnoInputBoundary interactor) {
+        this.interactor = interactor;
+    }
+
+    /**
+     * Requests a UNO declaration for the given player.
+     *
+     * @param playerId the ID of the player declaring UNO
+     */
+    public void execute(String playerId) {
+            final DeclareUnoInputData inputData =
+                    new DeclareUnoInputData(playerId);
+            interactor.execute(inputData);
     }
 }

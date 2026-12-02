@@ -382,9 +382,28 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      * @param count the number of cards to draw
      */
     public void drawCardsForNextPlayer(int count) {
-        // TODO: Find the next player in the current direction and draw cards.
-        throw new UnsupportedOperationException(
-                "Penalty drawing is not implemented yet.");
-    }
+        if (count < 0) {
+            throw new IllegalArgumentException(
+                    "Card count cannot be negative.");
+        }
 
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot draw cards after the game has finished.");
+        }
+
+        if (count == 0) {
+            return;
+        }
+
+        final Deck drawPile = getDrawPile();
+
+        if (drawPile.size() < count) {
+            throw new IllegalStateException(
+                    "There are not enough cards to draw.");
+        }
+
+        final List<Card> drawnCards = drawPile.drawCards(count);
+        getNextPlayer().takeCards(drawnCards);
+    }
 }

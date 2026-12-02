@@ -13,10 +13,7 @@ import interface_adapter.ingame.PlayerViewModel;
 import interface_adapter.playcard.PlayCardController;
 
 import javax.imageio.ImageIO;
-import javax.swing.JButton;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -51,7 +48,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
 
     private final InGameViewModel inGameViewModel;
     private final CardImageProvider imageProvider = new CardImageProvider();
-    private final JButton declareUnoButton = new JButton("Declare UNO");
+    private final JButton declareUnoButton = new JButton();
     private final BufferedImage tableBackground = loadRequiredImage("/backgrounds/inGame_background.png");
     private final BufferedImage playerAvatar = loadRequiredImage("/player_avatar.png");
     private final BufferedImage cardBack = loadRequiredImage("/cards/card_back.png");
@@ -77,14 +74,24 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         setPreferredSize(new Dimension(DESIGN_WIDTH, DESIGN_HEIGHT));
         setBackground(new Color(246, 241, 229));
 
+        final ImageIcon unoIcon = new ImageIcon(
+                java.util.Objects.requireNonNull(
+                        getClass().getResource("/icons/Declare UNO.jpg")));
+
+        final Image scaledImage = unoIcon.getImage()
+                .getScaledInstance(140, 76, Image.SCALE_SMOOTH);
+
+        declareUnoButton.setIcon(new ImageIcon(scaledImage));
+        declareUnoButton.setBorderPainted(false);
+        declareUnoButton.setContentAreaFilled(false);
+        declareUnoButton.setFocusPainted(false);
         declareUnoButton.setFocusable(false);
-        declareUnoButton.setBackground(new Color(225, 56, 45));
-        declareUnoButton.setForeground(Color.WHITE);
-        declareUnoButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         declareUnoButton.setToolTipText("Declare UNO");
+        declareUnoButton.getAccessibleContext()
+                .setAccessibleName("Declare UNO");
         declareUnoButton.addActionListener(event -> {
             if (canLocalPlayerAct() && declareUnoController != null) {
-                declareUnoController.execute();
+                declareUnoController.execute(inGameViewModel.getState().getLocalPlayerId());
             }
         });
         add(declareUnoButton);
@@ -118,8 +125,10 @@ public class InGameView extends JPanel implements InGameViewModelListener {
      */
     @Override
     public void doLayout() {
-        declareUnoButton.setBounds(boardX(43), boardY(496),
-                Math.max(110, boardLength(140)), Math.max(42, boardLength(41)));
+        declareUnoButton.setBounds( boardX(43),
+                boardY(496),
+                boardLength(140),
+                boardLength(76));
     }
 
     @Override
