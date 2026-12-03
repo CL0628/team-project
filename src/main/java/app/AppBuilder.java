@@ -34,6 +34,11 @@ import view.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -55,6 +60,8 @@ public class AppBuilder {
     private static final String LOOTLOCKER_GAME_KEY_VARIABLE = "LOOTLOCKER_GAME_KEY";
     /** The key of the wins leaderboard in the LootLocker console. */
     private static final String LOOTLOCKER_LEADERBOARD_KEY = "uno_leaderboard";
+    /** File next to players.csv that can hold the key instead (game_key=...). Never commit it. */
+    private static final String LOOTLOCKER_KEY_FILE = "lootlocker.properties";
 
     private final JPanel cardPanel = new JPanel();
     private final CardLayout cardLayout = new CardLayout();
@@ -174,9 +181,8 @@ public class AppBuilder {
     }
 
     /**
-     * Wires the View Leaderboard use case to the lobby's player profile button and the
-     * stats screen's Leaderboard button. Call after the lobby, stats and leaderboard views
-     * are added.
+     * Wires the View Leaderboard use case to the stats screen's Leaderboard button.
+     * Call after the stats and leaderboard views are added.
      *
      * @return this builder
      */
@@ -201,20 +207,47 @@ public class AppBuilder {
     }
 
     /**
-     * Uses the online LootLocker leaderboard when LOOTLOCKER_GAME_KEY is set,
+     * Uses the online LootLocker leaderboard when a game key is found,
      * otherwise ranks the players saved in players.csv.
      */
     private static LeaderboardDataAccessInterface createLeaderboardDataAccess(
             FilePlayerDataAccessObject players) {
-        final String gameKey = System.getenv(LOOTLOCKER_GAME_KEY_VARIABLE);
-        if (gameKey == null || gameKey.isBlank()) {
-            System.out.println("Leaderboard: no LOOTLOCKER_GAME_KEY, using players.csv");
+        final String gameKey = findLootLockerGameKey();
+        if (gameKey == null) {
+            System.out.println("Leaderboard: no LootLocker key found, using players.csv. Looked for "
+                    + LOOTLOCKER_GAME_KEY_VARIABLE + " and " + Path.of(LOOTLOCKER_KEY_FILE).toAbsolutePath());
             return new LocalLeaderboardDataAccessObject(players::getAllPlayers);
         }
         System.out.println("Leaderboard: using LootLocker");
-
         return new LootLockerLeaderboardDataAccessObject(
                 HttpTransport.javaHttpClient(), gameKey, LOOTLOCKER_LEADERBOARD_KEY);
+    }
+
+    /**
+     * Finds the LootLocker game key: first the LOOTLOCKER_GAME_KEY environment variable,
+     * then the game_key line in lootlocker.properties next to players.csv.
+     *
+     * @return the key, or null if neither is set
+     */
+    private static String findLootLockerGameKey() {
+        final String fromEnvironment = System.getenv(LOOTLOCKER_GAME_KEY_VARIABLE);
+        if (fromEnvironment != null && !fromEnvironment.isBlank()) {
+            return fromEnvironment.trim();
+        }
+        final Path keyFile = Path.of(LOOTLOCKER_KEY_FILE);
+        if (!Files.exists(keyFile)) {
+            return null;
+        }
+        final Properties properties = new Properties();
+        try (Reader reader = Files.newBufferedReader(keyFile)) {
+            properties.load(reader);
+        }
+        catch (IOException e) {
+            System.err.println("Leaderboard: couldn't read " + keyFile.toAbsolutePath() + ": " + e.getMessage());
+            return null;
+        }
+        final String fromFile = properties.getProperty("game_key");
+        return fromFile == null || fromFile.isBlank() ? null : fromFile.trim();
     }
 
     /** Reloads the leaderboard, remembers where to go back to, and shows it. */
