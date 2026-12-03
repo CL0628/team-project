@@ -14,8 +14,15 @@ public class WildDrawFourCard extends WildCard implements CardEffect {
      * @param game The current Game that is running.
      */
     @Override
-    public void applyEffect(Game game) {
-        super.applyEffect(game); // ths call to super changes the color of current game
+    public String applyEffect(Game game) {
+        String changeColorMsg = super.applyEffect(game);
+        String nextPlayer = game.getNextPlayer().getId();
+
+        game.drawCardsForNextPlayer(4);
+        game.skipNextPlayer();
+        String drawCardMsg =  nextPlayer + " draws four cards";
+
+        return changeColorMsg + "." + drawCardMsg;
     }
 
     /**

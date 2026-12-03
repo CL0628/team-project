@@ -17,13 +17,16 @@ public class SkipCard extends ColoredCard implements CardEffect {
     }
 
     /**
-     * Apply the effect of the card in a game. Playing this card skips the next player.
+     * Playing this card skips the next player.
      *
      * @param game The current Game that is running.
+     * @return An effect message
      */
     @Override
-    public void applyEffect(Game game) {
-
+    public String applyEffect(Game game) {
+        String player = game.getNextPlayer().getId();
+        game.skipNextPlayer();
+        return "Skipped " + player;
     }
 
     /**

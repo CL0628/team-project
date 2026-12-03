@@ -4,7 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="" />
+    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/CardEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/CardEffect.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/DrawTwoCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/DrawTwoCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/ReverseCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/ReverseCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/SkipCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/SkipCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/WildCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/WildCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/WildDrawFourCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/WildDrawFourCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/view/InGameViewPreview.java" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,61 +53,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000006105216" />
-      <entry key="S5" value="1.000528083976179" />
-      <entry key="S10" value="1.0538910075348848" />
-      <entry key="S30" value="2.6458442200863805" />
-      <entry key="S60" value="6.5818487872822935" />
-      <entry key="M2" value="13.619195615659995" />
-      <entry key="M5" value="30.665107971270245" />
-      <entry key="M10" value="67.23216167253966" />
-      <entry key="M15" value="101.69129230686566" />
-      <entry key="M30" value="189.37957951966638" />
-      <entry key="H1" value="361.99692699037865" />
-      <entry key="H2" value="628.2430322882668" />
-      <entry key="H4" value="894.1630115227128" />
-      <entry key="D1" value="1249.6921353999276" />
-      <entry key="W1" value="1328.2929141411712" />
+      <entry key="MS100" value="1.5684912334953816" />
+      <entry key="MS500" value="2.3844344959243364" />
+      <entry key="S2" value="3.520026354972233" />
+      <entry key="S5" value="4.246291668263724" />
+      <entry key="S10" value="4.588585662132213" />
+      <entry key="S30" value="4.854299451932673" />
+      <entry key="S60" value="4.926018994886169" />
+      <entry key="M2" value="4.9627220965734145" />
+      <entry key="M5" value="5.003364965610864" />
+      <entry key="M10" value="6.867012849931858" />
+      <entry key="M15" value="14.01511055203143" />
+      <entry key="M30" value="53.33282632029739" />
+      <entry key="H1" value="151.32963622617305" />
+      <entry key="H2" value="318.9497937443097" />
+      <entry key="H4" value="525.2817012243263" />
+      <entry key="D1" value="1450.3090473260131" />
+      <entry key="W1" value="2027.5461152840255" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="6.447572614275669E-212" />
-      <entry key="MS500" value="5.779353466222945E-43" />
-      <entry key="S2" value="2.8020089170022232E-11" />
-      <entry key="S5" value="7.671239813761174E-5" />
-      <entry key="S10" value="0.013629913838240169" />
-      <entry key="S30" value="0.638651748410229" />
-      <entry key="S60" value="2.4776936016415436" />
-      <entry key="M2" value="5.846103499526978" />
-      <entry key="M5" value="10.53569184449943" />
-      <entry key="M10" value="13.103600616618868" />
-      <entry key="M15" value="14.206720199609645" />
-      <entry key="M30" value="16.04991697552178" />
-      <entry key="H1" value="19.391880814777423" />
-      <entry key="H2" value="24.124240114682852" />
-      <entry key="H4" value="28.415146951246452" />
-      <entry key="D1" value="33.694295302482615" />
-      <entry key="W1" value="34.8075709767302" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="7.787544478546074E-216" />
+      <entry key="S30" value="1.9847983730502417E-72" />
+      <entry key="S60" value="1.4810065652109677E-36" />
+      <entry key="M2" value="1.6285550094697083E-18" />
+      <entry key="M5" value="1.55796950408263E-7" />
+      <entry key="M10" value="8.095402992155961E-4" />
+      <entry key="M15" value="0.014838025627891521" />
+      <entry key="M30" value="0.3441062255925323" />
+      <entry key="H1" value="2.2383871716213206" />
+      <entry key="H2" value="6.462948941462832" />
+      <entry key="H4" value="12.148037884204685" />
+      <entry key="D1" value="37.10217265843401" />
+      <entry key="W1" value="51.78484724085445" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7527745895340508E-5" />
-      <entry key="MS500" value="0.11187813386599654" />
-      <entry key="S2" value="0.5783440925443329" />
-      <entry key="S5" value="0.8038745655278416" />
-      <entry key="S10" value="0.9620029767611823" />
-      <entry key="S30" value="3.2194966126938533" />
-      <entry key="S60" value="8.98302900681274" />
-      <entry key="M2" value="19.386527346443863" />
-      <entry key="M5" value="41.1461258727289" />
-      <entry key="M10" value="80.301334732899" />
-      <entry key="M15" value="115.87273155884247" />
-      <entry key="M30" value="205.4108012874205" />
-      <entry key="H1" value="381.31710030690454" />
-      <entry key="H2" value="652.11168556593" />
-      <entry key="H4" value="922.0750453590595" />
-      <entry key="D1" value="1282.4949701618837" />
-      <entry key="W1" value="1362.1167720347476" />
+      <entry key="MS100" value="1.5425943363842518" />
+      <entry key="MS500" value="2.3736935956089003" />
+      <entry key="S2" value="3.5140404598279926" />
+      <entry key="S5" value="4.242913979096614" />
+      <entry key="S10" value="4.5866582350233625" />
+      <entry key="S30" value="4.853594545704364" />
+      <entry key="S60" value="4.925658071745149" />
+      <entry key="M2" value="4.962539464305251" />
+      <entry key="M5" value="5.003291399428013" />
+      <entry key="M10" value="6.867774320705838" />
+      <entry key="M15" value="14.029849809846134" />
+      <entry key="M30" value="53.676266689168614" />
+      <entry key="H1" value="153.56609547299914" />
+      <entry key="H2" value="325.40985075137837" />
+      <entry key="H4" value="537.4115570497867" />
+      <entry key="D1" value="1486.9092021468373" />
+      <entry key="W1" value="2078.4247857939254" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -115,15 +125,18 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.InGameViewPreview.executor": "Run",
     "Application.Main.executor": "Run",
     "Application.UnoApplication.executor": "Run",
+    "JUnit.CardEffectTest.executor": "Run",
+    "JUnit.CardEffectTest.wildDrawFourChangesColorAndMakesNextPlayerDrawFourCardsAndSkip.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "game__setup__view",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -159,7 +172,20 @@
       <recent name="interface_adapter.ingameview" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager" selected="JUnit.CardEffectTest">
+    <configuration name="InGameViewPreview" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="view.InGameViewPreview" />
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="view.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="TeamProject" />
@@ -180,48 +206,32 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CardImageProviderTest.loadsImagesForEverySupportedCard" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CardEffectTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="TeamProject" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="interface_adapter.ingame.*" />
+          <option name="PATTERN" value="entities.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="interface_adapter.inGameView" />
-      <option name="MAIN_CLASS_NAME" value="interface_adapter.inGameView.CardImageProviderTest" />
-      <option name="METHOD_NAME" value="loadsImagesForEverySupportedCard" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PlayCardInteractorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="TeamProject" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="playcard.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="playcard" />
-      <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
+      <option name="PACKAGE_NAME" value="entities" />
+      <option name="MAIN_CLASS_NAME" value="entities.CardEffectTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="PlayCardInteractorTest.successPlayNumberCardTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CardEffectTest.wildDrawFourChangesColorAndMakesNextPlayerDrawFourCardsAndSkip" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="TeamProject" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="playcard.*" />
+          <option name="PATTERN" value="entities.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="playcard" />
-      <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
-      <option name="METHOD_NAME" value="successPlayNumberCardTest" />
+      <option name="PACKAGE_NAME" value="entities" />
+      <option name="MAIN_CLASS_NAME" value="entities.CardEffectTest" />
+      <option name="METHOD_NAME" value="wildDrawFourChangesColorAndMakesNextPlayerDrawFourCardsAndSkip" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -229,11 +239,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.CardEffectTest" />
+        <item itemvalue="Application.InGameViewPreview" />
+        <item itemvalue="JUnit.CardEffectTest.wildDrawFourChangesColorAndMakesNextPlayerDrawFourCardsAndSkip" />
         <item itemvalue="Application.Main" />
         <item itemvalue="Application.UnoApplication" />
-        <item itemvalue="JUnit.PlayCardInteractorTest.successPlayNumberCardTest" />
-        <item itemvalue="JUnit.PlayCardInteractorTest" />
-        <item itemvalue="JUnit.CardImageProviderTest.loadsImagesForEverySupportedCard" />
       </list>
     </recent_temporary>
   </component>
