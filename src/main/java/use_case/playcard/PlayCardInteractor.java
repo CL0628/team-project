@@ -85,7 +85,9 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
                 effectMessage = "_____ chose the Color ____";
             }
 
-            game.checkForWinner();  // update for winner
+            if (!game.isFinished()) {
+                game.advanceTurn();
+            }
 
             if (!game.isFinished()
                     && currentPlayer.getHand().size() == 1

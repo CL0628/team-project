@@ -18,6 +18,8 @@ import interface_adapter.startgame.*;
 import interface_adapter.drawcard.DrawCardController;
 import interface_adapter.drawcard.DrawCardPresenter;
 import interface_adapter.completegame.*;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -28,6 +30,9 @@ import use_case.drawcard.*;
 import use_case.startgame.*;
 import use_case.viewplayerstats.*;
 import use_case.completegame.*;
+import use_case.logout.LogoutInputBoundary;
+import use_case.logout.LogoutInteractor;
+import use_case.logout.LogoutOutputBoundary;
 
 import view.*;
 
@@ -68,6 +73,8 @@ public class AppBuilder {
     private InGameView inGameView;
     private InGameViewModel inGameViewModel;
     private CompleteGameController completeGameController;
+    private ViewPlayerStatsViewModel statsViewModel;
+    private CompleteGameViewModel completeGameViewModel;
 
     /**
      * Creates an empty builder.
@@ -125,10 +132,14 @@ public class AppBuilder {
      * @return this builder
      */
     public AppBuilder addViewPlayerStatsView() {
+
+        statsViewModel = new ViewPlayerStatsViewModel();
+
         final ViewPlayerStatsView statsView =
                 ViewPlayerStatsFactory.create(
                         playerDataAccessObject,
-                        playerDataAccessObject);
+                        playerDataAccessObject,
+                        statsViewModel);
 
         statsView.addBackListener(event -> {
             viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
@@ -146,8 +157,7 @@ public class AppBuilder {
      * Creates and registers the completion screen using the shared DAOs.
      */
     public AppBuilder addCompleteGameView() {
-        final CompleteGameViewModel completeGameViewModel =
-                new CompleteGameViewModel();
+        completeGameViewModel = new CompleteGameViewModel();
 
         final CompleteGameOutputBoundary completeGamePresenter =
                 new CompleteGamePresenter(
@@ -305,5 +315,35 @@ public class AppBuilder {
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
         return application;
+    }
+
+    /**
+     * Connects the lobby's username button to the Logout use case.
+     * Call after the login, lobby, statistics and completion views
+     * have been created.
+     *
+     * @return this builder
+     */
+    public AppBuilder addLogoutUseCase() {
+        final LogoutOutputBoundary presenter =
+                new LogoutPresenter(
+                        viewManagerModel,
+                        loginViewModel,
+                        lobbyViewModel,
+                        statsViewModel,
+                        completeGameViewModel);
+
+        final LogoutInputBoundary interactor =
+                new LogoutInteractor(
+                        playerDataAccessObject,
+                        presenter);
+
+        final LogoutController controller =
+                new LogoutController(interactor);
+
+        lobbyView.addLogoutListener(
+                event -> controller.execute());
+
+        return this;
     }
 }
