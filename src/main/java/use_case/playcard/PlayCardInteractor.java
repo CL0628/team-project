@@ -33,6 +33,12 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
             return;
         }
 
+        if (game.getPendingUnoPlayer() != null) {
+            playCardPresenter.prepareFailView(
+                    "Please declare UNO or wait for the five-second window to end.");
+            return;
+        }
+
         Player currentPlayer = game.getCurrentPlayer();
         List<Card> hand = currentPlayer.getHand();
         if (selectedCardIndex < 0 || selectedCardIndex >= hand.size()) {
@@ -79,7 +85,15 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
                 effectMessage = "_____ chose the Color ____";
             }
 
-            game.checkForWinner();  // update for winner
+            if (!game.isFinished()) {
+                game.advanceTurn();
+            }
+
+            if (!game.isFinished()
+                    && currentPlayer.getHand().size() == 1
+                    && !currentPlayer.hasDeclaredUno()) {
+                game.openUnoWindow(currentPlayer);
+            }
 
             final List<Card> updatedHandCopy = new ArrayList<>(currentPlayer.getHand());
             final boolean gameFinished = game.isFinished();
@@ -112,6 +126,6 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
                 localPlayer.getHand(), opponents, game.getTopDiscard(), game.getDrawPile().size(),
                 game.getDirection(), localPlayer.getHand().size() == 1
                         && !localPlayer.hasDeclaredUno() && !game.isFinished(),
-                game.isFinished(), game.getWinnerId());
+                game.isFinished(), game.getWinnerId(), game.getGameId(), game.getUnoWindowId());
     }
 }

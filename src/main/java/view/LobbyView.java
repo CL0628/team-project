@@ -22,6 +22,7 @@ public class LobbyView extends BackgroundPanel
     private final JButton playerStatsButton = new JButton("Personal Stats");
     private final LobbyViewModel lobbyViewModel;
 
+
     /**
      * Creates the Lobby and registers it as a listener to its view model.
      *
@@ -49,7 +50,7 @@ public class LobbyView extends BackgroundPanel
         personalInformationButton.setCursor(
                 Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
         );
-        personalInformationButton.setToolTipText("View personal information");
+        personalInformationButton.setToolTipText("Click to log out");
         personalPanel.add(personalInformationButton);
 
         playerStatsButton.setIcon(new ImageIcon(
@@ -133,14 +134,28 @@ public class LobbyView extends BackgroundPanel
     }
 
     /**
-     * Updates the displayed username from the current lobby state.
+     * Registers a logout action for the username button.
+     *
+     * @param listener handles the logout request
+     */
+    public void addLogoutListener(ActionListener listener) {
+        personalInformationButton.addActionListener(listener);
+    }
+
+    /**
+     * Updates the username button and its logout hint.
      */
     @Override
     public void stateChanged() {
+        final String username =
+                lobbyViewModel.getState().getUsername();
+
         personalInformationButton.setText(
-                lobbyViewModel.getState().getUsername()
-        );
+                username.isBlank()
+                        ? ""
+                        : username + "  (Click to log out)");
     }
+
 
     /**
      * Gets the start game button.

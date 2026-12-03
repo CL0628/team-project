@@ -13,6 +13,9 @@ public class InGameState {
     private String localPlayerId = ""; // the player using the InGameView: "you"
     private String activePlayerId = ""; // the player whose turn it currently is.
 
+    private String gameId;
+    private String unoWindowId;
+
     private List<Card> currentPlayerHand = List.of();
     private List<PlayerViewModel> otherPlayers = List.of();
 
@@ -26,6 +29,7 @@ public class InGameState {
     private boolean declareUnoVisible; // whether declareUno button is displayed.
     private boolean gameFinished;
     private String winnerId;
+
 
     // ------- Getter & setter methods -------
 
@@ -43,6 +47,22 @@ public class InGameState {
 
     public void setActivePlayerId(String activePlayerId) {
         this.activePlayerId = activePlayerId == null ? "" : activePlayerId;
+    }
+
+    public String getGameId() {
+        return gameId;
+    }
+
+    public void setGameId(String gameId) {
+        this.gameId = gameId;
+    }
+
+    public String getUnoWindowId() {
+        return unoWindowId;
+    }
+
+    public void setUnoWindowId(String unoWindowId) {
+        this.unoWindowId = unoWindowId;
     }
 
     public List<Card> getCurrentPlayerHand() {

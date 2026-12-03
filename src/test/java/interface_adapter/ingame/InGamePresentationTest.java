@@ -8,7 +8,9 @@ import entity.Player;
 import entity.gameSetting;
 import entity.card.CardColor;
 import entity.card.NumberCard;
+import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
+import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
@@ -40,7 +42,7 @@ class InGamePresentationTest {
                 new NumberCard(CardColor.RED, 4), snapshot.getLocalPlayerHand(), "bot",
                 CardColor.RED, "Card played.", false, null, snapshot);
 
-        new PlayCardPresenter(viewModel).prepareSuccessView(output);
+        new PlayCardPresenter(new ViewManagerModel(), viewModel).prepareSuccessView(output);
 
         final InGameState state = viewModel.getState();
         assertEquals("alice", state.getLocalPlayerId());
@@ -63,7 +65,7 @@ class InGamePresentationTest {
         state.setCurrentPlayerHand(List.of(new NumberCard(CardColor.BLUE, 6)));
         viewModel.setState(state);
 
-        new PlayCardPresenter(viewModel).prepareFailView("That card cannot be played.");
+        new PlayCardPresenter(new ViewManagerModel(), viewModel).prepareFailView("That card cannot be played.");
 
         assertEquals("alice", viewModel.getState().getLocalPlayerId());
         assertEquals(1, viewModel.getState().getCurrentPlayerHand().size());
@@ -93,7 +95,7 @@ class InGamePresentationTest {
 
         final InGameViewModel viewModel = new InGameViewModel();
         final PlayCardInteractor interactor = new PlayCardInteractor(gameDataAccess,
-                new PlayCardPresenter(viewModel));
+                new PlayCardPresenter(new ViewManagerModel(), viewModel));
 
         interactor.execute(new PlayCardInputData("Alice", 0));
 

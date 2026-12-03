@@ -118,7 +118,6 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         panel.add(new JLabel(name));
         panel.add(valueLabel);
     }
-
     /**
      * Registers the action for returning to the lobby.
      *
