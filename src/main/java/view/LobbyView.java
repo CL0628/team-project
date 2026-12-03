@@ -114,7 +114,7 @@ public class LobbyView extends BackgroundPanel
 
         stateChanged();
     }
-    
+
     /**
      * Registeres a listener for the player statistics button.
      *
