@@ -1,13 +1,12 @@
 package data_access;
 
 import entity.playerData;
-import use_case.completegame.CompleteGameSessionInterface;
+import use_case.leaderboard.LeaderboardPlayerDataAccessInterface;
+import use_case.leaderboard.LeaderboardSessionInterface;
 import use_case.login.LoginDataAccessInterface;
 import use_case.signup.SignupDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
-import use_case.completegame.CompleteGamePlayerDataAccessInterface;
-import use_case.logout.LogoutSessionInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -29,14 +28,12 @@ import java.util.Map;
  * and achievements (separated by ";"). Text values are URL-encoded so that commas,
  * semicolons or line breaks inside a value can't break the file.</p>
  */
-public class FilePlayerDataAccessObject implements
-        LoginDataAccessInterface,
+public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
         SignupDataAccessInterface,
         ViewPlayerStatsDataAccessInterface,
         ViewPlayerStatsSessionInterface,
-        CompleteGameSessionInterface,
-        CompleteGamePlayerDataAccessInterface,
-        LogoutSessionInterface{
+        LeaderboardPlayerDataAccessInterface,
+        LeaderboardSessionInterface {
 
     private static final String HEADER = "username,password,games_played,game_win,uno_calls_made,achievements";
     private static final int COLUMNS = 6;
@@ -161,6 +158,15 @@ public class FilePlayerDataAccessObject implements
         return players.get(username);
     }
 
+    /**
+     * Returns every saved player, in the order they appear in the file.
+     *
+     * @return all players
+     */
+    public List<playerData> getAllPlayers() {
+        return new ArrayList<>(players.values());
+    }
+
     @Override
     public void setCurrentPlayerId(String username) {
         this.currentPlayerId = username;
@@ -169,14 +175,5 @@ public class FilePlayerDataAccessObject implements
     @Override
     public String getCurrentPlayerId() {
         return currentPlayerId;
-    }
-
-    /**
-     * Clears the current player's login identity.
-     * Saved accounts and statistics are retained.
-     */
-    @Override
-    public void clearCurrentPlayerId() {
-        this.currentPlayerId = null;
     }
 }
