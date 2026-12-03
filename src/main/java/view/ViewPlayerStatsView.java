@@ -21,6 +21,9 @@ public final class ViewPlayerStatsView extends BackgroundPanel
     private final RoundedButton backButton =
             new RoundedButton("Back to Lobby", 180, 44);
 
+    private final RoundedButton leaderboardButton =
+            new RoundedButton("Leaderboard", 180, 44);
+
     private final ViewPlayerStatsViewModel viewModel;
 
     // Display text prepared by the presenter.
@@ -88,10 +91,12 @@ public final class ViewPlayerStatsView extends BackgroundPanel
                 event -> controller.execute());
 
         backButton.setEnabled(false);
+        leaderboardButton.setEnabled(false);
 
-        JPanel buttons = new JPanel(new GridLayout(1, 2, 12, 0));
+        JPanel buttons = new JPanel(new GridLayout(1, 3, 12, 0));
         buttons.setOpaque(false);
         buttons.add(refreshButton);
+        buttons.add(leaderboardButton);
         buttons.add(backButton);
 
         JPanel actions = new JPanel(new BorderLayout(0, 12));
@@ -122,6 +127,17 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         backButton.addActionListener(
                 Objects.requireNonNull(listener));
         backButton.setEnabled(true);
+    }
+
+    /**
+     * Registers the action for opening the leaderboard.
+     *
+     * @param listener handles the leaderboard navigation request
+     */
+    public void addLeaderboardListener(ActionListener listener) {
+        leaderboardButton.addActionListener(
+                Objects.requireNonNull(listener));
+        leaderboardButton.setEnabled(true);
     }
 
     /**
