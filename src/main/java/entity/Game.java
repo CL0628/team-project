@@ -39,6 +39,9 @@ public class Game {
     private CardColor currentColor;
     // ID of the winning player; null while no winner has been recorded.
     private String winnerId;
+    private Player pendingUnoPlayer;
+    private String unoWindowId;
+
     /**
      * Creates a game using the supplied players, deck and initial discard.
      * The first player starts the game in the clockwise direction.
@@ -168,31 +171,48 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Card getTopDiscard() {
         return cardPileManager.getTopDiscard();
     }
-
     /**
      * Advances to the next player in the current direction.
      * If a skip is pending, moves two positions and then clears the skip flag.
      *
      * <p>This method does not choose or play a card for the next player.
      *
-     * @throws IllegalStateException if a player has already won
+     * @throws IllegalStateException if a winner has already been recorded
      */
     public void advanceTurn() {
         if (isFinished()) {
             throw new IllegalStateException(
                     "Cannot advance the turn after the game has finished.");
         }
+
         turnManager.advanceTurn();
     }
 
     /**
-     * Determines whether the game has finished and records the winner.
+     * Records the current player as the winner if their hand is empty.
+     * An already recorded winner is left unchanged.
      *
-     * <p>The first player found with an empty hand wins. Once recorded, a
-     * winner is never replaced. This method is intended to be called only
-     * after the initial hands have been dealt.
+     * <p>Call after a completed card play and its effects, before advancing
+     * the turn. Initial hands must already have been dealt.
      *
-     * @return true if a player has won, otherwise false
+     * @throws NullPointerException if the winning player's ID is null
+     */
+    public void checkForWinner() {
+        if (isFinished()) {
+            return;
+        }
+        Player currentPlayer = getCurrentPlayer();
+        if (currentPlayer.getHand().isEmpty()) {
+            winnerId = Objects.requireNonNull(
+                    currentPlayer.getId(),
+                    "Winner ID cannot be null.");
+        }
+    }
+
+    /**
+     * Returns whether a winner has been recorded.
+     *
+     * @return true if a winner has been recorded, otherwise false
      */
     public boolean isFinished() {
         if (winnerId != null) {
@@ -376,9 +396,115 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      * @param count the number of cards to draw
      */
     public void drawCardsForNextPlayer(int count) {
-        // TODO: Find the next player in the current direction and draw cards.
-        throw new UnsupportedOperationException(
-                "Penalty drawing is not implemented yet.");
+        if (count < 0) {
+            throw new IllegalArgumentException(
+                    "Card count cannot be negative.");
+        }
+
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot draw cards after the game has finished.");
+        }
+
+        if (count == 0) {
+            return;
+        }
+
+        final Deck drawPile = getDrawPile();
+
+        if (drawPile.size() < count) {
+            throw new IllegalStateException(
+                    "There are not enough cards to draw.");
+        }
+
+        final List<Card> drawnCards = drawPile.drawCards(count);
+        getNextPlayer().takeCards(drawnCards);
+    }
+
+    /**
+     * Opens a UNO declaration window for a player with one card.
+     *
+     * @param player the player who needs to declare UNO
+     */
+    public void openUnoWindow(Player player) {
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot open a UNO window after the game has finished.");
+        }
+
+        if (!players.contains(player)) {
+            throw new IllegalArgumentException(
+                    "The player is not in this game.");
+        }
+
+        if (player.getHand().size() != 1 || player.hasDeclaredUno()) {
+            throw new IllegalStateException(
+                    "The player does not need to declare UNO.");
+        }
+
+        pendingUnoPlayer = player;
+        unoWindowId = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the player waiting to declare UNO.
+     *
+     * @return the pending player, or null if no window is open
+     */
+    public Player getPendingUnoPlayer() {
+        return pendingUnoPlayer;
+    }
+
+    /**
+     * Returns the current UNO declaration window's ID.
+     *
+     * @return the window ID, or null if no window is open
+     */
+    public String getUnoWindowId() {
+        return unoWindowId;
+    }
+
+    /**
+     * Closes the UNO declaration window.
+     */
+    public void closeUnoWindow() {
+        pendingUnoPlayer = null;
+        unoWindowId = null;
+    }
+
+    /**
+     * Applies a two-card penalty if the pending player has not declared UNO.
+     *
+     * @return true if a penalty was applied, otherwise false
+     */
+    public boolean applyPendingUnoPenalty() {
+        if (isFinished()) {
+            throw new IllegalStateException(
+                    "Cannot apply a UNO penalty after the game has finished.");
+        }
+
+        if (pendingUnoPlayer == null) {
+            return false;
+        }
+
+        if (pendingUnoPlayer.hasDeclaredUno()
+                || pendingUnoPlayer.getHand().size() != 1) {
+            closeUnoWindow();
+            return false;
+        }
+
+        final Deck drawPile = getDrawPile();
+
+        if (drawPile.size() < 2) {
+            throw new IllegalStateException(
+                    "There are not enough cards to draw.");
+        }
+
+        final List<Card> penaltyCards = drawPile.drawCards(2);
+        pendingUnoPlayer.takeCards(penaltyCards);
+
+        closeUnoWindow();
+        return true;
     }
 
 }

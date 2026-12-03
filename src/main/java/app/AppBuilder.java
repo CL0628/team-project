@@ -267,7 +267,18 @@ public class AppBuilder {
     }
 
     public AppBuilder addDeclareUnoUseCase() {
-        // TODO: implement this method.
+
+        final DeclareUnoOutputBoundary presenter =
+                new DeclareUnoPresenter(inGameViewModel);
+
+        final DeclareUnoInputBoundary interactor =
+                new DeclareUnoInteractor(gameDataAccessObject, presenter);
+
+        final DeclareUnoController controller =
+                new DeclareUnoController(interactor);
+
+        inGameView.setDeclareUnoController(controller);
+
         return this;
     }
 
