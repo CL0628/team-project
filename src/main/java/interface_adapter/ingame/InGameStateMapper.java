@@ -19,6 +19,8 @@ public final class InGameStateMapper {
         }
 
         final InGameState state = new InGameState();
+        state.setGameId(snapshot.getGameId());
+        state.setUnoWindowId(snapshot.getUnoWindowId());
         state.setLocalPlayerId(snapshot.getLocalPlayerId());
         state.setActivePlayerId(snapshot.getActivePlayerId());
         state.setCurrentPlayerHand(snapshot.getLocalPlayerHand());

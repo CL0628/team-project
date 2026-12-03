@@ -15,6 +15,8 @@ import java.util.Objects;
 public final class InGameSnapshot {
     private final String localPlayerId;
     private final String activePlayerId;
+    private final String gameId;
+    private final String unoWindowId;
     private final List<Card> localPlayerHand;
     private final List<PlayerSnapshot> opponents;
     private final Card topDiscardCard;
@@ -28,7 +30,7 @@ public final class InGameSnapshot {
                           List<Card> localPlayerHand, List<PlayerSnapshot> opponents,
                           Card topDiscardCard, int drawPileCount,
                           Direction currentDirection, boolean declareUnoVisible,
-                          boolean gameFinished, String winnerId) {
+                          boolean gameFinished, String winnerId, String gameId, String unoWindowId) {
         this.localPlayerId = Objects.requireNonNull(localPlayerId, "localPlayerId must not be null");
         this.activePlayerId = Objects.requireNonNull(activePlayerId, "activePlayerId must not be null");
         this.localPlayerHand = List.copyOf(Objects.requireNonNull(localPlayerHand, "localPlayerHand must not be null"));
@@ -42,6 +44,26 @@ public final class InGameSnapshot {
         this.declareUnoVisible = declareUnoVisible;
         this.gameFinished = gameFinished;
         this.winnerId = winnerId;
+        this.gameId = gameId;
+        this.unoWindowId = unoWindowId;
+    }
+
+    public InGameSnapshot(
+            String localPlayerId,
+            String activePlayerId,
+            List<Card> localPlayerHand,
+            List<PlayerSnapshot> opponents,
+            Card topDiscardCard,
+            int drawPileCount,
+            Direction currentDirection,
+            boolean declareUnoVisible,
+            boolean gameFinished,
+            String winnerId) {
+
+        this(localPlayerId, activePlayerId, localPlayerHand,
+                opponents, topDiscardCard, drawPileCount,
+                currentDirection, declareUnoVisible,
+                gameFinished, winnerId, null, null);
     }
 
     public String getLocalPlayerId() { return localPlayerId; }
@@ -54,4 +76,11 @@ public final class InGameSnapshot {
     public boolean isDeclareUnoVisible() { return declareUnoVisible; }
     public boolean isGameFinished() { return gameFinished; }
     public String getWinnerId() { return winnerId; }
+    public String getGameId() {
+        return gameId;
+    }
+
+    public String getUnoWindowId() {
+        return unoWindowId;
+    }
 }

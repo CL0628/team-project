@@ -18,4 +18,11 @@ public interface DeclareUnoOutputBoundary {
      * @param errorMessage the reason the declaration failed
      */
     void prepareFailView(String errorMessage);
+
+    /**
+     * Presents the result of a missed UNO declaration.
+     *
+     * @param outputData the game state after the penalty
+     */
+    void prepareTimeoutView(DeclareUnoOutputData outputData);
 }
