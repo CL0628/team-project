@@ -4,6 +4,7 @@ import entity.Game;
 import entity.Player;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
+import use_case.botturns.BotTurnsInputBoundary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,7 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
 
     private final DeclareUnoDataAccessInterface gameDataAccessObject;
     private final DeclareUnoOutputBoundary presenter;
+    private final BotTurnsInputBoundary botTurns;
 
     /**
      * Creates the Declare UNO interactor.
@@ -24,9 +26,11 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
      */
     public DeclareUnoInteractor(
             DeclareUnoDataAccessInterface gameDataAccessObject,
-            DeclareUnoOutputBoundary presenter) {
+            DeclareUnoOutputBoundary presenter,
+            BotTurnsInputBoundary botTurns ) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.presenter = presenter;
+        this.botTurns = botTurns;
     }
 
     @Override
@@ -44,7 +48,10 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
             return;
         }
 
-        final Player player = game.getCurrentPlayer();
+        final Player pendingPlayer = game.getPendingUnoPlayer();
+        final Player player = pendingPlayer != null
+                ? pendingPlayer
+                : game.getCurrentPlayer();
 
         if (inputData == null
                 || !player.getId().equals(inputData.getPlayerID())) {
@@ -69,6 +76,8 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
             game.closeUnoWindow();
         }
 
+        botTurns.execute(game);
+        botTurns.execute(game);
         gameDataAccessObject.saveGame(game);
 
         final DeclareUnoOutputData outputData =
@@ -107,6 +116,7 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
             return;
         }
 
+        botTurns.execute(game);
         gameDataAccessObject.saveGame(game);
 
         if (penaltyApplied) {

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
+import use_case.botturns.BotTurnsInputBoundary;
 
 /**
  * Handles requests to draw one card and end the player's turn.
@@ -14,6 +15,7 @@ import use_case.ingame.PlayerSnapshot;
 public class DrawCardInteractor implements DrawCardInputBoundary {
     private final DrawCardDataAccessInterface gameDataAccessObject;
     private final DrawCardOutputBoundary drawCardPresenter;
+    private final BotTurnsInputBoundary botTurns;
 
     /**
      * Creates the Draw Card interactor.
@@ -23,9 +25,11 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
      */
     public DrawCardInteractor(
             DrawCardDataAccessInterface gameDataAccessObject,
-            DrawCardOutputBoundary drawCardPresenter) {
+            DrawCardOutputBoundary drawCardPresenter,
+            BotTurnsInputBoundary botTurns ) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.drawCardPresenter = drawCardPresenter;
+        this.botTurns = botTurns;
     }
 
     /**
@@ -61,7 +65,11 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
         }
 
         try {
-            game.drawCardsForCurrentPlayer(1);
+            final int pendingCount = game.getPendingDrawFourCount();
+            final int drawCount = pendingCount > 0 ? pendingCount : 1;
+
+            game.drawCardsForCurrentPlayer(drawCount);
+            game.clearPendingDrawFour();
         }
         catch (IllegalStateException exception) {
             drawCardPresenter.prepareFailView(exception.getMessage());
@@ -69,6 +77,7 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
         }
 
         game.advanceTurn();
+        botTurns.execute(game);
         gameDataAccessObject.saveGame(game);
 
         final List<Card> updatedHand = currentPlayer.getHand();

@@ -41,6 +41,7 @@ public class Game {
     private String winnerId;
     private Player pendingUnoPlayer;
     private String unoWindowId;
+    private int pendingDrawFourCount = 0;
 
     /**
      * Creates a game using the supplied players, deck and initial discard.
@@ -238,6 +239,18 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
         return winnerId;
     }
 
+    public int getPendingDrawFourCount() {
+        return pendingDrawFourCount;
+    }
+
+    public void stackDrawFour() {
+        pendingDrawFourCount += 4;
+    }
+
+    public void clearPendingDrawFour() {
+        pendingDrawFourCount = 0;
+    }
+
     /**
      * Marks one player to be skipped on the next call to advanceTurn().
      * The current player is not changed immediately. Repeated calls before
@@ -329,6 +342,10 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      */
     public boolean canPlayCard(Card card) {
         Objects.requireNonNull(card, "Card cannot be null.");
+
+        if (pendingDrawFourCount > 0) {
+            return card instanceof WildDrawFourCard;
+        }
 
         Card topCard = getTopDiscard();
 
