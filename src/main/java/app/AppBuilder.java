@@ -33,6 +33,9 @@ import use_case.completegame.*;
 import use_case.logout.LogoutInputBoundary;
 import use_case.logout.LogoutInteractor;
 import use_case.logout.LogoutOutputBoundary;
+import use_case.ingame.CardPlayService;
+import use_case.botturns.BotTurnsInputBoundary;
+import use_case.botturns.BotTurnsInteractor;
 
 import view.*;
 
@@ -63,6 +66,12 @@ public class AppBuilder {
             new FilePlayerDataAccessObject(PLAYER_FILE);
     private final InMemoryGameDataAccessObject gameDataAccessObject =
             new InMemoryGameDataAccessObject();
+
+    private final CardPlayService cardPlayService =
+            new CardPlayService();
+
+    private final BotTurnsInputBoundary botTurns =
+            new BotTurnsInteractor(cardPlayService);
 
     private LoginViewModel loginViewModel;
     private LoginView loginView;
@@ -233,7 +242,7 @@ public class AppBuilder {
                 viewManagerModel, inGameViewModel);
 
         final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
-                gameDataAccessObject, playCardOutputBoundary);
+                gameDataAccessObject, playCardOutputBoundary, cardPlayService, botTurns);
 
         final PlayCardController playCardController = new PlayCardController(playCardInteractor);
         inGameView.setPlayCardController(playCardController);
@@ -272,7 +281,7 @@ public class AppBuilder {
                 new DeclareUnoPresenter(inGameViewModel);
 
         final DeclareUnoInputBoundary interactor =
-                new DeclareUnoInteractor(gameDataAccessObject, presenter);
+                new DeclareUnoInteractor(gameDataAccessObject, presenter, botTurns);
 
         final DeclareUnoController controller =
                 new DeclareUnoController(interactor);
@@ -292,7 +301,7 @@ public class AppBuilder {
                 new DrawCardPresenter(inGameViewModel);
 
         final DrawCardInputBoundary interactor =
-                new DrawCardInteractor(gameDataAccessObject, presenter);
+                new DrawCardInteractor(gameDataAccessObject, presenter, botTurns);
 
         final DrawCardController controller =
                 new DrawCardController(interactor);

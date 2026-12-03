@@ -5,6 +5,8 @@ import entity.Player;
 import entity.card.*;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
+import use_case.ingame.CardPlayService;
+import use_case.botturns.BotTurnsInputBoundary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +15,17 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
 
     private final PlayCardDataAccessInterface gameDataAccessObject;
     private final PlayCardOutputBoundary playCardPresenter;
+    private final CardPlayService cardPlayService;
+    private final BotTurnsInputBoundary botTurns;
 
     public PlayCardInteractor(PlayCardDataAccessInterface gameDataAccessObject,
-                              PlayCardOutputBoundary playCardOutputBoundary) {
+                              PlayCardOutputBoundary playCardOutputBoundary,
+                              CardPlayService cardPlayService,
+                              BotTurnsInputBoundary botTurns ) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.playCardPresenter = playCardOutputBoundary;
+        this.cardPlayService = cardPlayService;
+        this.botTurns = botTurns;
     }
 
 
@@ -55,45 +63,20 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
             return;
         } else {  // player succesfully plays the card
             // player discards their card from hand
-            final Card discardedCard = currentPlayer.playCard(selectedCardIndex);
-            game.addToDiscardPile(discardedCard); // goes to discard pile
+            final Card discardedCard = selectedCard;
 
             // output data arguments
-            final String nexplayerID = game.getNextPlayer().getId();
-            String effectMessage = null;
-
-            // Applies card affect to game if any. Currently uses a bunch of different if statements.
-            // TODO: This should be replaced by some better design latter... Use CardEffect Interface Instead.
-            if (discardedCard instanceof SkipCard) {
-                game.skipNextPlayer();
-                effectMessage = "Skipped ____ ";
-            } else if (discardedCard instanceof ReverseCard) {
-                game.reverseDirection();
-                effectMessage = "Reverse direction";
-            }
-            if (discardedCard instanceof DrawTwoCard) {
-                game.drawCardsForNextPlayer(2);
-                effectMessage = "____ has to draw two cards";
-            }
-            if (discardedCard instanceof WildDrawFourCard) {
-                game.drawCardsForNextPlayer(4);
-                game.changeColor(chosenColor);
-                effectMessage = "____ chose the Color ____, and ____ has to draw four";
-            }
-            if (discardedCard instanceof WildCard) {
-                game.changeColor(chosenColor);
-                effectMessage = "_____ chose the Color ____";
-            }
-
-            if (!game.isFinished()) {
-                game.advanceTurn();
-            }
+            final String effectMessage = cardPlayService.play(
+                    game, selectedCardIndex, chosenColor);
 
             if (!game.isFinished()
                     && currentPlayer.getHand().size() == 1
                     && !currentPlayer.hasDeclaredUno()) {
                 game.openUnoWindow(currentPlayer);
             }
+
+            botTurns.execute(game);
+            final String nexplayerID = game.getCurrentPlayer().getId();
 
             final List<Card> updatedHandCopy = new ArrayList<>(currentPlayer.getHand());
             final boolean gameFinished = game.isFinished();
