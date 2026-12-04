@@ -23,7 +23,7 @@ public class PlayerFactory {
     public List<BotPlayer> createBots(int botNumber) {
         List<BotPlayer> botPlayers = new ArrayList<BotPlayer>();
         for (int i = 0; i < botNumber; i++) {
-            botPlayers.add(new BotPlayer("Bot " + botNumber, List.of()));
+            botPlayers.add(new BotPlayer("Bot " + (i + 1), List.of()));
         }
         return botPlayers;
     }
