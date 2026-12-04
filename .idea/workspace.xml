@@ -6,11 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +47,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000006105216" />
-      <entry key="S5" value="1.000528083976179" />
-      <entry key="S10" value="1.0538910075348848" />
-      <entry key="S30" value="2.6458442200863805" />
-      <entry key="S60" value="6.5818487872822935" />
-      <entry key="M2" value="13.619195615659995" />
-      <entry key="M5" value="30.665107971270245" />
-      <entry key="M10" value="67.23216167253966" />
-      <entry key="M15" value="101.69129230686566" />
-      <entry key="M30" value="189.37957951966638" />
-      <entry key="H1" value="361.99692699037865" />
-      <entry key="H2" value="628.2430322882668" />
-      <entry key="H4" value="894.1630115227128" />
-      <entry key="D1" value="1249.6921353999276" />
-      <entry key="W1" value="1328.2929141411712" />
+      <entry key="MS100" value="1.8962440107718415" />
+      <entry key="MS500" value="4.455022005206429" />
+      <entry key="S2" value="7.5143089551194535" />
+      <entry key="S5" value="8.842720684706023" />
+      <entry key="S10" value="9.389472667544087" />
+      <entry key="S30" value="9.788898282495115" />
+      <entry key="S60" value="9.89516752698246" />
+      <entry key="M2" value="10.166622596946874" />
+      <entry key="M5" value="15.939530853193139" />
+      <entry key="M10" value="39.53070966674258" />
+      <entry key="M15" value="68.76064653925029" />
+      <entry key="M30" value="154.12737175690637" />
+      <entry key="H1" value="325.9230639307875" />
+      <entry key="H2" value="597.2758719737985" />
+      <entry key="H4" value="875.3544466379559" />
+      <entry key="D1" value="1255.1780303657906" />
+      <entry key="W1" value="1340.1491723453757" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="6.447572614275669E-212" />
-      <entry key="MS500" value="5.779353466222945E-43" />
-      <entry key="S2" value="2.8020089170022232E-11" />
-      <entry key="S5" value="7.671239813761174E-5" />
-      <entry key="S10" value="0.013629913838240169" />
-      <entry key="S30" value="0.638651748410229" />
-      <entry key="S60" value="2.4776936016415436" />
-      <entry key="M2" value="5.846103499526978" />
-      <entry key="M5" value="10.53569184449943" />
-      <entry key="M10" value="13.103600616618868" />
-      <entry key="M15" value="14.206720199609645" />
-      <entry key="M30" value="16.04991697552178" />
-      <entry key="H1" value="19.391880814777423" />
-      <entry key="H2" value="24.124240114682852" />
-      <entry key="H4" value="28.415146951246452" />
-      <entry key="D1" value="33.694295302482615" />
-      <entry key="W1" value="34.8075709767302" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.703363773259422E-124" />
+      <entry key="S5" value="5.411483068692784E-50" />
+      <entry key="S10" value="3.620082621757848E-25" />
+      <entry key="S30" value="1.90548658758621E-8" />
+      <entry key="S60" value="4.279750927091045E-4" />
+      <entry key="M2" value="0.07683373537842507" />
+      <entry key="M5" value="1.862675656032723" />
+      <entry key="M10" value="5.509697271430472" />
+      <entry key="M15" value="7.973553027877398" />
+      <entry key="M30" value="12.024078974138527" />
+      <entry key="H1" value="16.784540184916068" />
+      <entry key="H2" value="22.44390387135522" />
+      <entry key="H4" value="27.407680636548303" />
+      <entry key="D1" value="33.492181872906606" />
+      <entry key="W1" value="34.777666675448096" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7527745895340508E-5" />
-      <entry key="MS500" value="0.11187813386599654" />
-      <entry key="S2" value="0.5783440925443329" />
-      <entry key="S5" value="0.8038745655278416" />
-      <entry key="S10" value="0.9620029767611823" />
-      <entry key="S30" value="3.2194966126938533" />
-      <entry key="S60" value="8.98302900681274" />
-      <entry key="M2" value="19.386527346443863" />
-      <entry key="M5" value="41.1461258727289" />
-      <entry key="M10" value="80.301334732899" />
-      <entry key="M15" value="115.87273155884247" />
-      <entry key="M30" value="205.4108012874205" />
-      <entry key="H1" value="381.31710030690454" />
-      <entry key="H2" value="652.11168556593" />
-      <entry key="H4" value="922.0750453590595" />
-      <entry key="D1" value="1282.4949701618837" />
-      <entry key="W1" value="1362.1167720347476" />
+      <entry key="MS100" value="1.8397552804046728" />
+      <entry key="MS500" value="4.419755478550327" />
+      <entry key="S2" value="7.488647905338356" />
+      <entry key="S5" value="8.828727547699847" />
+      <entry key="S10" value="9.381666678248802" />
+      <entry key="S30" value="9.786094886424772" />
+      <entry key="S60" value="9.894153904979861" />
+      <entry key="M2" value="10.241698996455119" />
+      <entry key="M5" value="17.79224449727442" />
+      <entry key="M10" value="45.02577897020406" />
+      <entry key="M15" value="76.71990757529126" />
+      <entry key="M30" value="166.13739234567035" />
+      <entry key="H1" value="342.6455114797575" />
+      <entry key="H2" value="619.4819781268691" />
+      <entry key="H4" value="902.2768454491932" />
+      <entry key="D1" value="1287.7840979541043" />
+      <entry key="W1" value="1373.9439709167125" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -120,33 +117,33 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Application.UnoApplication.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "BotTurns",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "configurable.group.tools",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.UnoApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;BotTurns&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.tools&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno" />

@@ -10,6 +10,8 @@ import entity.GameFactory;
 import entity.PlayerDataFactory;
 import entity.PlayerFactory;
 import interface_adapter.*;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
 import interface_adapter.login.*;
 import interface_adapter.signup.*;
 import interface_adapter.viewplayerstats.*;
@@ -19,6 +21,9 @@ import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
 import interface_adapter.leaderboard.*;
 import interface_adapter.startgame.*;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
+import interface_adapter.completegame.CompleteGameViewModel;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -86,7 +91,9 @@ public class AppBuilder {
 
     private final BotTurnsInputBoundary botTurns =
             new BotTurnsInteractor(cardPlayService);
-
+    private ViewPlayerStatsViewModel statsViewModel;
+    private CompleteGameViewModel completeGameViewModel =
+            new CompleteGameViewModel();
     private LoginViewModel loginViewModel;
     private LoginView loginView;
     private SignupViewModel signupViewModel;
@@ -100,6 +107,7 @@ public class AppBuilder {
     private LeaderboardView leaderboardView;
     /** The screen the leaderboard's back button returns to (the one that opened it). */
     private String leaderboardReturnView = LobbyViewModel.VIEW_NAME;
+
 
     /**
      * Creates an empty builder.
@@ -157,10 +165,12 @@ public class AppBuilder {
      * @return this builder
      */
     public AppBuilder addViewPlayerStatsView() {
+        statsViewModel = new ViewPlayerStatsViewModel();
         statsView =
                 ViewPlayerStatsFactory.create(
                         playerDataAccessObject,
-                        playerDataAccessObject);
+                        playerDataAccessObject,
+                        statsViewModel);
 
         statsView.addBackListener(event -> {
             viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
@@ -382,5 +392,29 @@ public class AppBuilder {
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
         return application;
+    }
+
+    /**
+     * Connects the lobby's logout action to the Logout use case.
+     *
+     * @return this builder
+     */
+    public AppBuilder addLogoutUseCase() {
+        final LogoutOutputBoundary presenter =
+                new LogoutPresenter(
+                        viewManagerModel,
+                        loginViewModel,
+                        lobbyViewModel,
+                        statsViewModel,
+                        completeGameViewModel);
+
+        final LogoutInputBoundary interactor =
+                new LogoutInteractor(playerDataAccessObject, presenter);
+
+        final LogoutController controller =
+                new LogoutController(interactor);
+
+        lobbyView.addLogoutListener(event -> controller.execute());
+        return this;
     }
 }
