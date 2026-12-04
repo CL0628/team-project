@@ -12,6 +12,9 @@ import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
 import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
+import use_case.botturns.BotTurnsInputBoundary;
+import use_case.botturns.BotTurnsInteractor;
+import use_case.ingame.CardPlayService;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
 import use_case.playcard.PlayCardInputData;
@@ -94,8 +97,10 @@ class InGamePresentationTest {
         gameDataAccess.saveGame(game);
 
         final InGameViewModel viewModel = new InGameViewModel();
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
         final PlayCardInteractor interactor = new PlayCardInteractor(gameDataAccess,
-                new PlayCardPresenter(new ViewManagerModel(), viewModel));
+                new PlayCardPresenter(new ViewManagerModel(), viewModel), cardPlayService, botTurns);
 
         interactor.execute(new PlayCardInputData("Alice", 0));
 

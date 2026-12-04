@@ -76,8 +76,6 @@ public class CardPlayService {
             effectMessage = "Chose " + chosenColor + ".";
         }
 
-        game.checkForWinner();
-
         if (!game.isFinished()) {
             game.advanceTurn();
         }

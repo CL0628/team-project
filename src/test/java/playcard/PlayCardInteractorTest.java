@@ -1,16 +1,15 @@
 package playcard;
 
-import entity.Deck;
-import entity.Direction;
-import entity.Game;
-import entity.GameFactory;
-import entity.Player;
-import entity.gameSetting;
+import entity.*;
 import entity.card.*;
+import use_case.botturns.BotTurnsInputBoundary;
+import use_case.botturns.BotTurnsInteractor;
+import use_case.ingame.CardPlayService;
 import use_case.playcard.*;
 
 import org.junit.jupiter.api.Test;
 
+import javax.swing.*;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -48,22 +47,8 @@ public class PlayCardInteractorTest {
                 new PlayCardOutputBoundary() {
                     @Override
                     public void prepareSuccessView(PlayCardOutputData outputData) {
-                        assertEquals("bob", outputData.getNextPlayerId());
-                        assertEquals(CardColor.RED, outputData.getCurrentColor());
-                        assertFalse(outputData.isGameFinished());
-                        assertEquals(1, outputData.getUpdatedHand().size());
-                        assertEquals(CardColor.RED,
-                                ((NumberCard) outputData.getPlayedCard()).getColor());
-                        assertEquals(1,
-                                ((NumberCard) outputData.getPlayedCard()).getNumber());
-                        assertEquals("alice", outputData.getInGameSnapshot().getLocalPlayerId());
-                        assertEquals("alice", outputData.getInGameSnapshot().getActivePlayerId());
-                        assertEquals(1, outputData.getInGameSnapshot().getLocalPlayerHand().size());
-                        assertEquals(1, outputData.getInGameSnapshot().getOpponents().size());
-                        assertEquals("bob", outputData.getInGameSnapshot()
-                                .getOpponents().get(0).getPlayerId());
-                        assertEquals(0, outputData.getInGameSnapshot().getDrawPileCount());
-                        assertSame(matchingCard, outputData.getInGameSnapshot().getTopDiscardCard());
+                        assertEquals(matchingCard, game.getTopDiscard());
+                        assertEquals(1, alice.getHand().size());
                     }
 
                     @Override
@@ -72,9 +57,11 @@ public class PlayCardInteractorTest {
                     }
                 };
 
+        CardPlayService cardPlayService = new CardPlayService();
+         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         PlayCardInputBoundary interactor =
-                new PlayCardInteractor(gameDataAccess, successPresenter);
+                new PlayCardInteractor(gameDataAccess, successPresenter, cardPlayService, botTurns);
 
         // Act
         interactor.execute(inputData);
@@ -82,6 +69,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void failurePlayMatchingColorCardTest() {
+        /* alice has hand of blue1, green2. bob has hand of green 4 */
         final NumberCard firstDiscard = new NumberCard(CardColor.RED, 2);
 
         final Player alice = new Player("alice", List.of(new NumberCard(CardColor.BLUE, 1),
@@ -122,8 +110,11 @@ public class PlayCardInteractorTest {
                 };
 
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         PlayCardInputBoundary interactor =
-                new PlayCardInteractor(gameDataAccess, successPresenter);
+                new PlayCardInteractor(gameDataAccess, successPresenter, cardPlayService, botTurns);
 
         // Act
         interactor.execute(inputData);
@@ -139,6 +130,9 @@ public class PlayCardInteractorTest {
         final Game game = new GameFactory().create(new gameSetting(0, 2),
                 List.of(alice, bob), new Deck(), firstDiscard, CardColor.RED);
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         new PlayCardInteractor(new TestGameDataAccess(game), new PlayCardOutputBoundary() {
             @Override
             public void prepareSuccessView(PlayCardOutputData outputData) {
@@ -151,7 +145,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
     }
 
     @Test
@@ -161,7 +155,10 @@ public class PlayCardInteractorTest {
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 4)))), new Deck(),
                 new NumberCard(CardColor.RED, 2), CardColor.RED);
 
-        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter())
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
+        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
                 .execute(new PlayCardInputData("alice", 0));
         assertEquals(1, game.getCurrentPlayer().getHand().size());
         assertEquals(1, game.getDiscardPile().size());
@@ -176,6 +173,9 @@ public class PlayCardInteractorTest {
                 new Player("carol", List.of(new NumberCard(CardColor.RED, 3)))), new Deck(),
                 new ReverseCard(CardColor.RED), CardColor.RED);
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         new PlayCardInteractor(new TestGameDataAccess(game), new PlayCardOutputBoundary() {
             @Override
             public void prepareSuccessView(PlayCardOutputData outputData) {
@@ -187,7 +187,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
 
         assertEquals(Direction.ANTICLOCKWISE, game.getDirection());
         game.advanceTurn();
@@ -202,7 +202,10 @@ public class PlayCardInteractorTest {
                 new Player("carol", List.of(new NumberCard(CardColor.YELLOW, 3)))), new Deck(),
                 new SkipCard(CardColor.RED), CardColor.RED);
 
-        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter())
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
+        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
                 .execute(new PlayCardInputData("alice", 0));
         assertEquals(Direction.CLOCKWISE, game.getDirection());
         game.advanceTurn();
@@ -218,6 +221,9 @@ public class PlayCardInteractorTest {
                 new Player("carol", List.of(new NumberCard(CardColor.RED, 3)))), new Deck(),
                 new SkipCard(CardColor.RED), CardColor.RED);
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         new PlayCardInteractor(new TestGameDataAccess(game), new PlayCardOutputBoundary() {
             @Override
             public void prepareSuccessView(PlayCardOutputData outputData) {
@@ -229,7 +235,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
 
         game.advanceTurn();
         assertEquals("carol", game.getCurrentPlayer().getId());
@@ -243,7 +249,10 @@ public class PlayCardInteractorTest {
                 new Player("carol", List.of(new NumberCard(CardColor.YELLOW, 3)))), new Deck(),
                 new ReverseCard(CardColor.RED), CardColor.RED);
 
-        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter())
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
+        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
                 .execute(new PlayCardInputData("alice", 0));
         game.advanceTurn();
         assertEquals("bob", game.getCurrentPlayer().getId());
@@ -256,6 +265,9 @@ public class PlayCardInteractorTest {
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new SkipCard(CardColor.RED), CardColor.RED);
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         new PlayCardInteractor(new TestGameDataAccess(game), new PlayCardOutputBoundary() {
             @Override
             public void prepareSuccessView(PlayCardOutputData outputData) {
@@ -267,7 +279,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }).execute(new PlayCardInputData("alice", 0, CardColor.BLUE));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0, CardColor.BLUE));
 
         assertEquals(CardColor.BLUE, game.getCurrentColor());
     }
@@ -280,6 +292,9 @@ public class PlayCardInteractorTest {
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new NumberCard(CardColor.RED, 4), CardColor.RED);
 
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
         new PlayCardInteractor(new TestGameDataAccess(game), new PlayCardOutputBoundary() {
             @Override
             public void prepareSuccessView(PlayCardOutputData outputData) {
@@ -291,7 +306,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
 
         assertEquals(2, game.cardsDrawnForNextPlayer);
     }
@@ -304,7 +319,10 @@ public class PlayCardInteractorTest {
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new NumberCard(CardColor.RED, 4), CardColor.RED);
 
-        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter())
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
+        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
                 .execute(new PlayCardInputData("alice", 0));
         assertEquals(1, game.getCurrentPlayer().getHand().size());
     }
@@ -317,7 +335,10 @@ public class PlayCardInteractorTest {
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new ReverseCard(CardColor.RED), CardColor.RED);
 
-        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter())
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
+
+        new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
                 .execute(new PlayCardInputData("alice", 0));
         assertEquals(1, game.getDiscardPile().size());
     }

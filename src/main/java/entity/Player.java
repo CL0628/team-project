@@ -1,7 +1,6 @@
 package entity;
 
 import entity.card.Card;
-
 import java.util.ArrayList;
 import java.util.List;
 

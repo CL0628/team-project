@@ -178,45 +178,38 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      *
      * <p>This method does not choose or play a card for the next player.
      *
-     * @throws IllegalStateException if a winner has already been recorded
+     * @throws IllegalStateException if a player has already won
      */
     public void advanceTurn() {
         if (isFinished()) {
             throw new IllegalStateException(
                     "Cannot advance the turn after the game has finished.");
         }
-
         turnManager.advanceTurn();
     }
 
     /**
-     * Records the current player as the winner if their hand is empty.
-     * An already recorded winner is left unchanged.
+     * Determines whether the game has finished and records the winner.
      *
-     * <p>Call after a completed card play and its effects, before advancing
-     * the turn. Initial hands must already have been dealt.
+     * <p>The first player found with an empty hand wins. Once recorded, a
+     * winner is never replaced. This method is everytime after a player
+     * plays a card
      *
-     * @throws NullPointerException if the winning player's ID is null
-     */
-    public void checkForWinner() {
-        if (isFinished()) {
-            return;
-        }
-        Player currentPlayer = getCurrentPlayer();
-        if (currentPlayer.getHand().isEmpty()) {
-            winnerId = Objects.requireNonNull(
-                    currentPlayer.getId(),
-                    "Winner ID cannot be null.");
-        }
-    }
-
-    /**
-     * Returns whether a winner has been recorded.
-     *
-     * @return true if a winner has been recorded, otherwise false
+     * @return true if a player has won, otherwise false
      */
     public boolean isFinished() {
-        return winnerId != null;
+        if (winnerId != null) {
+            return true;
+        }
+
+        for (Player player : players) {
+            if (player.getHand().isEmpty()) {
+                winnerId = Objects.requireNonNull(
+                        player.getId(), "Winner ID cannot be null.");
+                return true;
+            }
+        }
+        return false;
     }
 
 
@@ -225,7 +218,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      *
      * @return the winner's ID, or null if no winner has been recorded
      */
-    public String getWinnerId(){
+    public String getWinnerId() {
         return winnerId;
     }
 
