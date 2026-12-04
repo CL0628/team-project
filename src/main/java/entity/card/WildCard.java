@@ -6,7 +6,7 @@ import entity.Player;
 /**
  * Represents the wild card in UNO.
  */
-public class WildCard extends Card implements CardEffect {
+public class WildCard extends Card implements CardEffect, ColorSelectable {
 
     private CardColor chosenColor;
 
