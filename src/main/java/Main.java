@@ -24,7 +24,6 @@ public class Main {
                 .addSignupUseCase()
                 .addStartGameUseCase()
                 .addPlayCardUseCase()
-                .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
                 .addLeaderboardView()
                 .addLeaderboardUseCase()

@@ -12,7 +12,8 @@ public interface CardEffect {
      * Applies the effect of the card in a game.
      *
      * @param game The current Game that is running.
+     * @return an effect message
      */
-    void applyEffect(Game game);
+    String applyEffect(Game game);
 
 }

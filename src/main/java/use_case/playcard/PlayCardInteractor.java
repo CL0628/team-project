@@ -11,7 +11,7 @@ import use_case.botturns.BotTurnsInputBoundary;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayCardInteractor implements PlayCardInputBoundary{
+public class PlayCardInteractor implements PlayCardInputBoundary {
 
     private final PlayCardDataAccessInterface gameDataAccessObject;
     private final PlayCardOutputBoundary playCardPresenter;
@@ -21,7 +21,7 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
     public PlayCardInteractor(PlayCardDataAccessInterface gameDataAccessObject,
                               PlayCardOutputBoundary playCardOutputBoundary,
                               CardPlayService cardPlayService,
-                              BotTurnsInputBoundary botTurns ) {
+                              BotTurnsInputBoundary botTurns) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.playCardPresenter = playCardOutputBoundary;
         this.cardPlayService = cardPlayService;
@@ -76,8 +76,8 @@ public class PlayCardInteractor implements PlayCardInputBoundary{
             }
 
             botTurns.execute(game);
-            final String nexplayerID = game.getCurrentPlayer().getId();
 
+            final String nexplayerID = game.getCurrentPlayer().getId();
             final List<Card> updatedHandCopy = new ArrayList<>(currentPlayer.getHand());
             final boolean gameFinished = game.isFinished();
             final String winnerID = game.getWinnerId();
