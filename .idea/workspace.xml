@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/interface_adapter/ingame/InGamePresentationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/interface_adapter/ingame/InGamePresentationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -130,7 +121,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "game__setup__view",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/judyd/IdeaProjects/team-project/src/main/resources/icons",
