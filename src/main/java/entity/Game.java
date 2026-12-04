@@ -216,19 +216,9 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      * @return true if a winner has been recorded, otherwise false
      */
     public boolean isFinished() {
-        if (winnerId != null) {
-            return true;
-        }
-
-        for (Player player : players) {
-            if (player.getHand().isEmpty()) {
-                winnerId = Objects.requireNonNull(
-                        player.getId(), "Winner ID cannot be null.");
-                return true;
-            }
-        }
-        return false;
+        return winnerId != null;
     }
+
 
     /**
      * Returns the recorded winning player's identifier.
