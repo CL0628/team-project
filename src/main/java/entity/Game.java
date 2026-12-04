@@ -205,27 +205,32 @@ public class Game {
     }
 
     /**
-     * Determines whether the game has finished and records the winner.
+     * Records the current player as the winner if their hand is empty.
      *
-     * <p>The first player found with an empty hand wins. Once recorded, a
-     * winner is never replaced. This method is everytime after a player
-     * plays a card
+     * <p>Call after applying card effects and before advancing the turn.
+     * An already recorded winner is left unchanged.
      *
-     * @return true if a player has won, otherwise false
+     * @throws NullPointerException if the winning player's ID is null
      */
-    public boolean isFinished() {
+    public void checkForWinner() {
         if (winnerId != null) {
-            return true;
+            return;
         }
 
-        for (Player player : players) {
-            if (player.getHand().isEmpty()) {
-                winnerId = Objects.requireNonNull(
-                        player.getId(), "Winner ID cannot be null.");
-                return true;
-            }
+        final Player currentPlayer = getCurrentPlayer();
+        if (currentPlayer.getHand().isEmpty()) {
+            winnerId = Objects.requireNonNull(
+                    currentPlayer.getId(), "Winner ID cannot be null.");
         }
-        return false;
+    }
+
+    /**
+     * Returns whether a winner has already been recorded.
+     *
+     * @return true if a winner has been recorded, otherwise false
+     */
+    public boolean isFinished() {
+        return winnerId != null;
     }
 
 
