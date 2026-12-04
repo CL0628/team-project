@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="" />
+    <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/diagrams/card.puml" beforeDir="false" afterPath="$PROJECT_DIR$/diagrams/card.puml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/players.csv" beforeDir="false" afterPath="$PROJECT_DIR$/players.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/WildCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/WildCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/card/WildDrawFourCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/card/WildDrawFourCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -14,6 +21,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -37,61 +45,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.0224186989250836" />
-      <entry key="MS500" value="6.8729496466525895" />
-      <entry key="S2" value="20.001410502310826" />
-      <entry key="S5" value="33.56063808824586" />
-      <entry key="S10" value="42.44626793997459" />
-      <entry key="S30" value="50.81374250664007" />
-      <entry key="S60" value="53.65916379421281" />
-      <entry key="M2" value="56.88438585303063" />
-      <entry key="M5" value="65.31903965530202" />
-      <entry key="M10" value="85.97277582530778" />
-      <entry key="M15" value="114.62944875769239" />
-      <entry key="M30" value="198.26165469515857" />
-      <entry key="H1" value="317.881251952652" />
-      <entry key="H2" value="466.1166342374506" />
-      <entry key="H4" value="608.0393419143629" />
-      <entry key="D1" value="798.9106810053752" />
-      <entry key="W1" value="841.546725736014" />
+      <entry key="MS100" value="7.905136922219432E-58" />
+      <entry key="MS500" value="5.097480277806025E-12" />
+      <entry key="S2" value="0.003173447462280331" />
+      <entry key="S5" value="0.20475484621420936" />
+      <entry key="S10" value="1.0065280846994253" />
+      <entry key="S30" value="4.520876571815284" />
+      <entry key="S60" value="7.876052410853931" />
+      <entry key="M2" value="11.874771016508978" />
+      <entry key="M5" value="22.13050852977814" />
+      <entry key="M10" value="68.89758069928283" />
+      <entry key="M15" value="133.2907538279912" />
+      <entry key="M30" value="306.58414117103774" />
+      <entry key="H1" value="527.7758173817538" />
+      <entry key="H2" value="763.9426431000392" />
+      <entry key="H4" value="973.9532560693315" />
+      <entry key="D1" value="1250.4849323118258" />
+      <entry key="W1" value="1312.2025438675676" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.661322141825431E-134" />
-      <entry key="S2" value="4.374309345947546E-34" />
-      <entry key="S5" value="4.537727325233355E-14" />
-      <entry key="S10" value="2.229356252223417E-7" />
-      <entry key="S30" value="0.010836340044622111" />
-      <entry key="S60" value="0.25001151443826714" />
-      <entry key="M2" value="1.5398083101382998" />
-      <entry key="M5" value="7.1953640756917405" />
-      <entry key="M10" value="15.366970775026703" />
-      <entry key="M15" value="20.733313689044504" />
-      <entry key="M30" value="28.97230448954521" />
-      <entry key="H1" value="35.13297048799043" />
-      <entry key="H2" value="39.28795512663265" />
-      <entry key="H4" value="41.86720269620576" />
-      <entry key="D1" value="44.4280076977474" />
-      <entry key="W1" value="44.916869548722595" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000132525" />
+      <entry key="S2" value="1.002221949119332" />
+      <entry key="S5" value="1.1214097103713543" />
+      <entry key="S10" value="1.485108669497431" />
+      <entry key="S30" value="2.2634955315240237" />
+      <entry key="S60" value="3.008296766090398" />
+      <entry key="M2" value="4.831311437037309" />
+      <entry key="M5" value="9.073351769191365" />
+      <entry key="M10" value="15.554030264199696" />
+      <entry key="M15" value="22.105672055510162" />
+      <entry key="M30" value="37.605265928997355" />
+      <entry key="H1" value="53.75744367497291" />
+      <entry key="H2" value="66.23016234161" />
+      <entry key="H4" value="74.25275400028035" />
+      <entry key="D1" value="82.22959627257265" />
+      <entry key="W1" value="83.74307463264182" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9657306540004262" />
-      <entry key="MS500" value="6.837027845881523" />
-      <entry key="S2" value="19.976337477885597" />
-      <entry key="S5" value="33.543504548934116" />
-      <entry key="S10" value="42.43529619453807" />
-      <entry key="S30" value="50.81957289067125" />
-      <entry key="S60" value="53.89826065094666" />
-      <entry key="M2" value="58.3956833553286" />
-      <entry key="M5" value="72.47158422545218" />
-      <entry key="M10" value="101.29973336225893" />
-      <entry key="M15" value="135.32721019101172" />
-      <entry key="M30" value="227.20165439854392" />
-      <entry key="H1" value="352.9302451264676" />
-      <entry key="H2" value="505.14059846024935" />
-      <entry key="H4" value="649.3985154809116" />
-      <entry key="D1" value="842.4462968172232" />
-      <entry key="W1" value="885.4797462483727" />
+      <entry key="MS100" value="8.862491751144147E-4" />
+      <entry key="MS500" value="0.24519475100531926" />
+      <entry key="S2" value="0.7081866041532909" />
+      <entry key="S5" value="1.1707350959771852" />
+      <entry key="S10" value="2.365263746449654" />
+      <entry key="S30" value="6.670829533721826" />
+      <entry key="S60" value="10.787967276676182" />
+      <entry key="M2" value="16.629228567926695" />
+      <entry key="M5" value="31.15177200165187" />
+      <entry key="M10" value="84.40928072989853" />
+      <entry key="M15" value="155.35715528214658" />
+      <entry key="M30" value="344.15366624007333" />
+      <entry key="H1" value="581.4663628840635" />
+      <entry key="H2" value="829.9550571524798" />
+      <entry key="H4" value="1047.7487026038534" />
+      <entry key="D1" value="1331.8382256851025" />
+      <entry key="W1" value="1394.9643343468686" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,7 +129,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "game__setup__view",
+    "git-widget-placeholder": "catherine-applyEffect",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/judyd/IdeaProjects/team-project/src/main/resources/icons",
@@ -257,6 +265,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

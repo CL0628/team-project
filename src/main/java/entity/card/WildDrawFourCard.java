@@ -5,7 +5,7 @@ import entity.Game;
 /**
  * Represents a wild draw four card in UNO, which is a type of wild card.
  */
-public class WildDrawFourCard extends WildCard implements CardEffect {
+public class WildDrawFourCard extends WildCard implements CardEffect, ColorSelectable {
 
     /**
      * Applying a WildDrawFourCard changes the currentColor of the game to the choice of

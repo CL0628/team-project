@@ -1,14 +1,8 @@
 package use_case.ingame;
 
 import entity.Game;
-import entity.card.CardColor;
+import entity.card.*;
 import entity.Player;
-import entity.card.Card;
-import entity.card.WildCard;
-import entity.card.SkipCard;
-import entity.card.ReverseCard;
-import entity.card.DrawTwoCard;
-import entity.card.WildDrawFourCard;
 
 /**
  * Handles card plays shared by human players and bots.
@@ -50,30 +44,11 @@ public class CardPlayService {
 
         String effectMessage = null;
 
-        if (discardedCard instanceof SkipCard) {
-            effectMessage = "Skipped " + game.getNextPlayer().getId() + ".";
-            game.skipNextPlayer();
+        if (discardedCard instanceof ColorSelectable) {
+            ((ColorSelectable) discardedCard).getChosenColor(chosenColor);
         }
-        else if (discardedCard instanceof ReverseCard) {
-            game.reverseDirection();
-            effectMessage = "Reverse direction.";
-        }
-
-        if (discardedCard instanceof DrawTwoCard) {
-            game.drawCardsForNextPlayer(2);
-            effectMessage = "The next player draws two cards.";
-        }
-
-        if (discardedCard instanceof WildDrawFourCard) {
-            game.changeColor(chosenColor);
-            game.stackDrawFour();
-            effectMessage = "Chose " + chosenColor
-                    + ". Pending draw penalty: "
-                    + game.getPendingDrawFourCount() + " cards.";
-        }
-        else if (discardedCard instanceof WildCard) {
-            game.changeColor(chosenColor);
-            effectMessage = "Chose " + chosenColor + ".";
+        if (discardedCard instanceof CardEffect) {
+            effectMessage = ((CardEffect) discardedCard).applyEffect(game);
         }
 
         game.checkForWinner();
