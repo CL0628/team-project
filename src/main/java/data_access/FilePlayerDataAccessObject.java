@@ -8,6 +8,8 @@ import use_case.signup.SignupDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
 import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
 import use_case.logout.LogoutSessionInterface;
+import use_case.completegame.CompleteGamePlayerDataAccessInterface;
+import use_case.completegame.CompleteGameSessionInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -35,7 +37,9 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
         ViewPlayerStatsSessionInterface,
         LeaderboardPlayerDataAccessInterface,
         LeaderboardSessionInterface,
-        LogoutSessionInterface {
+        LogoutSessionInterface,
+        CompleteGamePlayerDataAccessInterface,
+        CompleteGameSessionInterface {
 
     private static final String HEADER = "username,password,games_played,game_win,uno_calls_made,achievements";
     private static final int COLUMNS = 6;

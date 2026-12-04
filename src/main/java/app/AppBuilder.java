@@ -24,6 +24,9 @@ import interface_adapter.startgame.*;
 import interface_adapter.logout.LogoutController;
 import interface_adapter.logout.LogoutPresenter;
 import interface_adapter.completegame.CompleteGameViewModel;
+import interface_adapter.completegame.CompleteGameController;
+import interface_adapter.completegame.CompleteGamePresenter;
+import interface_adapter.completegame.CompleteGameTrigger;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -415,6 +418,42 @@ public class AppBuilder {
                 new LogoutController(interactor);
 
         lobbyView.addLogoutListener(event -> controller.execute());
+        return this;
+    }
+    /**
+     * Creates the result screen and connects automatic game completion.
+     *
+     * @return this builder
+     */
+    public AppBuilder addCompleteGameView() {
+        final CompleteGameOutputBoundary presenter =
+                new CompleteGamePresenter(
+                        viewManagerModel, completeGameViewModel);
+
+        final CompleteGameInputBoundary interactor =
+                new CompleteGameInteractor(
+                        gameDataAccessObject,
+                        playerDataAccessObject,
+                        playerDataAccessObject,
+                        presenter);
+
+        final CompleteGameController controller =
+                new CompleteGameController(interactor);
+
+        final CompleteGameView completeGameView =
+                new CompleteGameView(completeGameViewModel, controller);
+
+        completeGameView.addBackListener(event -> {
+            viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
+        cardPanel.add(
+                completeGameView, CompleteGameViewModel.VIEW_NAME);
+
+        inGameViewModel.addListener(
+                new CompleteGameTrigger(inGameViewModel, controller));
+
         return this;
     }
 }

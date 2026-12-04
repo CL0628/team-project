@@ -27,6 +27,7 @@ public class Main {
                 .addDeclareUnoUseCase()
                 .addLeaderboardView()
                 .addLeaderboardUseCase()
+                .addCompleteGameView()
                 .addLogoutUseCase()
                 .build();
 

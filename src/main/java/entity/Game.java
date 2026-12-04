@@ -7,6 +7,7 @@ import entity.card.NumberCard;
 import entity.card.ReverseCard;
 import entity.card.SkipCard;
 import entity.card.WildCard;
+import entity.card.WildDrawFourCard;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
