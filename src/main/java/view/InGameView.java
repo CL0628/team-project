@@ -94,7 +94,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         declareUnoButton.getAccessibleContext()
                 .setAccessibleName("Declare UNO");
         declareUnoButton.addActionListener(event -> {
-            if (canLocalPlayerAct() && declareUnoController != null) {
+            if (!inGameViewModel.getState().isGameFinished() && declareUnoController != null) {
                 declareUnoController.execute(inGameViewModel.getState().getLocalPlayerId());
             }
         });
@@ -164,7 +164,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         final InGameState state = inGameViewModel.getState();
         declareUnoButton.setVisible(state.isDeclareUnoVisible());
         declareUnoButton.setEnabled(state.isDeclareUnoVisible()
-                && canLocalPlayerAct() && declareUnoController != null);
+                && !state.isGameFinished() && declareUnoController != null);
         revalidate();
         repaint();
         updateUnoTimer(state);

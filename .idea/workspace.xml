@@ -6,11 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/AppBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/drawcard/DrawCardInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/playcard/PlayCardInteractor.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,11 +24,17 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="3d5db10ed0ef1c883f7a69dc5ee09e192191b4e1" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;CL0628&quot;
+  }
+}</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/CL0628/team-project.git&quot;,
@@ -44,61 +47,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0026552419087889" />
-      <entry key="MS500" value="1.6842005722888476" />
-      <entry key="S2" value="8.436844312127626" />
-      <entry key="S5" value="23.386921525523565" />
-      <entry key="S10" value="41.317524955114045" />
-      <entry key="S30" value="73.37013373158824" />
-      <entry key="S60" value="92.57979436045993" />
-      <entry key="M2" value="112.55184888314284" />
-      <entry key="M5" value="134.97677053303903" />
-      <entry key="M10" value="149.04944296701305" />
-      <entry key="M15" value="159.46151577762336" />
-      <entry key="M30" value="187.84540212308508" />
-      <entry key="H1" value="249.15158062063196" />
-      <entry key="H2" value="347.1029950380481" />
-      <entry key="H4" value="444.1792233634617" />
-      <entry key="D1" value="571.4380394078513" />
-      <entry key="W1" value="599.1768215355885" />
+      <entry key="MS100" value="1.8962440107718415" />
+      <entry key="MS500" value="4.455022005206429" />
+      <entry key="S2" value="7.5143089551194535" />
+      <entry key="S5" value="8.842720684706023" />
+      <entry key="S10" value="9.389472667544087" />
+      <entry key="S30" value="9.788898282495115" />
+      <entry key="S60" value="9.89516752698246" />
+      <entry key="M2" value="10.166622596946874" />
+      <entry key="M5" value="15.939530853193139" />
+      <entry key="M10" value="39.53070966674258" />
+      <entry key="M15" value="68.76064653925029" />
+      <entry key="M30" value="154.12737175690637" />
+      <entry key="H1" value="325.9230639307875" />
+      <entry key="H2" value="597.2758719737985" />
+      <entry key="H4" value="875.3544466379559" />
+      <entry key="D1" value="1255.1780303657906" />
+      <entry key="W1" value="1340.1491723453757" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.1468593812248517E-174" />
-      <entry key="S10" value="1.0709176351256722E-87" />
-      <entry key="S30" value="1.0427971517968974E-29" />
-      <entry key="S60" value="3.818938465716588E-15" />
-      <entry key="M2" value="9.167458592469651E-8" />
-      <entry key="M5" value="0.0028413035515820907" />
-      <entry key="M10" value="0.09172229366634309" />
-      <entry key="M15" value="0.2930758776144556" />
-      <entry key="M30" value="0.9497293897270889" />
-      <entry key="H1" value="1.7900443127558017" />
-      <entry key="H2" value="2.579862059472781" />
-      <entry key="H4" value="3.174606156105385" />
-      <entry key="D1" value="3.841565019205354" />
-      <entry key="W1" value="3.9767746919618006" />
+      <entry key="S2" value="3.703363773259422E-124" />
+      <entry key="S5" value="5.411483068692784E-50" />
+      <entry key="S10" value="3.620082621757848E-25" />
+      <entry key="S30" value="1.90548658758621E-8" />
+      <entry key="S60" value="4.279750927091045E-4" />
+      <entry key="M2" value="0.07683373537842507" />
+      <entry key="M5" value="1.862675656032723" />
+      <entry key="M10" value="5.509697271430472" />
+      <entry key="M15" value="7.973553027877398" />
+      <entry key="M30" value="12.024078974138527" />
+      <entry key="H1" value="16.784540184916068" />
+      <entry key="H2" value="22.44390387135522" />
+      <entry key="H4" value="27.407680636548303" />
+      <entry key="D1" value="33.492181872906606" />
+      <entry key="W1" value="34.777666675448096" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.1436669411291984" />
-      <entry key="MS500" value="1.1938771093496006" />
-      <entry key="S2" value="8.194231898860025" />
-      <entry key="S5" value="23.25998270960673" />
-      <entry key="S10" value="41.23128971186149" />
-      <entry key="S30" value="73.31110841252257" />
-      <entry key="S60" value="92.53364041558879" />
-      <entry key="M2" value="112.51657534315615" />
-      <entry key="M5" value="134.95864279687228" />
-      <entry key="M10" value="149.12381261030902" />
-      <entry key="M15" value="159.73556249635817" />
-      <entry key="M30" value="188.76214766820985" />
-      <entry key="H1" value="250.81170144487115" />
-      <entry key="H2" value="349.3349386490636" />
-      <entry key="H4" value="446.7668829570603" />
-      <entry key="D1" value="574.3650126240739" />
-      <entry key="W1" value="602.1662785228875" />
+      <entry key="MS100" value="1.8397552804046728" />
+      <entry key="MS500" value="4.419755478550327" />
+      <entry key="S2" value="7.488647905338356" />
+      <entry key="S5" value="8.828727547699847" />
+      <entry key="S10" value="9.381666678248802" />
+      <entry key="S30" value="9.786094886424772" />
+      <entry key="S60" value="9.894153904979861" />
+      <entry key="M2" value="10.241698996455119" />
+      <entry key="M5" value="17.79224449727442" />
+      <entry key="M10" value="45.02577897020406" />
+      <entry key="M15" value="76.71990757529126" />
+      <entry key="M30" value="166.13739234567035" />
+      <entry key="H1" value="342.6455114797575" />
+      <entry key="H2" value="619.4819781268691" />
+      <entry key="H4" value="902.2768454491932" />
+      <entry key="D1" value="1287.7840979541043" />
+      <entry key="W1" value="1373.9439709167125" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -117,16 +120,16 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;Application.UnoApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;API&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;BotTurns&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/judyd/IdeaProjects/team-project/src/main/resources/icons&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -143,29 +146,87 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\icons" />
-      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\backgrounds" />
+      <recent name="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno" />
+      <recent name="$PROJECT_DIR$/src/main/java/interface_adapter" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources" />
-      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\icons\leaderboard" />
-      <recent name="C:\Users\judyd\IdeaProjects\team-project\src\main\resources\icons" />
+      <recent name="$PROJECT_DIR$/src/images/uml-diagrams" />
       <recent name="C:\Users\20175\IdeaProjects\team-project\src\main\resources\backgrounds" />
       <recent name="$PROJECT_DIR$" />
     </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="interface_adapter.inGameView" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="view" />
+      <recent name="interface_adapter.inGameView" />
+      <recent name="interface_adapter.ingameview" />
+    </key>
   </component>
-  <component name="RunAnythingCache">
-    <option name="myCommands">
-      <command value="submitscore" />
-    </option>
-  </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <envs>
-        <env name="LOOTLOCKER_GAME_KEY" value="dev_7c021962603e4690adf1ad77104a4d80" />
-      </envs>
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="TeamProject" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UnoApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="interface_adapter.InGameTestView.UnoApplication" />
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="interface_adapter.InGameTestView.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CardImageProviderTest.loadsImagesForEverySupportedCard" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="interface_adapter.ingame.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="interface_adapter.inGameView" />
+      <option name="MAIN_CLASS_NAME" value="interface_adapter.inGameView.CardImageProviderTest" />
+      <option name="METHOD_NAME" value="loadsImagesForEverySupportedCard" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PlayCardInteractorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="playcard.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="playcard" />
+      <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PlayCardInteractorTest.successPlayNumberCardTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="playcard.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="playcard" />
+      <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
+      <option name="METHOD_NAME" value="successPlayNumberCardTest" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -173,6 +234,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.UnoApplication" />
+        <item itemvalue="JUnit.PlayCardInteractorTest.successPlayNumberCardTest" />
+        <item itemvalue="JUnit.PlayCardInteractorTest" />
+        <item itemvalue="JUnit.CardImageProviderTest.loadsImagesForEverySupportedCard" />
       </list>
     </recent_temporary>
   </component>
@@ -197,13 +262,29 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/view/BackgroundPanel.java</url>
-          <line>19</line>
-          <option name="timeStamp" value="1" />
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.net.UnknownHostException" package="java.net" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <line-breakpoint enabled="true" suspend="NONE" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/interface_adapter/ingame/CardImagePreview.java</url>
+          <line>14</line>
+          <placement>INTER_LINE</placement>
+          <option name="timeStamp" value="5" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
