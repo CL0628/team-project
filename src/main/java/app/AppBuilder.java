@@ -346,8 +346,15 @@ public class AppBuilder {
                 new PlayerFactory(), new GameFactory());
         final StartGameController startGameController = new StartGameController(startGameInteractor);
 
-        lobbyView.addStartGameListener(event -> startGameController.execute(
-                lobbyViewModel.getState().getUsername()));
+        lobbyView.addStartGameListener(event ->
+        {final Integer cardsDealt = GameSetupView.showDialog(lobbyView);
+
+        if (cardsDealt != null) {
+            startGameController.execute(
+                    lobbyViewModel.getState().getUsername(),
+                    cardsDealt);
+        }
+        });
         return this;
     }
 
