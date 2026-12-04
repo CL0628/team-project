@@ -1,7 +1,12 @@
 package entity;
 
-import entity.card.*;
-
+import entity.card.Card;
+import entity.card.CardColor;
+import entity.card.ColoredCard;
+import entity.card.NumberCard;
+import entity.card.ReverseCard;
+import entity.card.SkipCard;
+import entity.card.WildCard;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -50,33 +55,37 @@ public class Game {
      * player objects, deck and first discard are shared rather than cloned.
      * Players should already have their initial hands before play begins.
      *
-     * @param settings the configuration used to initialize the game
-     * @param players the human and bot players in turn order
-     * @param drawPile the deck from which players draw cards
+     * @param settings     the configuration used to initialize the game
+     * @param players      the human and bot players in turn order
+     * @param drawPile     the deck from which players draw cards
      * @param firstDiscard the initial top card, already removed from the deck
      * @param initialColor the active colour established by the starting rules
-     * @throws NullPointerException if a required argument or player is null
+     * @throws NullPointerException     if a required argument or player is null
      * @throws IllegalArgumentException if there are fewer than two or more than four players
      */
-public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firstDiscard, CardColor initialColor){
-    /*to make sure that the inputs are avalible.*/
-    Objects.requireNonNull(settings, "Settings cannot be null.");
-    Objects.requireNonNull(players, "Players cannot be null.");
-    /*to make sure game start with min 2 max 4 players, both human and bot count as a player.*/
-    if (players.size() < 2 || players.size() > 4) {
-        throw new IllegalArgumentException(
-                "A game needs 2 to 4 players.");
+    public Game(gameSetting settings,
+                List<Player> players,
+                Deck drawPile,
+                Card firstDiscard,
+                CardColor initialColor) {
+        /*to make sure that the inputs are avalible.*/
+        Objects.requireNonNull(settings, "Settings cannot be null.");
+        Objects.requireNonNull(players, "Players cannot be null.");
+        /*to make sure game start with min 2 max 4 players, both human and bot count as a player.*/
+        if (players.size() < 2 || players.size() > 4) {
+            throw new IllegalArgumentException(
+                    "A game needs 2 to 4 players.");
+        }
+        this.settings = new gameSetting(settings.getNumBots(), settings.getCardsDealt());
+        this.players = List.copyOf(players);
+        this.gameId = UUID.randomUUID().toString();
+
+        this.cardPileManager = new CardPileManager(drawPile, firstDiscard);
+
+        this.turnManager = new TurnManager(this.players.size());
+        this.currentColor = Objects.requireNonNull(initialColor, "Initial color cannot be null.");
+
     }
-    this.settings = new gameSetting(settings.getNumBots(), settings.getCardsDealt());
-    this.players = List.copyOf(players);
-    this.gameId = UUID.randomUUID().toString();
-
-    this.cardPileManager = new CardPileManager(drawPile, firstDiscard);
-
-    this.turnManager = new TurnManager(this.players.size());
-    this.currentColor = Objects.requireNonNull(initialColor, "Initial color cannot be null.");
-
-}
 
     /**
      * Returns the identifier assigned to this game.
@@ -95,7 +104,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      */
     public gameSetting getSettings() {
         return new gameSetting(settings.getNumBots(),
-                                settings.getCardsDealt());
+                settings.getCardsDealt());
     }
 
     /**
@@ -116,6 +125,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Deck getDrawPile() {
         return cardPileManager.getDrawPile();
     }
+
     /**
      * Returns an unmodifiable snapshot of the discard-pile list.
      * The last element is the top card; card objects are not cloned.
@@ -125,6 +135,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public List<Card> getDiscardPile() {
         return cardPileManager.getDiscardPile();
     }
+
     /**
      * Returns the current player's zero-based position in the player list.
      *
@@ -133,6 +144,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public int getCurrentPlayerIndex() {
         return turnManager.getCurrentPlayerIndex();
     }
+
     /**
      * Returns the current direction of play.
      *
@@ -141,6 +153,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Direction getDirection() {
         return turnManager.getDirection();
     }
+
     /**
      * Returns the active colour used when checking card matches.
      * This may differ from the top card's own colour after a wild card is played.
@@ -159,6 +172,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Player getCurrentPlayer() {
         return players.get(turnManager.getCurrentPlayerIndex());
     }
+
     public Player getNextPlayer() {
         return players.get(turnManager.getNextPlayerIndex());
     }
@@ -171,6 +185,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
     public Card getTopDiscard() {
         return cardPileManager.getTopDiscard();
     }
+
     /**
      * Advances to the next player in the current direction.
      * If a skip is pending, moves two positions and then clears the skip flag.
@@ -234,7 +249,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      *
      * @return the winner's ID, or null if no winner has been recorded
      */
-    public String getWinnerId(){
+    public String getWinnerId() {
         return winnerId;
     }
 
@@ -276,7 +291,7 @@ public Game(gameSetting settings, List<Player> players, Deck drawPile, Card firs
      *
      * @param newColor the new active color
      * @throws IllegalStateException if a winner has already been recorded
-     * @throws NullPointerException if newColor is null
+     * @throws NullPointerException  if newColor is null
      */
     public void changeColor(CardColor newColor) {
         if (isFinished()) {
