@@ -18,15 +18,15 @@ public class Main {
                 .addSignupView()
                 .addLobbyView()
                 .addInGameView()
-                .addDrawCardUseCase()
                 .addViewPlayerStatsView()
-                .addCompleteGameView()
                 .addLoginUseCase()
                 .addSignupUseCase()
                 .addStartGameUseCase()
                 .addPlayCardUseCase()
+                .addPlayCardUseCase()
                 .addDeclareUnoUseCase()
-                .addLogoutUseCase()
+                .addLeaderboardView()
+                .addLeaderboardUseCase()
                 .build();
 
         application.pack();
