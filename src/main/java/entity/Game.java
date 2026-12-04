@@ -46,6 +46,7 @@ public class Game {
     private String winnerId;
     private Player pendingUnoPlayer;
     private String unoWindowId;
+    private int pendingDrawFourCount = 0;
 
     /**
      * Creates a game using the supplied players, deck and initial discard.
@@ -230,19 +231,9 @@ public class Game {
      * @return true if a winner has been recorded, otherwise false
      */
     public boolean isFinished() {
-        if (winnerId != null) {
-            return true;
-        }
-
-        for (Player player : players) {
-            if (player.getHand().isEmpty()) {
-                winnerId = Objects.requireNonNull(
-                        player.getId(), "Winner ID cannot be null.");
-                return true;
-            }
-        }
-        return false;
+        return winnerId != null;
     }
+
 
     /**
      * Returns the recorded winning player's identifier.
@@ -251,6 +242,18 @@ public class Game {
      */
     public String getWinnerId() {
         return winnerId;
+    }
+
+    public int getPendingDrawFourCount() {
+        return pendingDrawFourCount;
+    }
+
+    public void stackDrawFour() {
+        pendingDrawFourCount += 4;
+    }
+
+    public void clearPendingDrawFour() {
+        pendingDrawFourCount = 0;
     }
 
     /**
@@ -344,6 +347,10 @@ public class Game {
      */
     public boolean canPlayCard(Card card) {
         Objects.requireNonNull(card, "Card cannot be null.");
+
+        if (pendingDrawFourCount > 0) {
+            return card instanceof WildDrawFourCard;
+        }
 
         Card topCard = getTopDiscard();
 
