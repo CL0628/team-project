@@ -16,13 +16,11 @@ public class WildDrawFourCard extends WildCard implements CardEffect, ColorSelec
     @Override
     public String applyEffect(Game game) {
         String changeColorMsg = super.applyEffect(game);
-        String nextPlayer = game.getNextPlayer().getId();
 
-        game.drawCardsForNextPlayer(4);
-        game.skipNextPlayer();
-        String drawCardMsg =  nextPlayer + " draws four cards";
+        game.stackDrawFour();
 
-        return changeColorMsg + "." + drawCardMsg;
+        return changeColorMsg + ". Pending draw penalty: "
+                + game.getPendingDrawCount() + " cards.";
     }
 
     /**

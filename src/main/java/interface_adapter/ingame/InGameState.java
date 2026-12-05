@@ -2,6 +2,7 @@ package interface_adapter.ingame;
 
 import entity.Direction;
 import entity.card.Card;
+import entity.card.CardColor;
 
 import java.util.List;
 
@@ -29,6 +30,7 @@ public class InGameState {
     private boolean declareUnoVisible; // whether declareUno button is displayed.
     private boolean gameFinished;
     private String winnerId;
+    private CardColor currentColor;
 
 
     // ------- Getter & setter methods -------
@@ -137,5 +139,13 @@ public class InGameState {
 
     public void setWinnerId(String winnerId) {
         this.winnerId = winnerId;
+    }
+
+    public CardColor getCurrentColor() {
+        return currentColor;
+    }
+
+    public void setCurrentColor(CardColor currentColor) {
+        this.currentColor = currentColor;
     }
 }

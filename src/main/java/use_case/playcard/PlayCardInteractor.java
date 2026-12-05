@@ -6,7 +6,6 @@ import entity.card.*;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
 import use_case.ingame.CardPlayService;
-import use_case.botturns.BotTurnsInputBoundary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,16 +15,13 @@ public class PlayCardInteractor implements PlayCardInputBoundary {
     private final PlayCardDataAccessInterface gameDataAccessObject;
     private final PlayCardOutputBoundary playCardPresenter;
     private final CardPlayService cardPlayService;
-    private final BotTurnsInputBoundary botTurns;
 
     public PlayCardInteractor(PlayCardDataAccessInterface gameDataAccessObject,
                               PlayCardOutputBoundary playCardOutputBoundary,
-                              CardPlayService cardPlayService,
-                              BotTurnsInputBoundary botTurns) {
+                              CardPlayService cardPlayService) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.playCardPresenter = playCardOutputBoundary;
         this.cardPlayService = cardPlayService;
-        this.botTurns = botTurns;
     }
 
 
@@ -75,8 +71,6 @@ public class PlayCardInteractor implements PlayCardInputBoundary {
                 game.openUnoWindow(currentPlayer);
             }
 
-            botTurns.execute(game);
-
             final String nexplayerID = game.getCurrentPlayer().getId();
             final List<Card> updatedHandCopy = new ArrayList<>(currentPlayer.getHand());
             final boolean gameFinished = game.isFinished();
@@ -109,6 +103,6 @@ public class PlayCardInteractor implements PlayCardInputBoundary {
                 localPlayer.getHand(), opponents, game.getTopDiscard(), game.getDrawPile().size(),
                 game.getDirection(), localPlayer.getHand().size() == 1
                         && !localPlayer.hasDeclaredUno() && !game.isFinished(),
-                game.isFinished(), game.getWinnerId(), game.getGameId(), game.getUnoWindowId());
+                game.isFinished(), game.getWinnerId(), game.getGameId(), game.getUnoWindowId(), game.getCurrentColor());
     }
 }
