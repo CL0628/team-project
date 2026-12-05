@@ -3,15 +3,28 @@ package view;
 import interface_adapter.completegame.CompleteGameController;
 import interface_adapter.completegame.CompleteGameState;
 import interface_adapter.completegame.CompleteGameViewModel;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Objects;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
-/** Displays the saved game result or an error with a retry action. */
+/**
+ * Displays the saved game result or an error with a retry action.
+ */
 public final class CompleteGameView extends BackgroundPanel
         implements PropertyChangeListener {
 
@@ -25,6 +38,13 @@ public final class CompleteGameView extends BackgroundPanel
     private final RoundedButton backButton =
             new RoundedButton("Back to Lobby", 180, 44);
 
+    /**
+     * Creates the completion screen and connects its retry action.
+     *
+     * @param viewModel  supplies the completion display state
+     * @param controller handles requests to retry game completion
+     * @throws NullPointerException if either argument is null
+     */
     public CompleteGameView(CompleteGameViewModel viewModel,
                             CompleteGameController controller) {
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -69,7 +89,9 @@ public final class CompleteGameView extends BackgroundPanel
         updateView();
     }
 
-    /** Registers navigation supplied by the application builder. */
+    /**
+     * Registers navigation supplied by the application builder.
+     */
     public void addBackListener(ActionListener listener) {
         Objects.requireNonNull(listener);
         backButton.addActionListener(event -> {

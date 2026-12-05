@@ -5,5 +5,8 @@ package use_case.completegame;
  */
 public interface CompleteGameInputBoundary {
 
+    /**
+     * Validates and records the current game's result.
+     */
     void execute();
 }

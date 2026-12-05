@@ -1,7 +1,6 @@
 package entity;
 
 import entity.card.Card;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,6 +13,13 @@ public final class CardPileManager {
     private final Deck drawPile;
     private final List<Card> discardPile;
 
+    /**
+     * Creates the card piles with a shared deck and an initial discard.
+     *
+     * @param drawPile     the shared deck used for drawing cards
+     * @param firstDiscard the initial card on the discard pile
+     * @throws NullPointerException if either argument is null
+     */
     public CardPileManager(Deck drawPile, Card firstDiscard) {
         this.drawPile = Objects.requireNonNull(
                 drawPile, "Draw pile cannot be null.");
@@ -22,6 +28,7 @@ public final class CardPileManager {
         this.discardPile.add(Objects.requireNonNull(
                 firstDiscard, "First discard cannot be null."));
     }
+
     /**
      * Returns the draw pile used by this game.
      */

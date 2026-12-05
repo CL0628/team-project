@@ -10,7 +10,7 @@ import entity.PlayerFactory;
 import entity.card.Card;
 import entity.card.CardColor;
 import entity.card.ColoredCard;
-import entity.gameSetting;
+import entity.GameSetting;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
 
@@ -69,7 +69,7 @@ public class StartGameInteractor implements StartGameInputBoundary {
         // Chooses an initial discard card and color.
         final Card firstDiscard = drawPile.drawCard();
         final Game game = gameFactory.create(
-                new gameSetting(inputData.getNumBots(), inputData.getCardsDealt()),
+                new GameSetting(inputData.getNumBots(), inputData.getCardsDealt()),
                 players, drawPile, firstDiscard, initialColor(firstDiscard));
 
         // Creates and saves the active Game.

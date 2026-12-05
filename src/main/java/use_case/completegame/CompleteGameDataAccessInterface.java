@@ -7,5 +7,10 @@ import entity.Game;
  */
 public interface CompleteGameDataAccessInterface {
 
+    /**
+     * Returns the game currently stored by the application.
+     *
+     * @return the current game, or null if no game is available
+     */
     Game getCurrentGame();
 }

@@ -1,20 +1,31 @@
 package interface_adapter.completegame;
 
 import interface_adapter.ViewManagerModel;
+import java.util.Objects;
 import use_case.completegame.CompleteGameOutputBoundary;
 import use_case.completegame.CompleteGameOutputData;
-
-import java.util.Objects;
 
 /**
  * Formats completion results and requests the result screen.
  */
 public final class CompleteGamePresenter
         implements CompleteGameOutputBoundary {
-
+    /**
+     * Controls navigation to the game completion screen.
+     */
     private final ViewManagerModel viewManagerModel;
+    /**
+     * Stores the display values for the game completion screen.
+     */
     private final CompleteGameViewModel viewModel;
 
+    /**
+     * Creates the presenter with the application's shared view models.
+     *
+     * @param viewManagerModel controls screen navigation
+     * @param viewModel        receives the completion display state
+     * @throws NullPointerException if either argument is null
+     */
     public CompleteGamePresenter(
             ViewManagerModel viewManagerModel,
             CompleteGameViewModel viewModel) {
@@ -23,6 +34,12 @@ public final class CompleteGamePresenter
         this.viewModel = Objects.requireNonNull(viewModel);
     }
 
+    /**
+     * Formats a saved result and displays the completion screen.
+     *
+     * @param outputData the successfully completed game's result
+     * @throws NullPointerException if outputData is null
+     */
     @Override
     public void prepareSuccessView(CompleteGameOutputData outputData) {
         String resultText = outputData.hasPlayerWon()
@@ -39,6 +56,11 @@ public final class CompleteGamePresenter
         showCompleteGameView();
     }
 
+    /**
+     * Prepares an error state and displays the completion screen.
+     *
+     * @param message describes why the game could not be completed
+     */
     @Override
     public void prepareFailView(String message) {
         CompleteGameState state = new CompleteGameState(
@@ -51,6 +73,9 @@ public final class CompleteGamePresenter
         showCompleteGameView();
     }
 
+    /**
+     * Shows the completion screen through the application's view manager.
+     */
     private void showCompleteGameView() {
         viewManagerModel.setState(CompleteGameViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();

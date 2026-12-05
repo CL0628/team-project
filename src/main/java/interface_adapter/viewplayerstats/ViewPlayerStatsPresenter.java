@@ -3,7 +3,6 @@ package interface_adapter.viewplayerstats;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-
 import use_case.viewplayerstats.ViewPlayerStatsOutputBoundary;
 import use_case.viewplayerstats.ViewPlayerStatsOutputData;
 

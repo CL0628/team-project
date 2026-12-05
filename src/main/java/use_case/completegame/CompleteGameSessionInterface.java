@@ -5,5 +5,10 @@ package use_case.completegame;
  */
 public interface CompleteGameSessionInterface {
 
+    /**
+     * Returns the currently logged-in player's identifier.
+     *
+     * @return the player's identifier, or null when nobody is logged in
+     */
     String getCurrentPlayerId();
 }

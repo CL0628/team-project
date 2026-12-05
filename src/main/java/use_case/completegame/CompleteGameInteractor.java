@@ -2,7 +2,6 @@ package use_case.completegame;
 
 import entity.Game;
 import entity.playerData;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -13,14 +12,40 @@ import java.util.Set;
 public final class CompleteGameInteractor
         implements CompleteGameInputBoundary {
 
+    /**
+     * Provides access to the currently active game.
+     */
     private final CompleteGameDataAccessInterface gameDataAccess;
+
+    /**
+     * Loads and saves the player's account data.
+     */
     private final CompleteGamePlayerDataAccessInterface playerDataAccess;
+
+    /**
+     * Provides the currently logged-in player's identity.
+     */
     private final CompleteGameSessionInterface session;
+
+    /**
+     * Receives completion results and failure messages.
+     */
     private final CompleteGameOutputBoundary presenter;
 
-    // Prevents repeated recording through this interactor instance.
+    /**
+     * Stores game IDs successfully recorded by this interactor instance.
+     */
     private final Set<String> completedGameIds = new HashSet<>();
 
+    /**
+     * Creates the use case with its required interfaces.
+     *
+     * @param gameDataAccess   provides the current game
+     * @param playerDataAccess reads and saves player accounts
+     * @param session          provides the current login identity
+     * @param presenter        receives completion results and errors
+     * @throws NullPointerException if any dependency is null
+     */
     public CompleteGameInteractor(
             CompleteGameDataAccessInterface gameDataAccess,
             CompleteGamePlayerDataAccessInterface playerDataAccess,
@@ -33,6 +58,12 @@ public final class CompleteGameInteractor
         this.presenter = Objects.requireNonNull(presenter);
     }
 
+    /**
+     * Validates the current game and records its result for the logged-in player.
+     *
+     * <p>Successful saves are tracked by game ID to prevent duplicate counting.
+     * A failed save restores the previous counters so the operation can be retried.
+     */
     @Override
     public void execute() {
         Game game = gameDataAccess.getCurrentGame();

@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class GameFactory {
 
-    public Game create(gameSetting settings, List<Player> players, Deck drawPile,
+    public Game create(GameSetting settings, List<Player> players, Deck drawPile,
                        Card firstDiscard, CardColor initialColor) {
         return new Game(settings, players, drawPile, firstDiscard, initialColor);
     }
