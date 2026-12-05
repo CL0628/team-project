@@ -9,7 +9,6 @@ import use_case.playcard.*;
 
 import org.junit.jupiter.api.Test;
 
-import javax.swing.*;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,7 +23,7 @@ public class PlayCardInteractorTest {
                 matchingCard, new NumberCard(CardColor.BLUE, 3)));
         final Player bob = new Player("bob", List.of(new NumberCard(CardColor.GREEN, 4)));
         final Game game = new GameFactory().create(
-                new gameSetting(0, 2), List.of(alice, bob), new Deck(),
+                new GameSetting(0, 2), List.of(alice, bob), new Deck(),
                 firstDiscard, CardColor.RED);
         final PlayCardDataAccessInterface gameDataAccess = new PlayCardDataAccessInterface() {
             private Game currentGame = game;
@@ -77,7 +76,7 @@ public class PlayCardInteractorTest {
         final Player bob = new Player("bob", List.of(new NumberCard(CardColor.GREEN, 4)));
 
         final Game game = new GameFactory().create(
-                new gameSetting(0, 2), List.of(alice, bob), new Deck(),
+                new GameSetting(0, 2), List.of(alice, bob), new Deck(),
                 firstDiscard, CardColor.RED);
         final PlayCardDataAccessInterface gameDataAccess = new PlayCardDataAccessInterface() {
             private Game currentGame = game;
@@ -127,7 +126,7 @@ public class PlayCardInteractorTest {
         final Player alice = new Player("alice", List.of(matchingCard,
                 new NumberCard(CardColor.GREEN, 3)));
         final Player bob = new Player("bob", List.of(new NumberCard(CardColor.YELLOW, 4)));
-        final Game game = new GameFactory().create(new gameSetting(0, 2),
+        final Game game = new GameFactory().create(new GameSetting(0, 2),
                 List.of(alice, bob), new Deck(), firstDiscard, CardColor.RED);
 
         CardPlayService cardPlayService = new CardPlayService();
@@ -150,7 +149,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void failurePlayMatchingNumberCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new NumberCard(CardColor.BLUE, 1))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 4)))), new Deck(),
                 new NumberCard(CardColor.RED, 2), CardColor.RED);
@@ -167,7 +166,7 @@ public class PlayCardInteractorTest {
     @Test
     void successPlayReverseCardTest() {
         final ReverseCard reverse = new ReverseCard(CardColor.BLUE);
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(reverse, new NumberCard(CardColor.YELLOW, 1))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2))),
                 new Player("carol", List.of(new NumberCard(CardColor.RED, 3)))), new Deck(),
@@ -196,7 +195,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void failurePlayReverseCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new ReverseCard(CardColor.BLUE))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2))),
                 new Player("carol", List.of(new NumberCard(CardColor.YELLOW, 3)))), new Deck(),
@@ -214,7 +213,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void successPlaySkipCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new SkipCard(CardColor.BLUE),
                         new NumberCard(CardColor.YELLOW, 1))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2))),
@@ -243,7 +242,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void failurePlaySkipCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new SkipCard(CardColor.BLUE))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2))),
                 new Player("carol", List.of(new NumberCard(CardColor.YELLOW, 3)))), new Deck(),
@@ -260,7 +259,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void successPlayWildCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new WildCard(), new NumberCard(CardColor.YELLOW, 1))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new SkipCard(CardColor.RED), CardColor.RED);
@@ -286,7 +285,7 @@ public class PlayCardInteractorTest {
 
     @Test
     void successPlayDrawTwoCardTest() {
-        final DrawTrackingGame game = new DrawTrackingGame(new gameSetting(0, 2), List.of(
+        final DrawTrackingGame game = new DrawTrackingGame(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new DrawTwoCard(CardColor.RED),
                         new NumberCard(CardColor.YELLOW, 1))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
@@ -314,7 +313,7 @@ public class PlayCardInteractorTest {
     // failures because color doesn't match.
     @Test
     void failureColorUnmatchPlayDrawTwoCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new DrawTwoCard(CardColor.BLUE))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new NumberCard(CardColor.RED, 4), CardColor.RED);
@@ -330,7 +329,7 @@ public class PlayCardInteractorTest {
     // failures because symbol doesn't match.
     @Test
     void failureSymbolUnmatchPlayDrawTwoCardTest() {
-        final Game game = new GameFactory().create(new gameSetting(0, 2), List.of(
+        final Game game = new GameFactory().create(new GameSetting(0, 2), List.of(
                 new Player("alice", List.of(new DrawTwoCard(CardColor.BLUE))),
                 new Player("bob", List.of(new NumberCard(CardColor.GREEN, 2)))), new Deck(),
                 new ReverseCard(CardColor.RED), CardColor.RED);
@@ -378,7 +377,7 @@ public class PlayCardInteractorTest {
     private static class DrawTrackingGame extends Game {
         private int cardsDrawnForNextPlayer;
 
-        DrawTrackingGame(gameSetting settings, List<Player> players, Deck drawPile,
+        DrawTrackingGame(GameSetting settings, List<Player> players, Deck drawPile,
                          Card firstDiscard, CardColor initialColor) {
             super(settings, players, drawPile, firstDiscard, initialColor);
         }

@@ -10,6 +10,12 @@ public final class TurnManager {
     private Direction direction;
     private boolean skipPending;
 
+    /**
+     * Creates turn management for a game with two to four players.
+     *
+     * @param playerCount the total number of players
+     * @throws IllegalArgumentException if playerCount is outside 2 to 4
+     */
     public TurnManager(int playerCount) {
         if (playerCount < 2 || playerCount > 4) {
             throw new IllegalArgumentException(
@@ -21,6 +27,7 @@ public final class TurnManager {
         this.direction = Direction.CLOCKWISE;
         this.skipPending = false;
     }
+
     public int getCurrentPlayerIndex() {
         return currentPlayerIndex;
     }

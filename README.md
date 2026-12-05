@@ -291,7 +291,7 @@ Extends `Player` and represents a bot player.
 Represents a single UNO game and manages its current state, including players, card piles, turn order, direction, and active colour.
 
 - **Class Relationships:**
-    - Uses `Player`, `Deck`, `Card`, `CardColor`, `Direction`, and `gameSetting`.
+    - Uses `Player`, `Deck`, `Card`, `CardColor`, `Direction`, and `GameSetting`.
     - Supports both human players and bot players.
 
 - **Game State:**

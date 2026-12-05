@@ -5,12 +5,11 @@ import entity.Deck;
 import entity.Direction;
 import entity.Game;
 import entity.Player;
-import entity.gameSetting;
+import entity.GameSetting;
 import entity.card.CardColor;
 import entity.card.NumberCard;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
-import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
 import use_case.botturns.BotTurnsInputBoundary;
 import use_case.botturns.BotTurnsInteractor;
@@ -91,7 +90,7 @@ class InGamePresentationTest {
         for (int cardNumber = 0; cardNumber < 24; cardNumber++) {
             drawPile.addCard(new NumberCard(CardColor.BLUE, cardNumber % 10));
         }
-        final Game game = new Game(new gameSetting(3, 7), List.of(alice, maya, noah, ava),
+        final Game game = new Game(new GameSetting(3, 7), List.of(alice, maya, noah, ava),
                 drawPile, new NumberCard(CardColor.RED, 1), CardColor.RED);
         final InMemoryGameDataAccessObject gameDataAccess = new InMemoryGameDataAccessObject();
         gameDataAccess.saveGame(game);

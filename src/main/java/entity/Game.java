@@ -1,14 +1,15 @@
 package entity;
 
+
 import entity.card.Card;
 import entity.card.CardColor;
 import entity.card.ColoredCard;
+import entity.card.DrawTwoCard;
 import entity.card.NumberCard;
 import entity.card.ReverseCard;
 import entity.card.SkipCard;
 import entity.card.WildCard;
 import entity.card.WildDrawFourCard;
-import entity.card.DrawTwoCard;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -33,7 +34,7 @@ public class Game {
     // Unique identifier for this game.
     private final String gameId;
     // Configuration for this game, such as bot count and initial hand size.
-    private final gameSetting settings;
+    private final GameSetting settings;
     // Players in seating order, including both humans and bots.
     private final List<Player> players;
     // Manages the draw pile and discard pile.
@@ -66,7 +67,7 @@ public class Game {
      * @throws NullPointerException     if a required argument or player is null
      * @throws IllegalArgumentException if there are fewer than two or more than four players
      */
-    public Game(gameSetting settings,
+    public Game(GameSetting settings,
                 List<Player> players,
                 Deck drawPile,
                 Card firstDiscard,
@@ -79,7 +80,7 @@ public class Game {
             throw new IllegalArgumentException(
                     "A game needs 2 to 4 players.");
         }
-        this.settings = new gameSetting(settings.getNumBots(), settings.getCardsDealt());
+        this.settings = new GameSetting(settings.getNumBots(), settings.getCardsDealt());
         this.players = List.copyOf(players);
         this.gameId = UUID.randomUUID().toString();
 
@@ -105,8 +106,8 @@ public class Game {
      *
      * @return a copy of the game settings
      */
-    public gameSetting getSettings() {
-        return new gameSetting(settings.getNumBots(),
+    public GameSetting getSettings() {
+        return new GameSetting(settings.getNumBots(),
                 settings.getCardsDealt());
     }
 
@@ -244,18 +245,32 @@ public class Game {
         return winnerId;
     }
 
+    /**
+     * Returns the number of cards owed as a pending draw penalty.
+     *
+     * @return the accumulated draw penalty, or zero if none is pending
+     */
     public int getPendingDrawCount() {
         return pendingDrawCount;
     }
 
+    /**
+     * Adds four cards to the pending draw penalty.
+     */
     public void stackDrawFour() {
         pendingDrawCount += 4;
     }
 
+    /**
+     * Adds two cards to the pending draw penalty.
+     */
     public void stackDrawTwo() {
         pendingDrawCount += 2;
     }
 
+    /**
+     * Clears the pending draw penalty.
+     */
     public void clearPendingDraw() {
         pendingDrawCount = 0;
     }
@@ -321,7 +336,7 @@ public class Game {
      *
      * @param card the card to add to the discard pile
      * @throws IllegalStateException if a winner has already been recorded
-     * @throws NullPointerException if card or a colored card's color is null
+     * @throws NullPointerException  if card or a colored card's color is null
      */
     public void addToDiscardPile(Card card) {
         if (isFinished()) {
@@ -392,8 +407,8 @@ public class Game {
      *
      * @param count the number of cards to draw
      * @throws IllegalArgumentException if count is negative
-     * @throws IllegalStateException if the game has finished
-     *         or the draw pile contains too few cards
+     * @throws IllegalStateException    if the game has finished
+     *                                  or the draw pile contains too few cards
      */
     public void drawCardsForCurrentPlayer(int count) {
         if (count < 0) {
