@@ -184,10 +184,10 @@ public class InGameView extends JPanel implements InGameViewModelListener {
      */
     private void drawOpponents(Graphics2D g, List<PlayerViewModel> opponents) {
         if (opponents.size() > 0) {
-            drawOpponent(g, opponents.get(0), 517, 3, 540, 59, 0);
+            drawOpponent(g, opponents.get(1), 517, 3, 540, 59, 0);
         }
         if (opponents.size() > 1) {
-            drawOpponent(g, opponents.get(1), 16, 279, 87, 333, -90);
+            drawOpponent(g, opponents.get(0), 16, 279, 87, 333, -90);
         }
         if (opponents.size() > 2) {
             drawOpponent(g, opponents.get(2), 1018, 279, 994, 333, 90);
