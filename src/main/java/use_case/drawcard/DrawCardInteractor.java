@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
-import use_case.botturns.BotTurnsInputBoundary;
 
 /**
  * Handles requests to draw one card and end the player's turn.
@@ -15,21 +14,18 @@ import use_case.botturns.BotTurnsInputBoundary;
 public class DrawCardInteractor implements DrawCardInputBoundary {
     private final DrawCardDataAccessInterface gameDataAccessObject;
     private final DrawCardOutputBoundary drawCardPresenter;
-    private final BotTurnsInputBoundary botTurns;
 
     /**
      * Creates the Draw Card interactor.
      *
      * @param gameDataAccessObject provides access to the active game
-     * @param drawCardPresenter presents the result of the draw
+     * @param drawCardPresenter    presents the result of the draw
      */
     public DrawCardInteractor(
             DrawCardDataAccessInterface gameDataAccessObject,
-            DrawCardOutputBoundary drawCardPresenter,
-            BotTurnsInputBoundary botTurns ) {
+            DrawCardOutputBoundary drawCardPresenter) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.drawCardPresenter = drawCardPresenter;
-        this.botTurns = botTurns;
     }
 
     /**
@@ -65,19 +61,18 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
         }
 
         try {
-            final int pendingCount = game.getPendingDrawFourCount();
+            final int pendingCount = game.getPendingDrawCount();
             final int drawCount = pendingCount > 0 ? pendingCount : 1;
 
             game.drawCardsForCurrentPlayer(drawCount);
-            game.clearPendingDrawFour();
-        }
-        catch (IllegalStateException exception) {
+            game.clearPendingDraw();
+        } catch (IllegalStateException exception) {
             drawCardPresenter.prepareFailView(exception.getMessage());
             return;
         }
 
         game.advanceTurn();
-        botTurns.execute(game);
+
         gameDataAccessObject.saveGame(game);
 
         final List<Card> updatedHand = currentPlayer.getHand();
@@ -93,7 +88,7 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
     /**
      * Creates the table state shown to the local player.
      *
-     * @param game the updated game
+     * @param game        the updated game
      * @param localPlayer the player who requested the draw
      * @return the table snapshot after drawing
      */
@@ -118,6 +113,9 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
                 game.getDirection(),
                 false,
                 game.isFinished(),
-                game.getWinnerId());
+                game.getWinnerId(),
+                game.getGameId(),
+                game.getUnoWindowId(),
+                game.getCurrentColor());
     }
 }

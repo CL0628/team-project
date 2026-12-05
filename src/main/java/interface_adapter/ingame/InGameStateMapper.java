@@ -26,6 +26,7 @@ public final class InGameStateMapper {
         state.setCurrentPlayerHand(snapshot.getLocalPlayerHand());
         state.setOtherPlayers(opponents);
         state.setTopDiscardCard(snapshot.getTopDiscardCard());
+        state.setCurrentColor(snapshot.getCurrentColor());
         state.setDrawPileCount(snapshot.getDrawPileCount());
         state.setCurrentDirection(snapshot.getCurrentDirection());
         state.setDeclareUnoVisible(snapshot.isDeclareUnoVisible());

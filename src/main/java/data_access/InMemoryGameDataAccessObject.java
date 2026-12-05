@@ -6,10 +6,12 @@ import use_case.playcard.PlayCardDataAccessInterface;
 import use_case.startgame.StartGameDataAccessInterface;
 import use_case.drawcard.DrawCardDataAccessInterface;
 import use_case.declareUno.DeclareUnoDataAccessInterface;
+import use_case.botturns.BotTurnsDataAccessInterface;
+
 
 public class InMemoryGameDataAccessObject
         implements PlayCardDataAccessInterface, StartGameDataAccessInterface, DrawCardDataAccessInterface,
-        CompleteGameDataAccessInterface, DeclareUnoDataAccessInterface {
+        CompleteGameDataAccessInterface, DeclareUnoDataAccessInterface, BotTurnsDataAccessInterface {
 
     private Game currentGame;
 

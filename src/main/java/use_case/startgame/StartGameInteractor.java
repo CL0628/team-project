@@ -113,6 +113,7 @@ public class StartGameInteractor implements StartGameInputBoundary {
         }
         return new InGameSnapshot(localPlayerId, game.getCurrentPlayer().getId(),
                 localPlayer.getHand(), opponents, game.getTopDiscard(), game.getDrawPile().size(),
-                game.getDirection(), false, game.isFinished(), game.getWinnerId());
+                game.getDirection(), false, game.isFinished(), game.getWinnerId(), game.getGameId(),
+                game.getUnoWindowId(), game.getCurrentColor());
     }
 }

@@ -27,6 +27,8 @@ import interface_adapter.completegame.CompleteGameViewModel;
 import interface_adapter.completegame.CompleteGameController;
 import interface_adapter.completegame.CompleteGamePresenter;
 import interface_adapter.completegame.CompleteGameTrigger;
+import interface_adapter.botturns.BotTurnsController;
+import interface_adapter.botturns.BotTurnsPresenter;
 
 import use_case.login.*;
 import use_case.signup.*;
@@ -44,6 +46,7 @@ import use_case.ingame.CardPlayService;
 import use_case.botturns.BotTurnsInputBoundary;
 import use_case.botturns.BotTurnsInteractor;
 import use_case.leaderboard.*;
+import use_case.botturns.BotTurnsOutputBoundary;
 
 import view.*;
 
@@ -92,8 +95,6 @@ public class AppBuilder {
     private final CardPlayService cardPlayService =
             new CardPlayService();
 
-    private final BotTurnsInputBoundary botTurns =
-            new BotTurnsInteractor(cardPlayService);
     private ViewPlayerStatsViewModel statsViewModel;
     private CompleteGameViewModel completeGameViewModel =
             new CompleteGameViewModel();
@@ -326,7 +327,7 @@ public class AppBuilder {
                 viewManagerModel, inGameViewModel);
 
         final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
-                gameDataAccessObject, playCardOutputBoundary, cardPlayService, botTurns);
+                gameDataAccessObject, playCardOutputBoundary, cardPlayService);
 
         final PlayCardController playCardController = new PlayCardController(playCardInteractor);
         inGameView.setPlayCardController(playCardController);
@@ -364,7 +365,7 @@ public class AppBuilder {
                 new DeclareUnoPresenter(inGameViewModel);
 
         final DeclareUnoInputBoundary interactor =
-                new DeclareUnoInteractor(gameDataAccessObject, presenter, botTurns);
+                new DeclareUnoInteractor(gameDataAccessObject, presenter);
 
         final DeclareUnoController controller =
                 new DeclareUnoController(interactor);
@@ -379,7 +380,7 @@ public class AppBuilder {
                 new DrawCardPresenter(inGameViewModel);
 
         final DrawCardInputBoundary interactor =
-                new DrawCardInteractor(gameDataAccessObject, presenter, botTurns);
+                new DrawCardInteractor(gameDataAccessObject, presenter);
 
         final DrawCardController controller =
                 new DrawCardController(interactor);
@@ -460,6 +461,24 @@ public class AppBuilder {
 
         inGameViewModel.addListener(
                 new CompleteGameTrigger(inGameViewModel, controller));
+
+        return this;
+    }
+
+    public AppBuilder addBotTurnsUseCase() {
+        final BotTurnsOutputBoundary presenter =
+                new BotTurnsPresenter(inGameViewModel);
+
+        final BotTurnsInputBoundary interactor =
+                new BotTurnsInteractor(
+                        gameDataAccessObject,
+                        presenter,
+                        cardPlayService);
+
+        final BotTurnsController controller =
+                new BotTurnsController(interactor);
+
+        inGameView.setBotTurnsController(controller);
 
         return this;
     }

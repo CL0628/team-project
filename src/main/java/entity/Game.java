@@ -8,6 +8,7 @@ import entity.card.ReverseCard;
 import entity.card.SkipCard;
 import entity.card.WildCard;
 import entity.card.WildDrawFourCard;
+import entity.card.DrawTwoCard;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -47,7 +48,7 @@ public class Game {
     private String winnerId;
     private Player pendingUnoPlayer;
     private String unoWindowId;
-    private int pendingDrawFourCount = 0;
+    private int pendingDrawCount = 0;
 
     /**
      * Creates a game using the supplied players, deck and initial discard.
@@ -243,16 +244,20 @@ public class Game {
         return winnerId;
     }
 
-    public int getPendingDrawFourCount() {
-        return pendingDrawFourCount;
+    public int getPendingDrawCount() {
+        return pendingDrawCount;
     }
 
     public void stackDrawFour() {
-        pendingDrawFourCount += 4;
+        pendingDrawCount += 4;
     }
 
-    public void clearPendingDrawFour() {
-        pendingDrawFourCount = 0;
+    public void stackDrawTwo() {
+        pendingDrawCount += 2;
+    }
+
+    public void clearPendingDraw() {
+        pendingDrawCount = 0;
     }
 
     /**
@@ -347,7 +352,13 @@ public class Game {
     public boolean canPlayCard(Card card) {
         Objects.requireNonNull(card, "Card cannot be null.");
 
-        if (pendingDrawFourCount > 0) {
+        if (pendingDrawCount > 0) {
+
+            if (getTopDiscard() instanceof DrawTwoCard) {
+                return card instanceof DrawTwoCard
+                        || card instanceof WildDrawFourCard;
+            }
+
             return card instanceof WildDrawFourCard;
         }
 
