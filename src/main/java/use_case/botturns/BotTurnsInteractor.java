@@ -7,6 +7,9 @@ import entity.card.CardColor;
 import entity.card.WildCard;
 
 import use_case.ingame.CardPlayService;
+import entity.Player;
+import use_case.ingame.InGameSnapshot;
+import use_case.ingame.PlayerSnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,18 +20,26 @@ import java.util.List;
 public class BotTurnsInteractor implements BotTurnsInputBoundary {
 
     private final CardPlayService cardPlayService;
+    private final BotTurnsDataAccessInterface gameDataAccessObject;
+    private final BotTurnsOutputBoundary presenter;
 
-    public BotTurnsInteractor(CardPlayService cardPlayService) {
+    public BotTurnsInteractor(BotTurnsDataAccessInterface gameDataAccessObject,
+                              BotTurnsOutputBoundary presenter,
+                              CardPlayService cardPlayService) {
+        this.gameDataAccessObject = gameDataAccessObject;
+        this.presenter = presenter;
         this.cardPlayService = cardPlayService;
     }
 
-    /**
-     * Executes consecutive bot turns.
-     *
-     * @param game the current game
-     */
+
     @Override
-    public void execute(Game game) {
+    public void execute(BotTurnsInputData inputData) {
+        if (inputData == null) {
+            return;
+        }
+
+        final Game game = gameDataAccessObject.getCurrentGame();
+
         if (game == null || game.isFinished()) {
             return;
         }
@@ -37,7 +48,13 @@ public class BotTurnsInteractor implements BotTurnsInputBoundary {
             return;
         }
 
-        while (!game.isFinished()
+        if (!game.getGameId().equals(inputData.getGameId())
+                || !game.getCurrentPlayer().getId()
+                .equals(inputData.getExpectedPlayerId())) {
+            return;
+        }
+
+        if (!game.isFinished()
                 && game.getPendingUnoPlayer() == null
                 && game.getCurrentPlayer() instanceof BotPlayer) {
 
@@ -59,7 +76,11 @@ public class BotTurnsInteractor implements BotTurnsInputBoundary {
                 game.drawCardsForCurrentPlayer(drawCount);
                 game.clearPendingDraw();
                 game.advanceTurn();
-                continue;
+                gameDataAccessObject.saveGame(game);
+                presenter.prepareSuccessView(
+                        createSnapshot(game, inputData.getLocalPlayerId()),
+                        bot.getId() + " drew " + drawCount + " cards.");
+                return;
             }
 
             final Card selectedCard = bot.chooseCard(playableCards);
@@ -74,6 +95,41 @@ public class BotTurnsInteractor implements BotTurnsInputBoundary {
             if (bot.getHand().size() == 1) {
                 bot.declareUno();
             }
+            gameDataAccessObject.saveGame(game);
+            presenter.prepareSuccessView(
+                    createSnapshot(game, inputData.getLocalPlayerId()),
+                    bot.getId() + " played a card.");
         }
+    }
+
+    private InGameSnapshot createSnapshot(
+            Game game, String localPlayerId) {
+
+        final Player localPlayer = game.getPlayers().stream()
+                .filter(player -> player.getId().equals(localPlayerId))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Local player is not in the active game."));
+
+        final List<PlayerSnapshot> opponents = new ArrayList<>();
+
+        for (Player player : game.getPlayers()) {
+            if (!player.getId().equals(localPlayerId)) {
+                opponents.add(new PlayerSnapshot(
+                        player.getId(),
+                        player.getHand().size(),
+                        player.hasDeclaredUno()));
+            }
+        }
+
+        return new InGameSnapshot(
+                localPlayerId, game.getCurrentPlayer().getId(),
+                localPlayer.getHand(), opponents,
+                game.getTopDiscard(), game.getDrawPile().size(),
+                game.getDirection(),
+                game.getPendingUnoPlayer() == localPlayer,
+                game.isFinished(), game.getWinnerId(),
+                game.getGameId(), game.getUnoWindowId(),
+                game.getCurrentColor());
     }
 }

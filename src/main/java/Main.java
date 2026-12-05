@@ -18,6 +18,7 @@ public class Main {
                 .addSignupView()
                 .addLobbyView()
                 .addInGameView()
+                .addBotTurnsUseCase()
                 .addDrawCardUseCase()
                 .addViewPlayerStatsView()
                 .addLoginUseCase()

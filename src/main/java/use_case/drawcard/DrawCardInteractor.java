@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
-import use_case.botturns.BotTurnsInputBoundary;
 
 /**
  * Handles requests to draw one card and end the player's turn.
@@ -15,7 +14,6 @@ import use_case.botturns.BotTurnsInputBoundary;
 public class DrawCardInteractor implements DrawCardInputBoundary {
     private final DrawCardDataAccessInterface gameDataAccessObject;
     private final DrawCardOutputBoundary drawCardPresenter;
-    private final BotTurnsInputBoundary botTurns;
 
     /**
      * Creates the Draw Card interactor.
@@ -25,11 +23,9 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
      */
     public DrawCardInteractor(
             DrawCardDataAccessInterface gameDataAccessObject,
-            DrawCardOutputBoundary drawCardPresenter,
-            BotTurnsInputBoundary botTurns) {
+            DrawCardOutputBoundary drawCardPresenter) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.drawCardPresenter = drawCardPresenter;
-        this.botTurns = botTurns;
     }
 
     /**
@@ -76,7 +72,7 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
         }
 
         game.advanceTurn();
-        botTurns.execute(game);
+
         gameDataAccessObject.saveGame(game);
 
         final List<Card> updatedHand = currentPlayer.getHand();

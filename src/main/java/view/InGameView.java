@@ -11,6 +11,7 @@ import interface_adapter.ingame.InGameViewModel;
 import interface_adapter.ingame.InGameViewModelListener;
 import interface_adapter.ingame.PlayerViewModel;
 import interface_adapter.playcard.PlayCardController;
+import interface_adapter.botturns.BotTurnsController;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -39,12 +40,14 @@ import java.util.Objects;
 public class InGameView extends JPanel implements InGameViewModelListener {
     private static final int DESIGN_WIDTH = 1080;
     private static final int DESIGN_HEIGHT = 610;
+    private static final int BOT_TURN_DELAY_MS = 800;
     private static final int CARD_WIDTH = 60;
     private static final int CARD_HEIGHT = 88;
     private static final int AVATAR_WIDTH = 46;
     private static final int AVATAR_HEIGHT = 44;
     private static final int MAX_VISIBLE_PILE_CARDS = 3;
     private static final Rectangle DRAW_PILE_BOUNDS = new Rectangle(355, 240, 100, 110);
+
 
     private final InGameViewModel inGameViewModel;
     private final CardImageProvider imageProvider = new CardImageProvider();
@@ -60,6 +63,8 @@ public class InGameView extends JPanel implements InGameViewModelListener {
     private javax.swing.Timer unoTimer;
     private String timedGameId;
     private String timedUnoWindowId;
+    private BotTurnsController botTurnsController;
+    private Timer botTurnTimer;
 
     /**
      * Creates the in-game table panel and connects it to its view model.
@@ -168,6 +173,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         revalidate();
         repaint();
         updateUnoTimer(state);
+        updateBotTimer(state);
     }
 
     /**
@@ -683,5 +689,58 @@ public class InGameView extends JPanel implements InGameViewModelListener {
 
         timedGameId = null;
         timedUnoWindowId = null;
+    }
+
+    public void setBotTurnsController(
+            BotTurnsController botTurnsController) {
+        this.botTurnsController = botTurnsController;
+        stateChanged();
+    }
+
+    private void stopBotTimer() {
+        if (botTurnTimer != null) {
+            botTurnTimer.stop();
+            botTurnTimer = null;
+        }
+    }
+
+    private void updateBotTimer(InGameState state) {
+        stopBotTimer();
+
+        if (botTurnsController == null
+                || state.isGameFinished()
+                || state.getGameId() == null
+                || state.getLocalPlayerId().isBlank()
+                || state.getActivePlayerId().isBlank()
+                || state.getLocalPlayerId().equals(state.getActivePlayerId())
+                || state.getUnoWindowId() != null
+                || state.isDeclareUnoVisible()) {
+            return;
+        }
+
+        final String gameId = state.getGameId();
+        final String localPlayerId = state.getLocalPlayerId();
+        final String botId = state.getActivePlayerId();
+
+        botTurnTimer = new Timer(BOT_TURN_DELAY_MS, event -> {
+            stopBotTimer();
+
+            final InGameState current = inGameViewModel.getState();
+
+            if (!isShowing()
+                    || current.isGameFinished()
+                    || current.getUnoWindowId() != null
+                    || current.isDeclareUnoVisible()
+                    || !gameId.equals(current.getGameId())
+                    || !localPlayerId.equals(current.getLocalPlayerId())
+                    || !botId.equals(current.getActivePlayerId())) {
+                return;
+            }
+
+            botTurnsController.execute(gameId, localPlayerId, botId);
+        });
+
+        botTurnTimer.setRepeats(false);
+        botTurnTimer.start();
     }
 }
