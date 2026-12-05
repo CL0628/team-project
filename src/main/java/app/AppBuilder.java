@@ -154,6 +154,7 @@ public class AppBuilder {
         lobbyView = new LobbyView(lobbyViewModel);
 
         lobbyView.addViewStatsListener(event -> {
+            statsView.refreshStatistics();
             viewManagerModel.setState(
                     ViewPlayerStatsViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();

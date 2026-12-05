@@ -37,6 +37,10 @@ public final class ViewPlayerStatsView extends BackgroundPanel
 
     private final ViewPlayerStatsViewModel viewModel;
 
+    /**
+     * Forwards requests to load the current player's statistics.
+     */
+    private final ViewPlayerStatsController controller;
     private final JLabel playerIdLabel = new JLabel();
     private final JLabel gamesPlayedLabel = new JLabel();
     private final JLabel gameWinLabel = new JLabel();
@@ -58,7 +62,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
     public ViewPlayerStatsView(ViewPlayerStatsViewModel viewModel,
                                ViewPlayerStatsController controller) {
         this.viewModel = Objects.requireNonNull(viewModel);
-        Objects.requireNonNull(controller);
+        this.controller = Objects.requireNonNull(controller);
 
         setPreferredSize(new Dimension(1080, 610));
         setLayout(new GridBagLayout());
@@ -103,7 +107,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         RoundedButton refreshButton =
                 new RoundedButton("Refresh", 180, 44);
         refreshButton.addActionListener(
-                event -> controller.execute());
+                event -> refreshStatistics());
 
         backButton.setEnabled(false);
         leaderboardButton.setEnabled(false);
@@ -122,6 +126,13 @@ public final class ViewPlayerStatsView extends BackgroundPanel
 
         add(content);
         updateView();
+    }
+
+    /**
+     * Requests the logged-in player's latest statistics through the controller.
+     */
+    public void refreshStatistics() {
+        controller.execute();
     }
 
     /**

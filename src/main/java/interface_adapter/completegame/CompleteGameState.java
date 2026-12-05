@@ -15,7 +15,7 @@ public final class CompleteGameState {
 
     private final String winnerText;
     /**
-     * Contains the winner description, or an empty string if unavailable.
+     * Contains an error message, or an empty string when no error exists.
      */
 
     private final String errorMessage;
