@@ -2,6 +2,7 @@ package use_case.ingame;
 
 import entity.Direction;
 import entity.card.Card;
+import entity.card.CardColor;
 
 import java.util.List;
 import java.util.Objects;
@@ -25,12 +26,13 @@ public final class InGameSnapshot {
     private final boolean declareUnoVisible;
     private final boolean gameFinished;
     private final String winnerId;
+    private final CardColor currentColor;
 
     public InGameSnapshot(String localPlayerId, String activePlayerId,
                           List<Card> localPlayerHand, List<PlayerSnapshot> opponents,
                           Card topDiscardCard, int drawPileCount,
                           Direction currentDirection, boolean declareUnoVisible,
-                          boolean gameFinished, String winnerId, String gameId, String unoWindowId) {
+                          boolean gameFinished, String winnerId, String gameId, String unoWindowId, CardColor currentColor) {
         this.localPlayerId = Objects.requireNonNull(localPlayerId, "localPlayerId must not be null");
         this.activePlayerId = Objects.requireNonNull(activePlayerId, "activePlayerId must not be null");
         this.localPlayerHand = List.copyOf(Objects.requireNonNull(localPlayerHand, "localPlayerHand must not be null"));
@@ -46,6 +48,7 @@ public final class InGameSnapshot {
         this.winnerId = winnerId;
         this.gameId = gameId;
         this.unoWindowId = unoWindowId;
+        this.currentColor = currentColor;
     }
 
     public InGameSnapshot(
@@ -58,12 +61,13 @@ public final class InGameSnapshot {
             Direction currentDirection,
             boolean declareUnoVisible,
             boolean gameFinished,
-            String winnerId) {
+            String winnerId,
+            CardColor currentColor) {
 
         this(localPlayerId, activePlayerId, localPlayerHand,
                 opponents, topDiscardCard, drawPileCount,
                 currentDirection, declareUnoVisible,
-                gameFinished, winnerId, null, null);
+                gameFinished, winnerId, null, null, null);
     }
 
     public String getLocalPlayerId() { return localPlayerId; }
@@ -82,5 +86,8 @@ public final class InGameSnapshot {
 
     public String getUnoWindowId() {
         return unoWindowId;
+    }
+    public CardColor getCurrentColor() {
+        return currentColor;
     }
 }

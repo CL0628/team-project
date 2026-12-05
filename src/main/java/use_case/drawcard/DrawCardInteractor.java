@@ -21,12 +21,12 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
      * Creates the Draw Card interactor.
      *
      * @param gameDataAccessObject provides access to the active game
-     * @param drawCardPresenter presents the result of the draw
+     * @param drawCardPresenter    presents the result of the draw
      */
     public DrawCardInteractor(
             DrawCardDataAccessInterface gameDataAccessObject,
             DrawCardOutputBoundary drawCardPresenter,
-            BotTurnsInputBoundary botTurns ) {
+            BotTurnsInputBoundary botTurns) {
         this.gameDataAccessObject = gameDataAccessObject;
         this.drawCardPresenter = drawCardPresenter;
         this.botTurns = botTurns;
@@ -70,8 +70,7 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
 
             game.drawCardsForCurrentPlayer(drawCount);
             game.clearPendingDraw();
-        }
-        catch (IllegalStateException exception) {
+        } catch (IllegalStateException exception) {
             drawCardPresenter.prepareFailView(exception.getMessage());
             return;
         }
@@ -93,7 +92,7 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
     /**
      * Creates the table state shown to the local player.
      *
-     * @param game the updated game
+     * @param game        the updated game
      * @param localPlayer the player who requested the draw
      * @return the table snapshot after drawing
      */
@@ -118,6 +117,9 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
                 game.getDirection(),
                 false,
                 game.isFinished(),
-                game.getWinnerId());
+                game.getWinnerId(),
+                game.getGameId(),
+                game.getUnoWindowId(),
+                game.getCurrentColor());
     }
 }

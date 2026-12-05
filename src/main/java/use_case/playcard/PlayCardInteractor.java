@@ -109,6 +109,6 @@ public class PlayCardInteractor implements PlayCardInputBoundary {
                 localPlayer.getHand(), opponents, game.getTopDiscard(), game.getDrawPile().size(),
                 game.getDirection(), localPlayer.getHand().size() == 1
                         && !localPlayer.hasDeclaredUno() && !game.isFinished(),
-                game.isFinished(), game.getWinnerId(), game.getGameId(), game.getUnoWindowId());
+                game.isFinished(), game.getWinnerId(), game.getGameId(), game.getUnoWindowId(), game.getCurrentColor());
     }
 }

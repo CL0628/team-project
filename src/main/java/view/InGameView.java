@@ -227,6 +227,11 @@ public class InGameView extends JPanel implements InGameViewModelListener {
         drawCaption(g, "DRAW", 409, 370);
         drawDiscardPile(g, 585, 252, state.getTopDiscardCard());
         drawCaption(g, "DISCARD", 609, 370);
+        if (state.getCurrentColor() != null) {
+            drawCaption(g,
+                    "Current colour: " + state.getCurrentColor().name(),
+                    DESIGN_WIDTH / 2, 393);
+        }
     }
 
     /**

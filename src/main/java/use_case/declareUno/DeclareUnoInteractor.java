@@ -150,6 +150,9 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
                 game.getDirection(),
                 false,
                 game.isFinished(),
-                game.getWinnerId());
+                game.getWinnerId(),
+                game.getGameId(),
+                game.getUnoWindowId(),
+                game.getCurrentColor());
     }
 }
