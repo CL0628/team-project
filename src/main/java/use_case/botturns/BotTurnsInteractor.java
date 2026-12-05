@@ -53,11 +53,11 @@ public class BotTurnsInteractor implements BotTurnsInputBoundary {
             }
 
             if (playableCards.isEmpty()) {
-                final int pendingCount = game.getPendingDrawFourCount();
+                final int pendingCount = game.getPendingDrawCount();
                 final int drawCount = pendingCount > 0 ? pendingCount : 1;
 
                 game.drawCardsForCurrentPlayer(drawCount);
-                game.clearPendingDrawFour();
+                game.clearPendingDraw();
                 game.advanceTurn();
                 continue;
             }

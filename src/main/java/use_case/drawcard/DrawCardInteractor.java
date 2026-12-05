@@ -65,11 +65,11 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
         }
 
         try {
-            final int pendingCount = game.getPendingDrawFourCount();
+            final int pendingCount = game.getPendingDrawCount();
             final int drawCount = pendingCount > 0 ? pendingCount : 1;
 
             game.drawCardsForCurrentPlayer(drawCount);
-            game.clearPendingDrawFour();
+            game.clearPendingDraw();
         }
         catch (IllegalStateException exception) {
             drawCardPresenter.prepareFailView(exception.getMessage());

@@ -24,10 +24,9 @@ public class DrawTwoCard extends ColoredCard implements CardEffect {
      */
     @Override
     public String applyEffect(Game game) {
-        String nextPlayer = game.getNextPlayer().getId();
-        game.drawCardsForNextPlayer(2);
-        game.skipNextPlayer();
-        return nextPlayer + " draws two cards";
+        game.stackDrawTwo();
+        return "Pending draw penalty: "
+                + game.getPendingDrawCount() + " cards.";
     }
 
     /**
