@@ -40,7 +40,7 @@ import java.util.Objects;
 public class InGameView extends JPanel implements InGameViewModelListener {
     private static final int DESIGN_WIDTH = 1080;
     private static final int DESIGN_HEIGHT = 610;
-    private static final int BOT_TURN_DELAY_MS = 800;
+    private static final int BOT_TURN_DELAY_MS = 3000;
     private static final int CARD_WIDTH = 60;
     private static final int CARD_HEIGHT = 88;
     private static final int AVATAR_WIDTH = 46;
@@ -184,13 +184,13 @@ public class InGameView extends JPanel implements InGameViewModelListener {
      */
     private void drawOpponents(Graphics2D g, List<PlayerViewModel> opponents) {
         if (opponents.size() > 0) {
-            drawOpponent(g, opponents.get(1), 517, 3, 540, 59, 0);
+            drawOpponent(g, opponents.get(1), 517, 3, 540, 63, 0);
         }
         if (opponents.size() > 1) {
-            drawOpponent(g, opponents.get(0), 16, 279, 87, 333, -90);
+            drawOpponent(g, opponents.get(0), 16, 279, 39, 340, -90);
         }
         if (opponents.size() > 2) {
-            drawOpponent(g, opponents.get(2), 1018, 279, 994, 333, 90);
+            drawOpponent(g, opponents.get(2), 1018, 279, 1041, 340, 90);
         }
     }
 
@@ -218,7 +218,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
             drawSideHand(g, 79, 213, handDegrees, opponent.getHandSize());
         }
         else {
-            drawSideHand(g, 1001, 213, handDegrees, opponent.getHandSize());
+            drawSideHand(g, 935, 213, handDegrees, opponent.getHandSize());
         }
     }
 
@@ -402,7 +402,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
     }
 
     /**
-     * Draws centered white player-name text at a design position.
+     * Draws centered black player-name text at a design position.
      *
      * @param g the graphics context for the board
      * @param text the text to draw
@@ -412,7 +412,7 @@ public class InGameView extends JPanel implements InGameViewModelListener {
     private void drawTitle(Graphics2D g, String text, int x, int y) {
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 15));
         final int width = g.getFontMetrics().stringWidth(text);
-        g.setColor(Color.WHITE);
+        g.setColor(Color.BLACK);
         g.drawString(text, x - width / 2, y);
     }
 
