@@ -1,17 +1,12 @@
 package use_case.ingame;
 
 import entity.Game;
-import entity.card.CardColor;
 import entity.Player;
 import entity.card.Card;
 import entity.card.CardColor;
 import entity.card.CardEffect;
 import entity.card.ColorSelectable;
 import entity.card.WildCard;
-import entity.card.SkipCard;
-import entity.card.ReverseCard;
-import entity.card.DrawTwoCard;
-import entity.card.WildDrawFourCard;
 
 /**
  * Handles card plays shared by human players and bots.

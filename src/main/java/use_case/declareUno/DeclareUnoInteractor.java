@@ -2,11 +2,10 @@ package use_case.declareUno;
 
 import entity.Game;
 import entity.Player;
-import use_case.ingame.InGameSnapshot;
-import use_case.ingame.PlayerSnapshot;
-
 import java.util.ArrayList;
 import java.util.List;
+import use_case.ingame.InGameSnapshot;
+import use_case.ingame.PlayerSnapshot;
 
 /**
  * Handles a player's request to declare UNO.
@@ -50,7 +49,7 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
                 : game.getCurrentPlayer();
 
         if (inputData == null
-                || !player.getId().equals(inputData.getPlayerID())) {
+                || !player.getId().equals(inputData.getPlayerId())) {
             presenter.prepareFailView("It is not this player's turn.");
             return;
         }
@@ -104,8 +103,8 @@ public class DeclareUnoInteractor implements DeclareUnoInputBoundary {
 
         try {
             penaltyApplied = game.applyPendingUnoPenalty();
-        }
-        catch (IllegalStateException exception) {
+
+        } catch (IllegalStateException exception) {
             presenter.prepareFailView(exception.getMessage());
             return;
         }

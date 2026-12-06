@@ -13,6 +13,11 @@ public class BotTurnsPresenter implements BotTurnsOutputBoundary {
     private final InGameStateMapper stateMapper =
             new InGameStateMapper();
 
+    /**
+     * Creates the bot turns presenter.
+     *
+     * @param viewModel the in-game view model to update
+     */
     public BotTurnsPresenter(InGameViewModel viewModel) {
         this.viewModel = viewModel;
     }

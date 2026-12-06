@@ -1,11 +1,16 @@
 package view;
 
-import javax.imageio.ImageIO;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
+import javax.imageio.ImageIO;
+import javax.swing.JPanel;
+
 
 /**
  * A panel that draws the UNO background image, stretched to fill the panel.
@@ -15,15 +20,28 @@ public class BackgroundPanel extends JPanel {
 
     private final BufferedImage image;
 
+    /**
+     * Creates a panel with the default login background.
+     */
     public BackgroundPanel() {
         image = loadImage("/backgrounds/login_background.png");
     }
 
+    /**
+     * Creates a panel with the specified background image.
+     *
+     * @param imagePath the resource path of the background image
+     */
     public BackgroundPanel(String imagePath) {
         image = loadImage(imagePath);
     }
 
-    /** Loads an image from src/main/resources, or returns null if it's missing. */
+    /**
+     * Loads a background image from application resources.
+     *
+     * @param path the image resource path
+     * @return the image, or null if it is missing or cannot be read
+     */
     private static BufferedImage loadImage(String path) {
         URL url = BackgroundPanel.class.getResource(path);
         if (url == null) {
@@ -32,8 +50,7 @@ public class BackgroundPanel extends JPanel {
         }
         try {
             return ImageIO.read(url);
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             System.err.println("Could not read background image: " + e.getMessage());
             return null;
         }
@@ -52,14 +69,15 @@ public class BackgroundPanel extends JPanel {
                     RenderingHints.VALUE_INTERPOLATION_BICUBIC);
 
             // Scale so the image covers the whole panel (cropping a little if needed)
-            double scale = Math.max((double) w / image.getWidth(), (double) h / image.getHeight());
+            double scale = Math.max((double) w / image.getWidth(),
+                    (double) h / image.getHeight());
             int imgW = (int) Math.ceil(image.getWidth() * scale);
             int imgH = (int) Math.ceil(image.getHeight() * scale);
             g2.drawImage(image, (w - imgW) / 2, (h - imgH) / 2, imgW, imgH, null);
-        }
-        else {
+        } else {
             // Fallback: dark on the left, deep red on the right
-            g2.setPaint(new GradientPaint(0, 0, new Color(20, 3, 5), w, 0, new Color(122, 7, 10)));
+            g2.setPaint(new GradientPaint(0, 0,
+                    new Color(20, 3, 5), w, 0, new Color(122, 7, 10)));
             g2.fillRect(0, 0, w, h);
         }
     }

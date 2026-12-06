@@ -1,21 +1,20 @@
 package use_case.botturns;
 
-import entity.Game;
 import entity.BotPlayer;
+import entity.Game;
+import entity.Player;
 import entity.card.Card;
 import entity.card.CardColor;
 import entity.card.WildCard;
-
+import java.util.ArrayList;
+import java.util.List;
 import use_case.ingame.CardPlayService;
-import entity.Player;
 import use_case.ingame.InGameSnapshot;
 import use_case.ingame.PlayerSnapshot;
 
-import java.util.ArrayList;
-import java.util.List;
 
 /**
- * Resolves bot turns until a human can act or the game ends.
+ * Executes one bot turn and presents the updated game state.
  */
 public class BotTurnsInteractor implements BotTurnsInputBoundary {
 
@@ -23,6 +22,13 @@ public class BotTurnsInteractor implements BotTurnsInputBoundary {
     private final BotTurnsDataAccessInterface gameDataAccessObject;
     private final BotTurnsOutputBoundary presenter;
 
+    /**
+     * Creates the bot turns interactor.
+     *
+     * @param gameDataAccessObject the data access object for the current game
+     * @param presenter the presenter for bot turn results
+     * @param cardPlayService the service that plays cards and applies effects
+     */
     public BotTurnsInteractor(BotTurnsDataAccessInterface gameDataAccessObject,
                               BotTurnsOutputBoundary presenter,
                               CardPlayService cardPlayService) {

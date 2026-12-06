@@ -9,6 +9,13 @@ public class BotTurnsInputData {
     private final String localPlayerId;
     private final String expectedPlayerId;
 
+    /**
+     * Creates the input data for a bot turn.
+     *
+     * @param gameId the current game's identifier
+     * @param localPlayerId the local player's identifier
+     * @param expectedPlayerId the bot expected to take this turn
+     */
     public BotTurnsInputData(String gameId,
                              String localPlayerId,
                              String expectedPlayerId) {
