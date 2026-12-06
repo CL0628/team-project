@@ -5,7 +5,7 @@ import entity.Game;
 /**
  * Represents a wild draw four card in UNO, which is a type of wild card.
  */
-public class WildDrawFourCard extends WildCard implements CardEffect {
+public class WildDrawFourCard extends WildCard implements CardEffect, ColorSelectable {
 
     /**
      * Applying a WildDrawFourCard changes the currentColor of the game to the choice of
@@ -14,8 +14,13 @@ public class WildDrawFourCard extends WildCard implements CardEffect {
      * @param game The current Game that is running.
      */
     @Override
-    public void applyEffect(Game game) {
-        super.applyEffect(game); // ths call to super changes the color of current game
+    public String applyEffect(Game game) {
+        String changeColorMsg = super.applyEffect(game);
+
+        game.stackDrawFour();
+
+        return changeColorMsg + ". Pending draw penalty: "
+                + game.getPendingDrawCount() + " cards.";
     }
 
     /**

@@ -3,13 +3,24 @@ package view;
 import interface_adapter.viewplayerstats.ViewPlayerStatsController;
 import interface_adapter.viewplayerstats.ViewPlayerStatsState;
 import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionListener;
-import javax.swing.*;
-import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Objects;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 /**
  * Displays player statistics and forwards refresh requests
@@ -26,24 +37,32 @@ public final class ViewPlayerStatsView extends BackgroundPanel
 
     private final ViewPlayerStatsViewModel viewModel;
 
-    // Display text prepared by the presenter.
+    /**
+     * Forwards requests to load the current player's statistics.
+     */
+    private final ViewPlayerStatsController controller;
     private final JLabel playerIdLabel = new JLabel();
     private final JLabel gamesPlayedLabel = new JLabel();
     private final JLabel gameWinLabel = new JLabel();
     private final JLabel winRateLabel = new JLabel();
     private final JLabel unoCallsMadeLabel = new JLabel();
 
-    // Displays an error message when statistics cannot be loaded.
     private final JLabel errorLabel = new JLabel(" ");
 
-    // Holds the achievement names currently displayed in the list.
     private final DefaultListModel<String> achievementsModel =
             new DefaultListModel<>();
 
+    /**
+     * Creates the statistics screen and connects its refresh action.
+     *
+     * @param viewModel  supplies the statistics display state
+     * @param controller handles requests to refresh player statistics
+     * @throws NullPointerException if either argument is null
+     */
     public ViewPlayerStatsView(ViewPlayerStatsViewModel viewModel,
                                ViewPlayerStatsController controller) {
         this.viewModel = Objects.requireNonNull(viewModel);
-        Objects.requireNonNull(controller);
+        this.controller = Objects.requireNonNull(controller);
 
         setPreferredSize(new Dimension(1080, 610));
         setLayout(new GridBagLayout());
@@ -88,7 +107,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         RoundedButton refreshButton =
                 new RoundedButton("Refresh", 180, 44);
         refreshButton.addActionListener(
-                event -> controller.execute());
+                event -> refreshStatistics());
 
         backButton.setEnabled(false);
         leaderboardButton.setEnabled(false);
@@ -110,6 +129,13 @@ public final class ViewPlayerStatsView extends BackgroundPanel
     }
 
     /**
+     * Requests the logged-in player's latest statistics through the controller.
+     */
+    public void refreshStatistics() {
+        controller.execute();
+    }
+
+    /**
      * Adds a statistic name and its value label to the grid.
      */
     private static void addStatRow(JPanel panel,
@@ -118,6 +144,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         panel.add(new JLabel(name));
         panel.add(valueLabel);
     }
+
     /**
      * Registers the action for returning to the lobby.
      *
@@ -167,13 +194,10 @@ public final class ViewPlayerStatsView extends BackgroundPanel
      */
     @Override
     public void propertyChange(PropertyChangeEvent event) {
-        if ("state".equals(event.getPropertyName())) {
-            if (SwingUtilities.isEventDispatchThread()) {
-                updateView();
-            }
-            else {
-                SwingUtilities.invokeLater(this::updateView);
-            }
+        if (SwingUtilities.isEventDispatchThread()) {
+            updateView();
+        } else {
+            SwingUtilities.invokeLater(this::updateView);
         }
     }
 

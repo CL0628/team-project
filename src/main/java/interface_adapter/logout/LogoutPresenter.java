@@ -9,9 +9,8 @@ import interface_adapter.login.LoginState;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.viewplayerstats.ViewPlayerStatsState;
 import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
-import use_case.logout.LogoutOutputBoundary;
-
 import java.util.Objects;
+import usecase.logout.LogoutOutputBoundary;
 
 /**
  * Resets player-specific display state and shows the login screen

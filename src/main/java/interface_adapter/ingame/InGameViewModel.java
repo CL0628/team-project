@@ -3,6 +3,9 @@ package interface_adapter.ingame;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Stores the in-game view state and notifies listeners of changes.
+ */
 public class InGameViewModel {
 
     private final List<InGameViewModelListener> listeners = new ArrayList<>();
@@ -19,10 +22,18 @@ public class InGameViewModel {
         this.state = state;
     }
 
+    /**
+     * Registers a listener for changes to the in-game state.
+     *
+     * @param listener the listener to register
+     */
     public void addListener(InGameViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notifies all registered listeners that the in-game state has changed.
+     */
     public void notifyStateChanged() {
         for (InGameViewModelListener listener : listeners) {
             listener.stateChanged();

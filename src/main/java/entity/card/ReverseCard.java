@@ -22,8 +22,9 @@ public class ReverseCard extends ColoredCard implements CardEffect {
      * @param game The current Game that is running.
      */
     @Override
-    public void applyEffect(Game game) {
-
+    public String applyEffect(Game game) {
+        game.reverseDirection();
+        return "Direction reversed";
     }
 
     /**

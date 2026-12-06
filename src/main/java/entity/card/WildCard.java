@@ -6,30 +6,32 @@ import entity.Player;
 /**
  * Represents the wild card in UNO.
  */
-public class WildCard extends Card implements CardEffect {
+public class WildCard extends Card implements CardEffect, ColorSelectable {
+
+    private CardColor chosenColor;
 
     /**
-     * Lets the player choose a color out of red, yellow, green, and blue.
-     * Not implemented yet. Always return RED for now.
-     *
-     * @return Color choice from player.
+     * Sets the color chosen by the player.
      */
-    public CardColor chooseColor() {
-        return CardColor.RED;
+    public void getChosenColor(CardColor color) {
+        chosenColor = color;
     }
 
     /**
-     * Applying a WildCard changes the currentColor of the game to the choice of the player, who
-     * played a WildCard
+     * Applying a WildCard changes the currentColor of the game to the choice of the player.
      *
      * @param game The current Game that is running.
      */
     @Override
-    public void applyEffect(Game game) {
-
+    public String applyEffect(Game game) {
+        game.changeColor(chosenColor);
+        String player = game.getCurrentPlayer().getId();
+        return player + " changed the color to " + chosenColor;
     }
 
     /**
+     * Return CardType.
+     *
      * @return CardType of this card
      */
     @Override

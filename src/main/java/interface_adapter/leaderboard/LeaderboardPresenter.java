@@ -1,8 +1,8 @@
 package interface_adapter.leaderboard;
 
 import entity.LeaderboardEntry;
-import use_case.leaderboard.LeaderboardOutputBoundary;
-import use_case.leaderboard.LeaderboardOutputData;
+import usecase.leaderboard.LeaderboardOutputBoundary;
+import usecase.leaderboard.LeaderboardOutputData;
 
 import java.util.ArrayList;
 import java.util.List;

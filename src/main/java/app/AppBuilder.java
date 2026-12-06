@@ -1,15 +1,17 @@
 package app;
 
-import data_access.FilePlayerDataAccessObject;
-import data_access.HttpTransport;
-import data_access.InMemoryGameDataAccessObject;
-import data_access.LocalLeaderboardDataAccessObject;
-import data_access.LootLockerLeaderboardDataAccessObject;
+import dataaccess.FilePlayerDataAccessObject;
+import dataaccess.HttpTransport;
+import dataaccess.InMemoryGameDataAccessObject;
+import dataaccess.LocalLeaderboardDataAccessObject;
+import dataaccess.LootLockerLeaderboardDataAccessObject;
 import entity.DeckFactory;
 import entity.GameFactory;
 import entity.PlayerDataFactory;
 import entity.PlayerFactory;
 import interface_adapter.*;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
 import interface_adapter.login.*;
 import interface_adapter.signup.*;
 import interface_adapter.viewplayerstats.*;
@@ -19,16 +21,30 @@ import interface_adapter.ingame.*;
 import interface_adapter.lobby.*;
 import interface_adapter.leaderboard.*;
 import interface_adapter.startgame.*;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
+import interface_adapter.completegame.CompleteGameViewModel;
+import interface_adapter.completegame.CompleteGameController;
+import interface_adapter.completegame.CompleteGamePresenter;
+import interface_adapter.completegame.CompleteGameTrigger;
+import interface_adapter.botturns.BotTurnsController;
+import interface_adapter.botturns.BotTurnsPresenter;
 
-import use_case.login.*;
-import use_case.signup.*;
-import use_case.ingame.*;
-import use_case.playcard.*;
-import use_case.declareUno.*;
-import use_case.drawcard.*;
-import use_case.startgame.*;
-import use_case.viewplayerstats.*;
-import use_case.leaderboard.*;
+import usecase.login.*;
+import usecase.signup.*;
+import usecase.playcard.*;
+import usecase.declareUno.*;
+import usecase.drawcard.*;
+import usecase.startgame.*;
+import usecase.completegame.*;
+import usecase.logout.LogoutInputBoundary;
+import usecase.logout.LogoutInteractor;
+import usecase.logout.LogoutOutputBoundary;
+import usecase.ingame.CardPlayService;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.leaderboard.*;
+import usecase.botturns.BotTurnsOutputBoundary;
 
 import view.*;
 
@@ -74,6 +90,12 @@ public class AppBuilder {
     private final InMemoryGameDataAccessObject gameDataAccessObject =
             new InMemoryGameDataAccessObject();
 
+    private final CardPlayService cardPlayService =
+            new CardPlayService();
+
+    private ViewPlayerStatsViewModel statsViewModel;
+    private CompleteGameViewModel completeGameViewModel =
+            new CompleteGameViewModel();
     private LoginViewModel loginViewModel;
     private LoginView loginView;
     private SignupViewModel signupViewModel;
@@ -87,6 +109,7 @@ public class AppBuilder {
     private LeaderboardView leaderboardView;
     /** The screen the leaderboard's back button returns to (the one that opened it). */
     private String leaderboardReturnView = LobbyViewModel.VIEW_NAME;
+
 
     /**
      * Creates an empty builder.
@@ -129,6 +152,7 @@ public class AppBuilder {
         lobbyView = new LobbyView(lobbyViewModel);
 
         lobbyView.addViewStatsListener(event -> {
+            statsView.refreshStatistics();
             viewManagerModel.setState(
                     ViewPlayerStatsViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
@@ -144,10 +168,12 @@ public class AppBuilder {
      * @return this builder
      */
     public AppBuilder addViewPlayerStatsView() {
+        statsViewModel = new ViewPlayerStatsViewModel();
         statsView =
                 ViewPlayerStatsFactory.create(
                         playerDataAccessObject,
-                        playerDataAccessObject);
+                        playerDataAccessObject,
+                        statsViewModel);
 
         statsView.addBackListener(event -> {
             viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
@@ -300,7 +326,7 @@ public class AppBuilder {
                 viewManagerModel, inGameViewModel);
 
         final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
-                gameDataAccessObject, playCardOutputBoundary);
+                gameDataAccessObject, playCardOutputBoundary, cardPlayService);
 
         final PlayCardController playCardController = new PlayCardController(playCardInteractor);
         inGameView.setPlayCardController(playCardController);
@@ -320,18 +346,46 @@ public class AppBuilder {
                 new PlayerFactory(), new GameFactory());
         final StartGameController startGameController = new StartGameController(startGameInteractor);
 
-        lobbyView.addStartGameListener(event -> startGameController.execute(
-                lobbyViewModel.getState().getUsername()));
+        lobbyView.addStartGameListener(event ->
+        {final Integer cardsDealt = GameSetupView.showDialog(lobbyView);
+
+        if (cardsDealt != null) {
+            startGameController.execute(
+                    lobbyViewModel.getState().getUsername(),
+                    cardsDealt);
+        }
+        });
         return this;
     }
 
     public AppBuilder addDeclareUnoUseCase() {
-        // TODO: implement this method.
+
+        final DeclareUnoOutputBoundary presenter =
+                new DeclareUnoPresenter(inGameViewModel);
+
+        final DeclareUnoInputBoundary interactor =
+                new DeclareUnoInteractor(gameDataAccessObject, presenter);
+
+        final DeclareUnoController controller =
+                new DeclareUnoController(interactor);
+
+        inGameView.setDeclareUnoController(controller);
+
         return this;
     }
 
     public AppBuilder addDrawCardUseCase() {
-        // TODO: implement this method.
+        final DrawCardOutputBoundary presenter =
+                new DrawCardPresenter(inGameViewModel);
+
+        final DrawCardInputBoundary interactor =
+                new DrawCardInteractor(gameDataAccessObject, presenter);
+
+        final DrawCardController controller =
+                new DrawCardController(interactor);
+
+        inGameView.setDrawCardController(controller);
+
         return this;
     }
 
@@ -348,5 +402,83 @@ public class AppBuilder {
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
         return application;
+    }
+
+    /**
+     * Connects the lobby's logout action to the Logout use case.
+     *
+     * @return this builder
+     */
+    public AppBuilder addLogoutUseCase() {
+        final LogoutOutputBoundary presenter =
+                new LogoutPresenter(
+                        viewManagerModel,
+                        loginViewModel,
+                        lobbyViewModel,
+                        statsViewModel,
+                        completeGameViewModel);
+
+        final LogoutInputBoundary interactor =
+                new LogoutInteractor(playerDataAccessObject, presenter);
+
+        final LogoutController controller =
+                new LogoutController(interactor);
+
+        lobbyView.addLogoutListener(event -> controller.execute());
+        return this;
+    }
+    /**
+     * Creates the result screen and connects automatic game completion.
+     *
+     * @return this builder
+     */
+    public AppBuilder addCompleteGameView() {
+        final CompleteGameOutputBoundary presenter =
+                new CompleteGamePresenter(
+                        viewManagerModel, completeGameViewModel);
+
+        final CompleteGameInputBoundary interactor =
+                new CompleteGameInteractor(
+                        gameDataAccessObject,
+                        playerDataAccessObject,
+                        playerDataAccessObject,
+                        presenter);
+
+        final CompleteGameController controller =
+                new CompleteGameController(interactor);
+
+        final CompleteGameView completeGameView =
+                new CompleteGameView(completeGameViewModel, controller);
+
+        completeGameView.addBackListener(event -> {
+            viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
+        cardPanel.add(
+                completeGameView, CompleteGameViewModel.VIEW_NAME);
+
+        inGameViewModel.addListener(
+                new CompleteGameTrigger(inGameViewModel, controller));
+
+        return this;
+    }
+
+    public AppBuilder addBotTurnsUseCase() {
+        final BotTurnsOutputBoundary presenter =
+                new BotTurnsPresenter(inGameViewModel);
+
+        final BotTurnsInputBoundary interactor =
+                new BotTurnsInteractor(
+                        gameDataAccessObject,
+                        presenter,
+                        cardPlayService);
+
+        final BotTurnsController controller =
+                new BotTurnsController(interactor);
+
+        inGameView.setBotTurnsController(controller);
+
+        return this;
     }
 }

@@ -18,13 +18,15 @@ public class DrawTwoCard extends ColoredCard implements CardEffect {
 
     /**
      * Apply the effect of the card in a game. DrawTwoCard forces the next player
-     * to draw two cards from drawPile.
+     * to draw two cards from drawPile and skips the player.
      *
      * @param game The current Game that is running.
      */
     @Override
-    public void applyEffect(Game game) {
-
+    public String applyEffect(Game game) {
+        game.stackDrawTwo();
+        return "Pending draw penalty: "
+                + game.getPendingDrawCount() + " cards.";
     }
 
     /**

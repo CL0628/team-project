@@ -1,22 +1,24 @@
 package interface_adapter.ingame;
 
-import data_access.InMemoryGameDataAccessObject;
+import dataaccess.InMemoryGameDataAccessObject;
 import entity.Deck;
 import entity.Direction;
 import entity.Game;
 import entity.Player;
-import entity.gameSetting;
+import entity.GameSetting;
 import entity.card.CardColor;
 import entity.card.NumberCard;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
-import interface_adapter.ViewManagerModel;
 import org.junit.jupiter.api.Test;
-import use_case.ingame.InGameSnapshot;
-import use_case.ingame.PlayerSnapshot;
-import use_case.playcard.PlayCardInputData;
-import use_case.playcard.PlayCardInteractor;
-import use_case.playcard.PlayCardOutputData;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.ingame.CardPlayService;
+import usecase.ingame.InGameSnapshot;
+import usecase.ingame.PlayerSnapshot;
+import usecase.playcard.PlayCardInputData;
+import usecase.playcard.PlayCardInteractor;
+import usecase.playcard.PlayCardOutputData;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -88,16 +90,18 @@ class InGamePresentationTest {
         for (int cardNumber = 0; cardNumber < 24; cardNumber++) {
             drawPile.addCard(new NumberCard(CardColor.BLUE, cardNumber % 10));
         }
-        final Game game = new Game(new gameSetting(3, 7), List.of(alice, maya, noah, ava),
+        final Game game = new Game(new GameSetting(3, 7), List.of(alice, maya, noah, ava),
                 drawPile, new NumberCard(CardColor.RED, 1), CardColor.RED);
         final InMemoryGameDataAccessObject gameDataAccess = new InMemoryGameDataAccessObject();
         gameDataAccess.saveGame(game);
 
         final InGameViewModel viewModel = new InGameViewModel();
+        CardPlayService cardPlayService = new CardPlayService();
+        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
         final PlayCardInteractor interactor = new PlayCardInteractor(gameDataAccess,
-                new PlayCardPresenter(new ViewManagerModel(), viewModel));
+                new PlayCardPresenter(new ViewManagerModel(), viewModel), cardPlayService, botTurns);
 
-        interactor.execute(new PlayCardInputData("Alice", 0));
+        interactor.execute(new PlayCardInputData("Alice", 0, null));
 
         final InGameState state = viewModel.getState();
         assertEquals("Alice", state.getLocalPlayerId());

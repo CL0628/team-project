@@ -1,7 +1,7 @@
 package interface_adapter.logout;
 
 import java.util.Objects;
-import use_case.logout.LogoutInputBoundary;
+import usecase.logout.LogoutInputBoundary;
 
 /**
  * Receives logout requests from the view.

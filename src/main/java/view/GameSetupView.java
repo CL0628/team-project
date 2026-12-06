@@ -1,15 +1,24 @@
 package view;
 
-import java.awt.Component;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Window;
 import java.text.ParseException;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFormattedTextField;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
-import javax.swing.*;
 
 /**
  * Displays game setup options for a game with three bots.
@@ -35,8 +44,7 @@ public final class GameSetupView {
 
         if (parent == null) {
             owner = null;
-        }
-        else {
+        } else {
             owner = SwingUtilities.getWindowAncestor(parent);
         }
 
@@ -49,7 +57,7 @@ public final class GameSetupView {
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         dialog.setResizable(false);
 
-        Integer[] selectedCards = new Integer[1];
+        final Integer[] selectedCards = new Integer[1];
 
         BackgroundPanel background =
                 new BackgroundPanel("/backgrounds/Setting_view.png");
@@ -109,8 +117,7 @@ public final class GameSetupView {
                         ((Number) cardsSpinner.getValue()).intValue();
 
                 dialog.dispose();
-            }
-            catch (ParseException exception) {
+            } catch (ParseException exception) {
                 JOptionPane.showMessageDialog(
                         dialog,
                         "please enter a whole number between 4 and 10.",

@@ -1,10 +1,9 @@
 package entity;
 
 import entity.card.Card;
-
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Collections;
+import java.util.List;
 
 /**
  * A class representing the deck in a UNO game. Always
@@ -17,6 +16,9 @@ public class Deck {
     // and the front of the list represents the bottom of the deck
     private List<Card> cardPile;
 
+    /**
+     * Constructor of deck. Creates an empty deck.
+     */
     public Deck() {
         cardPile = new ArrayList<>();
     }
@@ -30,6 +32,7 @@ public class Deck {
 
     /**
      * Draws one card from the Deck.
+     *
      * @return the card from the top of the deck.
      */
     public Card drawCard() {
@@ -38,6 +41,7 @@ public class Deck {
 
     /**
      * Extracts a specified number of cards from the top of the Deck.
+     *
      * @param n number of cards to draw from the Deck
      * @return returns n cards from the Deck
      */
@@ -50,7 +54,8 @@ public class Deck {
     }
 
     /**
-     * Adds a single card back to the top of the Deck
+     * Adds a single card back to the top of the Deck.
+     *
      * @param card card to return back into the Deck
      */
     public void addCard(Card card) {
@@ -72,7 +77,7 @@ public class Deck {
      * @param numCards number of cards dealt for each player
      * @param players players to deal cards to
      */
-    public void DealCards(int numCards, List<Player> players) {
+    public void dealCards(int numCards, List<Player> players) {
         for (Player player : players) {
             List<Card> cardsDrawn = this.drawCards(numCards);
             player.takeCards(cardsDrawn);

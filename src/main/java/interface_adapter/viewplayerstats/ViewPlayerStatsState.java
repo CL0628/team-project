@@ -3,18 +3,50 @@ package interface_adapter.viewplayerstats;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Holds an immutable snapshot of the statistics page's display values.
+ *
+ * <p>The presenter supplies formatted text for the view to display.
+ */
 public final class ViewPlayerStatsState {
 
-
+    /**
+     * Identifies the player shown on the statistics page.
+     */
     private final String playerId;
+    /**
+     * Contains the formatted total number of games played.
+     */
     private final String gamesPlayedText;
+    /**
+     * Contains the formatted number of games won.
+     */
+
     private final String gameWinText;
+    /**
+     * Contains the formatted win percentage, such as 60%.
+     */
+
     private final String winRateText;
+    /**
+     * Contains the formatted number of UNO declarations.
+     */
+
     private final String unoCallsMadeText;
+    /**
+     * Stores an unmodifiable snapshot of the achievement names.
+     */
+
     private final List<String> achievements;
+    /**
+     * Contains an error message, or an empty string when no error exists.
+     */
+
     private final String errorMessage;
 
-
+    /**
+     * Creates an empty state for the initial or logged-out display.
+     */
     public ViewPlayerStatsState() {
         this("",
                 "",
@@ -25,6 +57,18 @@ public final class ViewPlayerStatsState {
                 "");
     }
 
+    /**
+     * Creates a statistics display state with the supplied values.
+     *
+     * @param playerId         the player's identifier
+     * @param gamesPlayedText  the formatted number of games played
+     * @param gameWinText      the formatted number of games won
+     * @param winRateText      the formatted win percentage
+     * @param unoCallsMadeText the formatted number of UNO declarations
+     * @param achievements     the achievement names to copy
+     * @param errorMessage     the error message, or an empty string for success
+     * @throws NullPointerException if an argument or achievement name is null
+     */
     public ViewPlayerStatsState(String playerId,
                                 String gamesPlayedText,
                                 String gameWinText,

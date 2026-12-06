@@ -3,11 +3,9 @@ package app;
 import interface_adapter.viewplayerstats.ViewPlayerStatsController;
 import interface_adapter.viewplayerstats.ViewPlayerStatsPresenter;
 import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
-
-import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
-import use_case.viewplayerstats.ViewPlayerStatsInteractor;
-import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
-
+import usecase.viewplayerstats.ViewPlayerStatsDataAccessInterface;
+import usecase.viewplayerstats.ViewPlayerStatsInteractor;
+import usecase.viewplayerstats.ViewPlayerStatsSessionInterface;
 import view.ViewPlayerStatsView;
 
 /**
