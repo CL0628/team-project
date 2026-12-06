@@ -1,6 +1,6 @@
 package interface_adapter.ingame;
 
-import data_access.InMemoryGameDataAccessObject;
+import dataaccess.InMemoryGameDataAccessObject;
 import entity.Deck;
 import entity.Direction;
 import entity.Game;
@@ -11,14 +11,14 @@ import entity.card.NumberCard;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.playcard.PlayCardPresenter;
 import org.junit.jupiter.api.Test;
-import use_case.botturns.BotTurnsInputBoundary;
-import use_case.botturns.BotTurnsInteractor;
-import use_case.ingame.CardPlayService;
-import use_case.ingame.InGameSnapshot;
-import use_case.ingame.PlayerSnapshot;
-import use_case.playcard.PlayCardInputData;
-import use_case.playcard.PlayCardInteractor;
-import use_case.playcard.PlayCardOutputData;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.ingame.CardPlayService;
+import usecase.ingame.InGameSnapshot;
+import usecase.ingame.PlayerSnapshot;
+import usecase.playcard.PlayCardInputData;
+import usecase.playcard.PlayCardInteractor;
+import usecase.playcard.PlayCardOutputData;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -101,7 +101,7 @@ class InGamePresentationTest {
         final PlayCardInteractor interactor = new PlayCardInteractor(gameDataAccess,
                 new PlayCardPresenter(new ViewManagerModel(), viewModel), cardPlayService, botTurns);
 
-        interactor.execute(new PlayCardInputData("Alice", 0));
+        interactor.execute(new PlayCardInputData("Alice", 0, null));
 
         final InGameState state = viewModel.getState();
         assertEquals("Alice", state.getLocalPlayerId());

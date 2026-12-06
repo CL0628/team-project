@@ -6,7 +6,7 @@ package entity.card;
 public abstract class Card {
 
     /**
-     * Getter for CardType
+     * Getter for CardType.
      *
      * @return CardType
      */

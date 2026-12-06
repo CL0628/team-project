@@ -18,8 +18,7 @@ public class WildCard extends Card implements CardEffect, ColorSelectable {
     }
 
     /**
-     * Applying a WildCard changes the currentColor of the game to the choice of the player, who
-     * played a WildCard
+     * Applying a WildCard changes the currentColor of the game to the choice of the player.
      *
      * @param game The current Game that is running.
      */
@@ -31,6 +30,8 @@ public class WildCard extends Card implements CardEffect, ColorSelectable {
     }
 
     /**
+     * Return CardType.
+     *
      * @return CardType of this card
      */
     @Override

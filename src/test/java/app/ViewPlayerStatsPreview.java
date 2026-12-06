@@ -1,8 +1,8 @@
 package app;
 
 import entity.playerData;
-import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
-import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
+import usecase.viewplayerstats.ViewPlayerStatsDataAccessInterface;
+import usecase.viewplayerstats.ViewPlayerStatsSessionInterface;
 import view.ViewPlayerStatsView;
 
 import javax.swing.*;

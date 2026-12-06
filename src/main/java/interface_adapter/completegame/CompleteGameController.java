@@ -1,7 +1,7 @@
 package interface_adapter.completegame;
 
 import java.util.Objects;
-import use_case.completegame.CompleteGameInputBoundary;
+import usecase.completegame.CompleteGameInputBoundary;
 
 
 /**

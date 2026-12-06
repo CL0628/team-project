@@ -2,8 +2,8 @@ package interface_adapter.botturns;
 
 import interface_adapter.ingame.InGameStateMapper;
 import interface_adapter.ingame.InGameViewModel;
-import use_case.botturns.BotTurnsOutputBoundary;
-import use_case.ingame.InGameSnapshot;
+import usecase.botturns.BotTurnsOutputBoundary;
+import usecase.ingame.InGameSnapshot;
 
 /**
  * Updates the table after a single bot turn.

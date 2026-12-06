@@ -2,8 +2,8 @@ package interface_adapter.declareuno;
 
 import interface_adapter.ingame.InGameStateMapper;
 import interface_adapter.ingame.InGameViewModel;
-import use_case.declareUno.DeclareUnoOutputBoundary;
-import use_case.declareUno.DeclareUnoOutputData;
+import usecase.declareUno.DeclareUnoOutputBoundary;
+import usecase.declareUno.DeclareUnoOutputData;
 
 /**
  * Presents the result of declaring UNO.

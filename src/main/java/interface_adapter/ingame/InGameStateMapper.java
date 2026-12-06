@@ -3,8 +3,8 @@ package interface_adapter.ingame;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import use_case.ingame.InGameSnapshot;
-import use_case.ingame.PlayerSnapshot;
+import usecase.ingame.InGameSnapshot;
+import usecase.ingame.PlayerSnapshot;
 
 
 

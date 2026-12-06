@@ -2,8 +2,8 @@ package interface_adapter.drawcard;
 
 import interface_adapter.ingame.InGameStateMapper;
 import interface_adapter.ingame.InGameViewModel;
-import use_case.drawcard.DrawCardOutputBoundary;
-import use_case.drawcard.DrawCardOutputData;
+import usecase.drawcard.DrawCardOutputBoundary;
+import usecase.drawcard.DrawCardOutputData;
 
 /**
  * Presents draw-card results through the in-game view model.
