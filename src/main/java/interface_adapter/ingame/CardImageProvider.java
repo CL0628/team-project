@@ -5,15 +5,26 @@ import entity.card.CardColor;
 import entity.card.CardType;
 import entity.card.ColoredCard;
 import entity.card.NumberCard;
-
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.Objects;
+import javax.imageio.ImageIO;
 
+/**
+ * Loads card images from application resources.
+ */
 public class CardImageProvider {
+
+    /**
+     * Loads the image for the given card.
+     *
+     * @param card the card whose image to load
+     * @return the card image
+     * @throws NullPointerException if the card is null
+     * @throws IllegalStateException if the image is missing or cannot be read
+     */
     public BufferedImage getImage(Card card) {
         Objects.requireNonNull(card, "Card cannot be null.");
 
@@ -26,17 +37,24 @@ public class CardImageProvider {
         try {
             final BufferedImage image = ImageIO.read(imageUrl);
             if (image == null) {
-                throw new IllegalStateException("Card image resource is not a supported image: " + path);
+                throw new IllegalStateException("Card image resource is not a supported image: "
+                        + path);
             }
             return image;
-        }
-        catch (IOException exception) {
-            throw new IllegalStateException("Could not read card image resource: " + path, exception);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Could not read card image resource: "
+                    + path, exception);
         }
     }
 
-    // Returns the ImagePath of any Card in assets
-     private String getImagePath(Card card) {
+
+    /**
+    * Returns the resource path for the given card's image.
+    *
+    * @param card the card whose image path to find
+    * @return the image resource path
+    */
+    private String getImagePath(Card card) {
         final CardType cardType = card.getCardType();
         if (cardType == CardType.WILD) {
             return "/cards/wild/wild.png";
@@ -49,7 +67,8 @@ public class CardImageProvider {
         }
 
         final CardColor color = ((ColoredCard) card).getColor();
-        final String colorName = Objects.requireNonNull(color, "Colored card color cannot be null.")
+        final String colorName = Objects.requireNonNull(color,
+                        "Colored card color cannot be null.")
                 .name().toLowerCase(Locale.ROOT);
         final String face = cardType == CardType.NUMBER
                 ? Integer.toString(((NumberCard) card).getNumber())

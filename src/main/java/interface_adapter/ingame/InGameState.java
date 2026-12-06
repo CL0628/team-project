@@ -3,7 +3,6 @@ package interface_adapter.ingame;
 import entity.Direction;
 import entity.card.Card;
 import entity.card.CardColor;
-
 import java.util.List;
 
 /**

@@ -5,8 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/players.csv" beforeDir="false" afterPath="$PROJECT_DIR$/players.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/botturns/BotTurnsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/botturns/BotTurnsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/botturns/BotTurnsPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/botturns/BotTurnsPresenter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/declareuno/DeclareUnoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/CardImageProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/CardImageProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameStateMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameStateMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/InGameViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/PlayerViewModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/ingame/PlayerViewModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsDataAccessInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsDataAccessInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsOutputBoundary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/botturns/BotTurnsOutputBoundary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/DeclareUnoInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/declareUno/UnoTimeoutInputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/declareUno/UnoTimeoutInputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/CardPlayService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/InGameSnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/InGameSnapshot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/use_case/ingame/PlayerSnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/use_case/ingame/PlayerSnapshot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/BackgroundPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/BackgroundPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/GameSetupView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/GameSetupView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/view/InGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/InGameView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/view/LobbyView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/view/LobbyView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,61 +65,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.5481045066506693" />
-      <entry key="MS500" value="4.938761266659462" />
-      <entry key="S2" value="11.623843939902434" />
-      <entry key="S5" value="18.580147171843166" />
-      <entry key="S10" value="26.361720989051822" />
-      <entry key="S30" value="39.10548030020298" />
-      <entry key="S60" value="46.37831819213015" />
-      <entry key="M2" value="70.27319331289891" />
-      <entry key="M5" value="178.03246549335145" />
-      <entry key="M10" value="305.18101367665884" />
-      <entry key="M15" value="388.430600426171" />
-      <entry key="M30" value="578.1924873498074" />
-      <entry key="H1" value="862.2666907997409" />
-      <entry key="H2" value="1203.3073460375542" />
-      <entry key="H4" value="1520.1858921387295" />
-      <entry key="D1" value="1951.3834420646099" />
-      <entry key="W1" value="2049.718279353245" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.00000000003225" />
+      <entry key="M2" value="1.000014128062612" />
+      <entry key="M5" value="1.0415388404555759" />
+      <entry key="M10" value="1.7179521769566062" />
+      <entry key="M15" value="2.932798198208829" />
+      <entry key="M30" value="6.323939906233833" />
+      <entry key="H1" value="10.975141989660832" />
+      <entry key="H2" value="54.867617885880414" />
+      <entry key="H4" value="299.8144458112646" />
+      <entry key="D1" value="1498.3913426247266" />
+      <entry key="W1" value="1994.9703305026521" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="7.258332527507674E-218" />
-      <entry key="S10" value="3.7782832027893133E-109" />
-      <entry key="S30" value="1.4342506857454536E-36" />
-      <entry key="S60" value="2.3946574047501964E-18" />
-      <entry key="M2" value="4.3104875013601224E-9" />
-      <entry key="M5" value="0.0021774705555481244" />
-      <entry key="M10" value="0.24095459398958047" />
-      <entry key="M15" value="1.3737211043744095" />
-      <entry key="M30" value="9.3744562787773" />
-      <entry key="H1" value="26.840297200102093" />
-      <entry key="H2" value="46.79831060138852" />
-      <entry key="H4" value="62.41654772230538" />
-      <entry key="D1" value="79.8839174685535" />
-      <entry key="W1" value="83.39756271592753" />
+      <entry key="S2" value="3.0020579303259155E-251" />
+      <entry key="S5" value="6.179703345084868E-101" />
+      <entry key="S10" value="7.861108919920184E-51" />
+      <entry key="S30" value="1.9883581079909206E-17" />
+      <entry key="S60" value="4.459100927306894E-9" />
+      <entry key="M2" value="6.67764998132344E-5" />
+      <entry key="M5" value="0.021372211358976802" />
+      <entry key="M10" value="0.14619237790998818" />
+      <entry key="M15" value="0.2775128857351333" />
+      <entry key="M30" value="0.5268086275127963" />
+      <entry key="H1" value="0.7582645413979932" />
+      <entry key="H2" value="2.4793580188570634" />
+      <entry key="H4" value="12.562494815469613" />
+      <entry key="D1" value="61.36746760811748" />
+      <entry key="W1" value="81.12668488169075" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.4928222077145255" />
-      <entry key="MS500" value="4.916022774913106" />
-      <entry key="S2" value="11.610803440802698" />
-      <entry key="S5" value="18.57169369480665" />
-      <entry key="S10" value="26.355620873315456" />
-      <entry key="S30" value="39.102419012886934" />
-      <entry key="S60" value="46.37649290832159" />
-      <entry key="M2" value="70.27179740088347" />
-      <entry key="M5" value="178.03320900374084" />
-      <entry key="M10" value="305.42009179921826" />
-      <entry key="M15" value="389.80085242461655" />
-      <entry key="M30" value="587.5573341643576" />
-      <entry key="H1" value="889.0731572421101" />
-      <entry key="H2" value="1249.9515530592196" />
-      <entry key="H4" value="1582.2178997045519" />
-      <entry key="D1" value="2030.4160311592427" />
-      <entry key="W1" value="2132.1386032538885" />
+      <entry key="MS100" value="0.40053493879481106" />
+      <entry key="MS500" value="0.8327757708805489" />
+      <entry key="S2" value="0.9552829363824373" />
+      <entry key="S5" value="0.9818673260931079" />
+      <entry key="S10" value="0.9908921869169763" />
+      <entry key="S30" value="0.9969547984662518" />
+      <entry key="S60" value="0.9984762423115505" />
+      <entry key="M2" value="0.999314957869183" />
+      <entry key="M5" value="1.0621010834906455" />
+      <entry key="M10" value="1.862200580161465" />
+      <entry key="M15" value="3.207900065279311" />
+      <entry key="M30" value="6.84845390111307" />
+      <entry key="H1" value="11.73177194955764" />
+      <entry key="H2" value="57.34067050520012" />
+      <entry key="H4" value="312.3047055436234" />
+      <entry key="D1" value="1559.1152284394382" />
+      <entry key="W1" value="2075.1580670581693" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -125,7 +149,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "checkstyle-Cathy",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/judyd/IdeaProjects/team-project/src/main/resources/icons",
@@ -139,7 +163,7 @@
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "configurable.group.tools",
+    "settings.editor.selected.configurable": "preferences.sourceCode.JAVA",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
@@ -288,7 +312,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java</url>
-          <line>123</line>
+          <line>122</line>
           <properties class="playcard.PlayCardInteractorTest" method="successPlayMatchingNumberCardTest">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />

@@ -26,9 +26,9 @@ public class DeclareUnoController {
      * @param playerId the ID of the player declaring UNO
      */
     public void execute(String playerId) {
-            final DeclareUnoInputData inputData =
-                    new DeclareUnoInputData(playerId);
-            interactor.execute(inputData);
+        final DeclareUnoInputData inputData =
+                new DeclareUnoInputData(playerId);
+        interactor.execute(inputData);
     }
 
     /**

@@ -10,6 +10,15 @@ public final class PlayerSnapshot {
     private final int handSize;
     private final boolean unoDeclared;
 
+    /**
+     * Creates a snapshot of a player's information.
+     *
+     * @param playerId the player's identifier
+     * @param handSize the number of cards in the player's hand
+     * @param unoDeclared whether the player has declared UNO
+     * @throws NullPointerException if the player identifier is null
+     * @throws IllegalArgumentException if the hand size is negative
+     */
     public PlayerSnapshot(String playerId, int handSize, boolean unoDeclared) {
         this.playerId = Objects.requireNonNull(playerId, "playerId must not be null");
         if (handSize < 0) {
