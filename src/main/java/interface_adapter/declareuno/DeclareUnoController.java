@@ -1,8 +1,8 @@
 package interface_adapter.declareuno;
 
-import use_case.declareUno.DeclareUnoInputBoundary;
-import use_case.declareUno.DeclareUnoInputData;
-import use_case.declareUno.UnoTimeoutInputData;
+import usecase.declareUno.DeclareUnoInputBoundary;
+import usecase.declareUno.DeclareUnoInputData;
+import usecase.declareUno.UnoTimeoutInputData;
 
 /**
  * Handles requests to declare UNO from the view.

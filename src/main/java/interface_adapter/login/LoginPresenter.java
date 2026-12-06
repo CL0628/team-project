@@ -5,8 +5,8 @@ import interface_adapter.lobby.LobbyState;
 import interface_adapter.lobby.LobbyViewModel;
 import interface_adapter.signup.SignupState;
 import interface_adapter.signup.SignupViewModel;
-import use_case.login.LoginOutputBoundary;
-import use_case.login.LoginOutputData;
+import usecase.login.LoginOutputBoundary;
+import usecase.login.LoginOutputData;
 
 /**
  * The Presenter for the Login use case: turns results into what the screens show.

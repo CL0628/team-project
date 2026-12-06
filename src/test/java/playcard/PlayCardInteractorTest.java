@@ -2,10 +2,10 @@ package playcard;
 
 import entity.*;
 import entity.card.*;
-import use_case.botturns.BotTurnsInputBoundary;
-import use_case.botturns.BotTurnsInteractor;
-import use_case.ingame.CardPlayService;
-import use_case.playcard.*;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.ingame.CardPlayService;
+import usecase.playcard.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -40,7 +40,7 @@ public class PlayCardInteractorTest {
         };
 
         final PlayCardInputData inputData =
-                new PlayCardInputData("alice", 0);
+                new PlayCardInputData("alice", 0, null);
 
         final PlayCardOutputBoundary successPresenter =
                 new PlayCardOutputBoundary() {
@@ -93,7 +93,7 @@ public class PlayCardInteractorTest {
         };
 
         final PlayCardInputData inputData =
-                new PlayCardInputData("alice", 0);
+                new PlayCardInputData("alice", 0, null);
 
         final PlayCardOutputBoundary successPresenter =
                 new PlayCardOutputBoundary() {
@@ -144,7 +144,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0, null));
     }
 
     @Test
@@ -158,7 +158,7 @@ public class PlayCardInteractorTest {
         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
-                .execute(new PlayCardInputData("alice", 0));
+                .execute(new PlayCardInputData("alice", 0, null));
         assertEquals(1, game.getCurrentPlayer().getHand().size());
         assertEquals(1, game.getDiscardPile().size());
     }
@@ -186,7 +186,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0, null));
 
         assertEquals(Direction.ANTICLOCKWISE, game.getDirection());
         game.advanceTurn();
@@ -205,7 +205,7 @@ public class PlayCardInteractorTest {
         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
-                .execute(new PlayCardInputData("alice", 0));
+                .execute(new PlayCardInputData("alice", 0, null));
         assertEquals(Direction.CLOCKWISE, game.getDirection());
         game.advanceTurn();
         assertEquals("bob", game.getCurrentPlayer().getId());
@@ -234,7 +234,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0, null));
 
         game.advanceTurn();
         assertEquals("carol", game.getCurrentPlayer().getId());
@@ -252,7 +252,7 @@ public class PlayCardInteractorTest {
         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
-                .execute(new PlayCardInputData("alice", 0));
+                .execute(new PlayCardInputData("alice", 0, null));
         game.advanceTurn();
         assertEquals("bob", game.getCurrentPlayer().getId());
     }
@@ -305,7 +305,7 @@ public class PlayCardInteractorTest {
             public void prepareFailView(String errorMessage) {
                 fail("Use case failure is unexpected: " + errorMessage);
             }
-        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0));
+        }, cardPlayService, botTurns).execute(new PlayCardInputData("alice", 0, null));
 
         assertEquals(2, game.cardsDrawnForNextPlayer);
     }
@@ -322,7 +322,7 @@ public class PlayCardInteractorTest {
         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
-                .execute(new PlayCardInputData("alice", 0));
+                .execute(new PlayCardInputData("alice", 0, null));
         assertEquals(1, game.getCurrentPlayer().getHand().size());
     }
 
@@ -338,7 +338,7 @@ public class PlayCardInteractorTest {
         BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
 
         new PlayCardInteractor(new TestGameDataAccess(game), failurePresenter(), cardPlayService, botTurns)
-                .execute(new PlayCardInputData("alice", 0));
+                .execute(new PlayCardInputData("alice", 0, null));
         assertEquals(1, game.getDiscardPile().size());
     }
 

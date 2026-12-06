@@ -1,10 +1,10 @@
 package app;
 
-import data_access.FilePlayerDataAccessObject;
-import data_access.HttpTransport;
-import data_access.InMemoryGameDataAccessObject;
-import data_access.LocalLeaderboardDataAccessObject;
-import data_access.LootLockerLeaderboardDataAccessObject;
+import dataaccess.FilePlayerDataAccessObject;
+import dataaccess.HttpTransport;
+import dataaccess.InMemoryGameDataAccessObject;
+import dataaccess.LocalLeaderboardDataAccessObject;
+import dataaccess.LootLockerLeaderboardDataAccessObject;
 import entity.DeckFactory;
 import entity.GameFactory;
 import entity.PlayerDataFactory;
@@ -30,23 +30,21 @@ import interface_adapter.completegame.CompleteGameTrigger;
 import interface_adapter.botturns.BotTurnsController;
 import interface_adapter.botturns.BotTurnsPresenter;
 
-import use_case.login.*;
-import use_case.signup.*;
-import use_case.ingame.*;
-import use_case.playcard.*;
-import use_case.declareUno.*;
-import use_case.drawcard.*;
-import use_case.startgame.*;
-import use_case.viewplayerstats.*;
-import use_case.completegame.*;
-import use_case.logout.LogoutInputBoundary;
-import use_case.logout.LogoutInteractor;
-import use_case.logout.LogoutOutputBoundary;
-import use_case.ingame.CardPlayService;
-import use_case.botturns.BotTurnsInputBoundary;
-import use_case.botturns.BotTurnsInteractor;
-import use_case.leaderboard.*;
-import use_case.botturns.BotTurnsOutputBoundary;
+import usecase.login.*;
+import usecase.signup.*;
+import usecase.playcard.*;
+import usecase.declareUno.*;
+import usecase.drawcard.*;
+import usecase.startgame.*;
+import usecase.completegame.*;
+import usecase.logout.LogoutInputBoundary;
+import usecase.logout.LogoutInteractor;
+import usecase.logout.LogoutOutputBoundary;
+import usecase.ingame.CardPlayService;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.leaderboard.*;
+import usecase.botturns.BotTurnsOutputBoundary;
 
 import view.*;
 

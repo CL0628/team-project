@@ -2,8 +2,8 @@ package interface_adapter.completegame;
 
 import interface_adapter.ViewManagerModel;
 import java.util.Objects;
-import use_case.completegame.CompleteGameOutputBoundary;
-import use_case.completegame.CompleteGameOutputData;
+import usecase.completegame.CompleteGameOutputBoundary;
+import usecase.completegame.CompleteGameOutputData;
 
 /**
  * Formats completion results and requests the result screen.

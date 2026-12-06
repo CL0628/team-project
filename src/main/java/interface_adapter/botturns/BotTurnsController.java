@@ -1,7 +1,7 @@
 package interface_adapter.botturns;
 
-import use_case.botturns.BotTurnsInputBoundary;
-import use_case.botturns.BotTurnsInputData;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInputData;
 
 /**
  * Requests a single bot turn.

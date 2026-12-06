@@ -1,7 +1,7 @@
 package interface_adapter.drawcard;
 
-import use_case.drawcard.DrawCardInputBoundary;
-import use_case.drawcard.DrawCardInputData;
+import usecase.drawcard.DrawCardInputBoundary;
+import usecase.drawcard.DrawCardInputData;
 
 /**
  * Passes draw-card requests from the view to the use case.

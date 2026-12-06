@@ -4,8 +4,8 @@ import interface_adapter.ViewManagerModel;
 import interface_adapter.ingame.InGameState;
 import interface_adapter.ingame.InGameStateMapper;
 import interface_adapter.ingame.InGameViewModel;
-import use_case.playcard.PlayCardOutputBoundary;
-import use_case.playcard.PlayCardOutputData;
+import usecase.playcard.PlayCardOutputBoundary;
+import usecase.playcard.PlayCardOutputData;
 
 import java.util.Objects;
 

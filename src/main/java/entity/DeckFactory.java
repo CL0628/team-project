@@ -9,14 +9,25 @@ import entity.card.WildCard;
 import entity.card.WildDrawFourCard;
 
 /**
- * Factory for creating common Deck objects
+ * Builds decks for UNO games.
  */
 public class DeckFactory {
 
+
+    /**
+     * Creates a deck factory.
+     */
     public DeckFactory() {
         // Factory instances are supplied to use cases by AppBuilder.
     }
 
+    /**
+     * Creates a standard 108-card UNO deck. Each color has one zero, two of each
+     * number from one through nine, and two each of Skip, Reverse, and Draw Two.
+     * The deck also includes four Wild cards and four Wild Draw Four cards.
+     *
+     * @return a new, unshuffled deck
+     */
     public Deck createStandardDeck() {
         Deck deck = new Deck();
 

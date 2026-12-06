@@ -1,8 +1,8 @@
 package interface_adapter.viewplayerstats;
 
 import java.util.Objects;
-import use_case.viewplayerstats.ViewPlayerStatsInputBoundary;
-import use_case.viewplayerstats.ViewPlayerStatsInputData;
+import usecase.viewplayerstats.ViewPlayerStatsInputBoundary;
+import usecase.viewplayerstats.ViewPlayerStatsInputData;
 
 /**
  * Forwards requests to view the current player's statistics.

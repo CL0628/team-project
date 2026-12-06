@@ -1,7 +1,7 @@
 package interface_adapter.leaderboard;
 
-import use_case.leaderboard.LeaderboardInputBoundary;
-import use_case.leaderboard.LeaderboardInputData;
+import usecase.leaderboard.LeaderboardInputBoundary;
+import usecase.leaderboard.LeaderboardInputData;
 
 import java.util.Objects;
 import java.util.concurrent.Executor;
