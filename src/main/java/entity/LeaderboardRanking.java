@@ -33,15 +33,9 @@ public final class LeaderboardRanking {
                 .thenComparing(playerData::getId, String.CASE_INSENSITIVE_ORDER));
 
         final List<LeaderboardEntry> entries = new ArrayList<>();
-        int rank = 0;
-        int previousWins = -1;
         for (int i = 0; i < winners.size(); i++) {
             final playerData player = winners.get(i);
-            if (player.getGameWin() != previousWins) {
-                rank = i + 1;
-                previousWins = player.getGameWin();
-            }
-            entries.add(new LeaderboardEntry(rank, player.getId(), player.getGameWin()));
+            entries.add(new LeaderboardEntry(i + 1, player.getId(), player.getGameWin()));
         }
         return entries;
     }
