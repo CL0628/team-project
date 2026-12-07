@@ -1,6 +1,5 @@
 package interface_adapter.viewplayerstats;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import usecase.viewplayerstats.ViewPlayerStatsOutputBoundary;
@@ -10,7 +9,7 @@ import usecase.viewplayerstats.ViewPlayerStatsOutputData;
  * Converts use-case results into the statistics page's display state.
  */
 public final class ViewPlayerStatsPresenter
-        implements ViewPlayerStatsOutputBoundary {
+    implements ViewPlayerStatsOutputBoundary {
 
     private final ViewPlayerStatsViewModel viewModel;
 
@@ -20,7 +19,7 @@ public final class ViewPlayerStatsPresenter
      * @param viewModel the model that receives display updates
      */
     public ViewPlayerStatsPresenter(
-            ViewPlayerStatsViewModel viewModel) {
+        ViewPlayerStatsViewModel viewModel) {
 
         this.viewModel = Objects.requireNonNull(viewModel);
     }
@@ -35,18 +34,17 @@ public final class ViewPlayerStatsPresenter
         Objects.requireNonNull(outputData);
 
         String winRateText = String.format(
-                Locale.ROOT,
-                "%.0f%%",
-                outputData.getWinRate() * 100);
+            Locale.ROOT,
+            "%.0f%%",
+            outputData.getWinRate() * 100);
 
         ViewPlayerStatsState state = new ViewPlayerStatsState(
-                outputData.getPlayerId(),
-                String.valueOf(outputData.getGamesPlayed()),
-                String.valueOf(outputData.getGameWin()),
-                winRateText,
-                String.valueOf(outputData.getUnoCallsMade()),
-                outputData.getAchievements(),
-                "");
+            outputData.getPlayerId(),
+            String.valueOf(outputData.getGamesPlayed()),
+            String.valueOf(outputData.getGameWin()),
+            winRateText,
+            String.valueOf(outputData.getUnoCallsMade()),
+            "");
 
         viewModel.setStats(state);
     }
@@ -61,7 +59,7 @@ public final class ViewPlayerStatsPresenter
         Objects.requireNonNull(message);
 
         ViewPlayerStatsState state = new ViewPlayerStatsState(
-                "", "", "", "", "", List.of(), message);
+            "", "", "", "", "", message);
 
         viewModel.setStats(state);
     }

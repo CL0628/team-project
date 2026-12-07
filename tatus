@@ -1,0 +1,51 @@
+[1mdiff --git a/src/main/java/entity/playerData.java b/src/main/java/entity/playerData.java[m
+[1mindex 0ba9190..45d9d76 100644[m
+[1m--- a/src/main/java/entity/playerData.java[m
+[1m+++ b/src/main/java/entity/playerData.java[m
+[36m@@ -17,7 +17,7 @@[m [mpublic class playerData {[m
+     private int gameWin;[m
+     private float winRate;[m
+     private int unoCallsMade;[m
+[31m-    [m
+[32m+[m
+     // ---------------- achievements ----------------[m
+     private final List<String> achievements = new ArrayList<>();[m
+ [m
+[36m@@ -96,4 +96,36 @@[m [mpublic class playerData {[m
+     public boolean hasAchievement(String name) {[m
+         return achievements.contains(name);[m
+     }[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Captures the player's current game statistics.[m
+[32m+[m[32m     *[m
+[32m+[m[32m     * @return a snapshot of the current statistics[m
+[32m+[m[32m     */[m
+[32m+[m[32m    public StatsMemento saveStatsSnapshot() {[m
+[32m+[m[32m        return new StatsMemento(gamesPlayed, gameWin);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Restores the player's game statistics from a snapshot.[m
+[32m+[m[32m     *[m
+[32m+[m[32m     * @param snapshot the statistics to restore[m
+[32m+[m[32m     */[m
+[32m+[m[32m    public void restoreStatsSnapshot(StatsMemento snapshot) {[m
+[32m+[m[32m        this.gamesPlayed = snapshot.gamesPlayed;[m
+[32m+[m[32m        this.gameWin = snapshot.gameWin;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Stores the game statistics before a save attempt.[m
+[32m+[m[32m     */[m
+[32m+[m[32m    public static final class StatsMemento {[m
+[32m+[m[32m        private final int gamesPlayed;[m
+[32m+[m[32m        private final int gameWin;[m
+[32m+[m
+[32m+[m[32m        private StatsMemento(int gamesPlayed, int gameWin) {[m
+[32m+[m[32m            this.gamesPlayed = gamesPlayed;[m
+[32m+[m[32m            this.gameWin = gameWin;[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ }[m
+\ No newline at end of file[m

@@ -114,18 +114,14 @@ public final class CompleteGameInteractor
             return;
         }
 
-        int previousGamesPlayed = account.getGamesPlayed();
-        int previousGameWin = account.getGameWin();
+        final playerData.StatsMemento snapshot = account.saveStatsSnapshot();
 
         try {
-            account.setGamesPlayed(previousGamesPlayed + 1);
-            account.setGameWin(previousGameWin + (playerWon ? 1 : 0));
-
+            account.setGamesPlayed(account.getGamesPlayed() + 1);
+            account.setGameWin(account.getGameWin() + (playerWon ? 1 : 0));
             playerDataAccess.save(account);
         } catch (IllegalStateException exception) {
-            account.setGamesPlayed(previousGamesPlayed);
-            account.setGameWin(previousGameWin);
-
+            account.restoreStatsSnapshot(snapshot);
             presenter.prepareFailView(
                     "Could not save the game result. Please try again.");
             return;

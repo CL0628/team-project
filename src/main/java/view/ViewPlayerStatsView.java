@@ -14,11 +14,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Objects;
 import javax.swing.BorderFactory;
-import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
@@ -27,13 +24,13 @@ import javax.swing.SwingUtilities;
  * to the controller.
  */
 public final class ViewPlayerStatsView extends BackgroundPanel
-        implements PropertyChangeListener {
+    implements PropertyChangeListener {
 
     private final RoundedButton backButton =
-            new RoundedButton("Back to Lobby", 180, 44);
+        new RoundedButton("Back to Lobby", 180, 44);
 
     private final RoundedButton leaderboardButton =
-            new RoundedButton("Leaderboard", 180, 44);
+        new RoundedButton("Leaderboard", 180, 44);
 
     private final ViewPlayerStatsViewModel viewModel;
 
@@ -48,9 +45,6 @@ public final class ViewPlayerStatsView extends BackgroundPanel
     private final JLabel unoCallsMadeLabel = new JLabel();
 
     private final JLabel errorLabel = new JLabel(" ");
-
-    private final DefaultListModel<String> achievementsModel =
-            new DefaultListModel<>();
 
     /**
      * Creates the statistics screen and connects its refresh action.
@@ -70,11 +64,11 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         JPanel content = new JPanel(new BorderLayout(0, 20));
         content.setBackground(new Color(250, 247, 244));
         content.setBorder(
-                BorderFactory.createEmptyBorder(24, 28, 24, 28));
-        content.setPreferredSize(new Dimension(520, 500));
+            BorderFactory.createEmptyBorder(24, 28, 24, 28));
+        content.setPreferredSize(new Dimension(520, 400));
 
         JLabel title = new JLabel(
-                "Player Statistics", SwingConstants.CENTER);
+            "Player Statistics", SwingConstants.CENTER);
         title.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 28));
         content.add(title, BorderLayout.NORTH);
 
@@ -87,27 +81,14 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         addStatRow(stats, "Win rate", winRateLabel);
         addStatRow(stats, "UNO calls", unoCallsMadeLabel);
 
-        JList<String> achievementsList =
-                new JList<>(achievementsModel);
-
-        JScrollPane achievementsPane =
-                new JScrollPane(achievementsList);
-        achievementsPane.setBorder(
-                BorderFactory.createTitledBorder("Achievements"));
-        achievementsPane.setPreferredSize(new Dimension(400, 110));
-
-        JPanel details = new JPanel(new BorderLayout(0, 20));
-        details.setOpaque(false);
-        details.add(stats, BorderLayout.NORTH);
-        details.add(achievementsPane, BorderLayout.CENTER);
-        content.add(details, BorderLayout.CENTER);
+        content.add(stats, BorderLayout.CENTER);
 
         errorLabel.setForeground(new Color(160, 25, 25));
 
         RoundedButton refreshButton =
-                new RoundedButton("Refresh", 180, 44);
+            new RoundedButton("Refresh", 180, 44);
         refreshButton.addActionListener(
-                event -> refreshStatistics());
+            event -> refreshStatistics());
 
         backButton.setEnabled(false);
         leaderboardButton.setEnabled(false);
@@ -152,7 +133,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
      */
     public void addBackListener(ActionListener listener) {
         backButton.addActionListener(
-                Objects.requireNonNull(listener));
+            Objects.requireNonNull(listener));
         backButton.setEnabled(true);
     }
 
@@ -163,7 +144,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
      */
     public void addLeaderboardListener(ActionListener listener) {
         leaderboardButton.addActionListener(
-                Objects.requireNonNull(listener));
+            Objects.requireNonNull(listener));
         leaderboardButton.setEnabled(true);
     }
 
@@ -212,11 +193,6 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         gameWinLabel.setText(state.getGameWinText());
         winRateLabel.setText(state.getWinRateText());
         unoCallsMadeLabel.setText(state.getUnoCallsMadeText());
-
-        achievementsModel.clear();
-        for (String achievement : state.getAchievements()) {
-            achievementsModel.addElement(achievement);
-        }
 
         String error = state.getErrorMessage();
         errorLabel.setText(error.isEmpty() ? " " : error);
