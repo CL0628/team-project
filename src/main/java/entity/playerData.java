@@ -102,4 +102,36 @@ public class playerData {
             this.gameWin = gameWin;
         }
     }
+
+    /**
+     * Captures the player's current game statistics.
+     *
+     * @return a snapshot of the current statistics
+     */
+    public StatsMemento saveStatsSnapshot() {
+        return new StatsMemento(gamesPlayed, gameWin);
+    }
+
+    /**
+     * Restores the player's game statistics from a snapshot.
+     *
+     * @param snapshot the statistics to restore
+     */
+    public void restoreStatsSnapshot(StatsMemento snapshot) {
+        this.gamesPlayed = snapshot.gamesPlayed;
+        this.gameWin = snapshot.gameWin;
+    }
+
+    /**
+     * Stores the game statistics before a save attempt.
+     */
+    public static final class StatsMemento {
+        private final int gamesPlayed;
+        private final int gameWin;
+
+        private StatsMemento(int gamesPlayed, int gameWin) {
+            this.gamesPlayed = gamesPlayed;
+            this.gameWin = gameWin;
+        }
+    }
 }
