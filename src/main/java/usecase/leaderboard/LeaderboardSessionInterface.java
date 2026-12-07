@@ -5,10 +5,10 @@ package usecase.leaderboard;
  */
 public interface LeaderboardSessionInterface {
 
-    /**
-     * Returns the logged-in player's username.
-     *
-     * @return the username, or null if nobody is logged in
-     */
-    String getCurrentPlayerId();
+  /**
+   * Returns the logged-in player's username.
+   *
+   * @return the username, or null if nobody is logged in
+   */
+  String getCurrentPlayerId();
 }

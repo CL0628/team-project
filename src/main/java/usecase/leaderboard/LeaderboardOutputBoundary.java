@@ -5,22 +5,22 @@ package usecase.leaderboard;
  */
 public interface LeaderboardOutputBoundary {
 
-    /**
-     * Shows that the leaderboard is loading.
-     */
-    void prepareLoadingView();
+  /**
+   * Shows that the leaderboard is loading.
+   */
+  void prepareLoadingView();
 
-    /**
-     * Shows the loaded leaderboard.
-     *
-     * @param outputData the ranked players
-     */
-    void prepareSuccessView(LeaderboardOutputData outputData);
+  /**
+   * Shows the loaded leaderboard.
+   *
+   * @param outputData the ranked players
+   */
+  void prepareSuccessView(LeaderboardOutputData outputData);
 
-    /**
-     * Shows an error when the leaderboard can't be loaded.
-     *
-     * @param errorMessage the message to show
-     */
-    void prepareFailView(String errorMessage);
+  /**
+   * Shows an error when the leaderboard can't be loaded.
+   *
+   * @param errorMessage the message to show
+   */
+  void prepareFailView(String errorMessage);
 }

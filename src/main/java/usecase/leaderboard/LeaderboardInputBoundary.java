@@ -5,10 +5,10 @@ package usecase.leaderboard;
  */
 public interface LeaderboardInputBoundary {
 
-    /**
-     * Loads the leaderboard.
-     *
-     * @param inputData how many top players to show
-     */
-    void execute(LeaderboardInputData inputData);
+  /**
+   * Loads the leaderboard.
+   *
+   * @param inputData how many top players to show
+   */
+  void execute(LeaderboardInputData inputData);
 }

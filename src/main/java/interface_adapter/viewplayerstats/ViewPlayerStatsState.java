@@ -1,6 +1,5 @@
 package interface_adapter.viewplayerstats;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -34,11 +33,6 @@ public final class ViewPlayerStatsState {
 
     private final String unoCallsMadeText;
     /**
-     * Stores an unmodifiable snapshot of the achievement names.
-     */
-
-    private final List<String> achievements;
-    /**
      * Contains an error message, or an empty string when no error exists.
      */
 
@@ -49,12 +43,11 @@ public final class ViewPlayerStatsState {
      */
     public ViewPlayerStatsState() {
         this("",
-                "",
-                "",
-                "",
-                "",
-                List.of(),
-                "");
+            "",
+            "",
+            "",
+            "",
+            "");
     }
 
     /**
@@ -65,23 +58,20 @@ public final class ViewPlayerStatsState {
      * @param gameWinText      the formatted number of games won
      * @param winRateText      the formatted win percentage
      * @param unoCallsMadeText the formatted number of UNO declarations
-     * @param achievements     the achievement names to copy
      * @param errorMessage     the error message, or an empty string for success
-     * @throws NullPointerException if an argument or achievement name is null
+     * @throws NullPointerException if an argument is null
      */
     public ViewPlayerStatsState(String playerId,
                                 String gamesPlayedText,
                                 String gameWinText,
                                 String winRateText,
                                 String unoCallsMadeText,
-                                List<String> achievements,
                                 String errorMessage) {
         this.playerId = Objects.requireNonNull(playerId);
         this.gamesPlayedText = Objects.requireNonNull(gamesPlayedText);
         this.gameWinText = Objects.requireNonNull(gameWinText);
         this.winRateText = Objects.requireNonNull(winRateText);
         this.unoCallsMadeText = Objects.requireNonNull(unoCallsMadeText);
-        this.achievements = List.copyOf(achievements);
         this.errorMessage = Objects.requireNonNull(errorMessage);
     }
 
@@ -103,10 +93,6 @@ public final class ViewPlayerStatsState {
 
     public String getUnoCallsMadeText() {
         return unoCallsMadeText;
-    }
-
-    public List<String> getAchievements() {
-        return achievements;
     }
 
     public String getErrorMessage() {

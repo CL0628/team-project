@@ -1,7 +1,7 @@
 package usecase.completegame;
 
 import entity.Game;
-import entity.playerData;
+import entity.PlayerData;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -95,7 +95,7 @@ public final class CompleteGameInteractor
             return;
         }
 
-        playerData account = playerDataAccess.getPlayerData(playerId);
+        PlayerData account = playerDataAccess.getPlayerData(playerId);
 
         if (account == null) {
             presenter.prepareFailView("Player account was not found.");

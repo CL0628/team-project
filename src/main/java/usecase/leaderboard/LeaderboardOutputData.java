@@ -1,7 +1,6 @@
 package usecase.leaderboard;
 
 import entity.LeaderboardEntry;
-
 import java.util.List;
 
 /**
@@ -9,34 +8,34 @@ import java.util.List;
  */
 public final class LeaderboardOutputData {
 
-    private final List<LeaderboardEntry> topEntries;
-    private final LeaderboardEntry currentPlayerEntry;
-    private final boolean currentPlayerInTop;
+  private final List<LeaderboardEntry> topEntries;
+  private final LeaderboardEntry currentPlayerEntry;
+  private final boolean currentPlayerInTop;
 
-    /**
-     * Creates the result.
-     *
-     * @param topEntries         the top players, best first
-     * @param currentPlayerEntry the logged-in player's entry, or null if nobody is logged in
-     * @param currentPlayerInTop true if the logged-in player is already in topEntries
-     */
-    public LeaderboardOutputData(List<LeaderboardEntry> topEntries,
-                                 LeaderboardEntry currentPlayerEntry,
-                                 boolean currentPlayerInTop) {
-        this.topEntries = List.copyOf(topEntries);
-        this.currentPlayerEntry = currentPlayerEntry;
-        this.currentPlayerInTop = currentPlayerInTop;
-    }
+  /**
+   * Creates the result.
+   *
+   * @param topEntries         the top players, best first
+   * @param currentPlayerEntry the logged-in player's entry, or null if nobody is logged in
+   * @param currentPlayerInTop true if the logged-in player is already in topEntries
+   */
+  public LeaderboardOutputData(List<LeaderboardEntry> topEntries,
+                               LeaderboardEntry currentPlayerEntry,
+                               boolean currentPlayerInTop) {
+    this.topEntries = List.copyOf(topEntries);
+    this.currentPlayerEntry = currentPlayerEntry;
+    this.currentPlayerInTop = currentPlayerInTop;
+  }
 
-    public List<LeaderboardEntry> getTopEntries() {
-        return topEntries;
-    }
+  public List<LeaderboardEntry> getTopEntries() {
+    return topEntries;
+  }
 
-    public LeaderboardEntry getCurrentPlayerEntry() {
-        return currentPlayerEntry;
-    }
+  public LeaderboardEntry getCurrentPlayerEntry() {
+    return currentPlayerEntry;
+  }
 
-    public boolean isCurrentPlayerInTop() {
-        return currentPlayerInTop;
-    }
+  public boolean isCurrentPlayerInTop() {
+    return currentPlayerInTop;
+  }
 }

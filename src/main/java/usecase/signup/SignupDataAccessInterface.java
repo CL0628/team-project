@@ -1,6 +1,6 @@
 package usecase.signup;
 
-import entity.playerData;
+import entity.PlayerData;
 
 /**
  * What the Sign Up use case needs from storage.
@@ -20,5 +20,5 @@ public interface SignupDataAccessInterface {
      *
      * @param player the account to save
      */
-    void save(playerData player);
+    void save(PlayerData player);
 }

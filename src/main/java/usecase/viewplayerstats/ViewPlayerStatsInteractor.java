@@ -1,6 +1,6 @@
 package usecase.viewplayerstats;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.util.Objects;
 
 /**
@@ -8,7 +8,7 @@ import java.util.Objects;
  * and delivers an output snapshot.
  */
 public final class ViewPlayerStatsInteractor
-        implements ViewPlayerStatsInputBoundary {
+    implements ViewPlayerStatsInputBoundary {
 
     private final ViewPlayerStatsDataAccessInterface dataAccess;
     private final ViewPlayerStatsSessionInterface session;
@@ -22,9 +22,9 @@ public final class ViewPlayerStatsInteractor
      * @param presenter receives success or failure results
      */
     public ViewPlayerStatsInteractor(
-            ViewPlayerStatsDataAccessInterface dataAccess,
-            ViewPlayerStatsSessionInterface session,
-            ViewPlayerStatsOutputBoundary presenter) {
+        ViewPlayerStatsDataAccessInterface dataAccess,
+        ViewPlayerStatsSessionInterface session,
+        ViewPlayerStatsOutputBoundary presenter) {
 
         this.dataAccess = Objects.requireNonNull(dataAccess);
         this.session = Objects.requireNonNull(session);
@@ -42,23 +42,23 @@ public final class ViewPlayerStatsInteractor
 
         if (playerId == null || playerId.isBlank()) {
             presenter.presentFailure(
-                    "Please log in to view your statistics.");
+                "Please log in to view your statistics.");
             return;
         }
 
-        playerData player;
+        PlayerData player;
 
         try {
             player = dataAccess.getPlayerData(playerId);
         } catch (IllegalStateException e) {
             presenter.presentFailure(
-                    "Unable to load player statistics.");
+                "Unable to load player statistics.");
             return;
         }
 
         if (player == null) {
             presenter.presentFailure(
-                    "Player data was not found.");
+                "Player data was not found.");
             return;
         }
 
@@ -66,17 +66,16 @@ public final class ViewPlayerStatsInteractor
 
         // Avoid dividing by zero when no games have been played.
         float winRate = gamesPlayed == 0
-                ? 0.0f
-                : player.getWinRate();
+            ? 0.0f
+            : player.getWinRate();
 
         ViewPlayerStatsOutputData outputData =
-                new ViewPlayerStatsOutputData(
-                        playerId,
-                        gamesPlayed,
-                        player.getGameWin(),
-                        winRate,
-                        player.getUnoCallsMade(),
-                        player.getAchievements());
+            new ViewPlayerStatsOutputData(
+                playerId,
+                gamesPlayed,
+                player.getGameWin(),
+                winRate,
+                player.getUnoCallsMade());
 
         presenter.presentSuccess(outputData);
     }

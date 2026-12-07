@@ -9,47 +9,36 @@ import entity.DeckFactory;
 import entity.GameFactory;
 import entity.PlayerDataFactory;
 import entity.PlayerFactory;
-import interface_adapter.*;
-import interface_adapter.drawcard.DrawCardController;
-import interface_adapter.drawcard.DrawCardPresenter;
-import interface_adapter.login.*;
-import interface_adapter.signup.*;
-import interface_adapter.viewplayerstats.*;
-import interface_adapter.declareuno.*;
-import interface_adapter.playcard.*;
-import interface_adapter.ingame.*;
-import interface_adapter.lobby.*;
-import interface_adapter.leaderboard.*;
-import interface_adapter.startgame.*;
-import interface_adapter.logout.LogoutController;
-import interface_adapter.logout.LogoutPresenter;
-import interface_adapter.completegame.CompleteGameViewModel;
+import interface_adapter.ViewManagerModel;
+import interface_adapter.botturns.BotTurnsController;
+import interface_adapter.botturns.BotTurnsPresenter;
 import interface_adapter.completegame.CompleteGameController;
 import interface_adapter.completegame.CompleteGamePresenter;
 import interface_adapter.completegame.CompleteGameTrigger;
-import interface_adapter.botturns.BotTurnsController;
-import interface_adapter.botturns.BotTurnsPresenter;
-
-import usecase.login.*;
-import usecase.signup.*;
-import usecase.playcard.*;
-import usecase.declareUno.*;
-import usecase.drawcard.*;
-import usecase.startgame.*;
-import usecase.completegame.*;
-import usecase.logout.LogoutInputBoundary;
-import usecase.logout.LogoutInteractor;
-import usecase.logout.LogoutOutputBoundary;
-import usecase.ingame.CardPlayService;
-import usecase.botturns.BotTurnsInputBoundary;
-import usecase.botturns.BotTurnsInteractor;
-import usecase.leaderboard.*;
-import usecase.botturns.BotTurnsOutputBoundary;
-
-import view.*;
-
-import javax.swing.*;
-import java.awt.*;
+import interface_adapter.completegame.CompleteGameViewModel;
+import interface_adapter.declareuno.DeclareUnoController;
+import interface_adapter.declareuno.DeclareUnoPresenter;
+import interface_adapter.drawcard.DrawCardController;
+import interface_adapter.drawcard.DrawCardPresenter;
+import interface_adapter.ingame.InGameViewModel;
+import interface_adapter.leaderboard.LeaderboardController;
+import interface_adapter.leaderboard.LeaderboardPresenter;
+import interface_adapter.leaderboard.LeaderboardViewModel;
+import interface_adapter.lobby.LobbyViewModel;
+import interface_adapter.login.LoginController;
+import interface_adapter.login.LoginPresenter;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
+import interface_adapter.playcard.PlayCardController;
+import interface_adapter.playcard.PlayCardPresenter;
+import interface_adapter.signup.SignupController;
+import interface_adapter.signup.SignupPresenter;
+import interface_adapter.signup.SignupViewModel;
+import interface_adapter.startgame.StartGameController;
+import interface_adapter.startgame.StartGamePresenter;
+import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
+import java.awt.CardLayout;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -57,6 +46,50 @@ import java.nio.file.Path;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+import usecase.botturns.BotTurnsInputBoundary;
+import usecase.botturns.BotTurnsInteractor;
+import usecase.botturns.BotTurnsOutputBoundary;
+import usecase.completegame.CompleteGameInputBoundary;
+import usecase.completegame.CompleteGameInteractor;
+import usecase.completegame.CompleteGameOutputBoundary;
+import usecase.declareUno.DeclareUnoInputBoundary;
+import usecase.declareUno.DeclareUnoInteractor;
+import usecase.declareUno.DeclareUnoOutputBoundary;
+import usecase.drawcard.DrawCardInputBoundary;
+import usecase.drawcard.DrawCardInteractor;
+import usecase.drawcard.DrawCardOutputBoundary;
+import usecase.ingame.CardPlayService;
+import usecase.leaderboard.LeaderboardDataAccessInterface;
+import usecase.leaderboard.LeaderboardInputBoundary;
+import usecase.leaderboard.LeaderboardInteractor;
+import usecase.leaderboard.LeaderboardOutputBoundary;
+import usecase.login.LoginInputBoundary;
+import usecase.login.LoginInteractor;
+import usecase.login.LoginOutputBoundary;
+import usecase.logout.LogoutInputBoundary;
+import usecase.logout.LogoutInteractor;
+import usecase.logout.LogoutOutputBoundary;
+import usecase.playcard.PlayCardInputBoundary;
+import usecase.playcard.PlayCardInteractor;
+import usecase.playcard.PlayCardOutputBoundary;
+import usecase.signup.SignupInputBoundary;
+import usecase.signup.SignupInteractor;
+import usecase.signup.SignupOutputBoundary;
+import usecase.startgame.StartGameInputBoundary;
+import usecase.startgame.StartGameInteractor;
+import usecase.startgame.StartGameOutputBoundary;
+import view.CompleteGameView;
+import view.GameSetupView;
+import view.InGameView;
+import view.LeaderboardView;
+import view.LobbyView;
+import view.LoginView;
+import view.SignupView;
+import view.ViewManager;
+import view.ViewPlayerStatsView;
 
 /**
  * Builds the application: creates every layer and wires them together.
@@ -65,420 +98,464 @@ import java.util.concurrent.Executors;
  * <p>To add a feature: write an addXView() method that creates the view model and view
  * and adds the view to cardPanel under VIEW_NAME, and an addXUseCase() method that
  * creates the presenter, interactor and controller and gives the controller to the
- * view. Then call both from Main.</p>
+ * view. Then call both from Main.
  */
 public class AppBuilder {
 
-    /** Where player accounts and stats are saved, relative to where the app is run. */
-    private static final String PLAYER_FILE = "players.csv";
+  /**
+   * Where player accounts and stats are saved, relative to where the app is run.
+   */
+  private static final String PLAYER_FILE = "players.csv";
 
-    /** Environment variable holding the LootLocker game API key. Leave unset to use players.csv. */
-    private static final String LOOTLOCKER_GAME_KEY_VARIABLE = "LOOTLOCKER_GAME_KEY";
-    /** The key of the wins leaderboard in the LootLocker console. */
-    private static final String LOOTLOCKER_LEADERBOARD_KEY = "uno_leaderboard";
-    /** File next to players.csv that can hold the key instead (game_key=...). Never commit it. */
-    private static final String LOOTLOCKER_KEY_FILE = "lootlocker.properties";
+  /**
+   * Environment variable holding the LootLocker game API key.
+   */
+  private static final String LOOTLOCKER_GAME_KEY_VARIABLE = "LOOTLOCKER_GAME_KEY";
+  /**
+   * The key of the wins leaderboard in the LootLocker console.
+   */
+  private static final String LOOTLOCKER_LEADERBOARD_KEY = "uno_leaderboard";
+  /**
+   * File next to players.csv that can hold the key instead (game_key=...).
+   */
+  private static final String LOOTLOCKER_KEY_FILE = "lootlocker.properties";
 
-    private final JPanel cardPanel = new JPanel();
-    private final CardLayout cardLayout = new CardLayout();
-    private final ViewManagerModel viewManagerModel = new ViewManagerModel();
-    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+  private final JPanel cardPanel = new JPanel();
+  private final CardLayout cardLayout = new CardLayout();
+  private final ViewManagerModel viewManagerModel = new ViewManagerModel();
+  private final ViewManager viewManager =
+      new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
-    // One shared storage object, so login, sign up and stats all see the same players
-    private final FilePlayerDataAccessObject playerDataAccessObject =
-            new FilePlayerDataAccessObject(PLAYER_FILE);
-    private final InMemoryGameDataAccessObject gameDataAccessObject =
-            new InMemoryGameDataAccessObject();
+  // One shared storage object, so login, sign up and stats all see the same players
+  private final FilePlayerDataAccessObject playerDataAccessObject =
+      new FilePlayerDataAccessObject(PLAYER_FILE);
+  private final InMemoryGameDataAccessObject gameDataAccessObject =
+      new InMemoryGameDataAccessObject();
 
-    private final CardPlayService cardPlayService =
-            new CardPlayService();
+  private final CardPlayService cardPlayService =
+      new CardPlayService();
 
-    private ViewPlayerStatsViewModel statsViewModel;
-    private CompleteGameViewModel completeGameViewModel =
-            new CompleteGameViewModel();
-    private LoginViewModel loginViewModel;
-    private LoginView loginView;
-    private SignupViewModel signupViewModel;
-    private SignupView signupView;
-    private LobbyViewModel lobbyViewModel;
-    private LobbyView lobbyView;
-    private InGameView inGameView;
-    private InGameViewModel inGameViewModel;
-    private ViewPlayerStatsView statsView;
-    private LeaderboardViewModel leaderboardViewModel;
-    private LeaderboardView leaderboardView;
-    /** The screen the leaderboard's back button returns to (the one that opened it). */
-    private String leaderboardReturnView = LobbyViewModel.VIEW_NAME;
+  private ViewPlayerStatsViewModel statsViewModel;
+  private CompleteGameViewModel completeGameViewModel =
+      new CompleteGameViewModel();
+  private LoginViewModel loginViewModel;
+  private LoginView loginView;
+  private SignupViewModel signupViewModel;
+  private SignupView signupView;
+  private LobbyViewModel lobbyViewModel;
+  private LobbyView lobbyView;
+  private InGameView inGameView;
+  private InGameViewModel inGameViewModel;
+  private ViewPlayerStatsView statsView;
+  private LeaderboardViewModel leaderboardViewModel;
+  private LeaderboardView leaderboardView;
+  /**
+   * The screen the leaderboard's back button returns to (the one that opened it).
+   */
+  private String leaderboardReturnView = LobbyViewModel.VIEW_NAME;
 
+  /**
+   * Creates an empty builder.
+   */
+  public AppBuilder() {
+    cardPanel.setLayout(cardLayout);
+  }
 
-    /**
-     * Creates an empty builder.
-     */
-    public AppBuilder() {
-        cardPanel.setLayout(cardLayout);
+  /**
+   * Adds the login screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLoginView() {
+    loginViewModel = new LoginViewModel();
+    loginView = new LoginView(loginViewModel);
+    cardPanel.add(loginView, LoginViewModel.VIEW_NAME);
+    return this;
+  }
+
+  /**
+   * Adds the sign up screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addSignupView() {
+    signupViewModel = new SignupViewModel();
+    signupView = new SignupView(signupViewModel);
+    cardPanel.add(signupView, SignupViewModel.VIEW_NAME);
+    return this;
+  }
+
+  /**
+   * Adds the (placeholder) lobby, where login goes on success.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLobbyView() {
+    lobbyViewModel = new LobbyViewModel();
+    lobbyView = new LobbyView(lobbyViewModel);
+
+    lobbyView.addViewStatsListener(event -> {
+      statsView.refreshStatistics();
+      viewManagerModel.setState(
+          ViewPlayerStatsViewModel.VIEW_NAME);
+      viewManagerModel.notifyViewChanged();
+    });
+
+    cardPanel.add(lobbyView, LobbyViewModel.VIEW_NAME);
+    return this;
+  }
+
+  /**
+   * Creates and registers the player statistics screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addViewPlayerStatsView() {
+    statsViewModel = new ViewPlayerStatsViewModel();
+    statsView =
+        ViewPlayerStatsFactory.create(
+            playerDataAccessObject,
+            playerDataAccessObject,
+            statsViewModel);
+
+    statsView.addBackListener(event -> {
+      viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
+      viewManagerModel.notifyViewChanged();
+    });
+
+    cardPanel.add(
+        statsView,
+        ViewPlayerStatsViewModel.VIEW_NAME);
+
+    return this;
+  }
+
+  /**
+   * Adds the "Most Wins" leaderboard screen. Its back button returns to whichever
+   * screen opened it.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLeaderboardView() {
+    leaderboardViewModel = new LeaderboardViewModel();
+    leaderboardView = new LeaderboardView(leaderboardViewModel);
+
+    leaderboardView.addBackListener(event -> {
+      viewManagerModel.setState(leaderboardReturnView);
+      viewManagerModel.notifyViewChanged();
+    });
+
+    cardPanel.add(leaderboardView, LeaderboardViewModel.VIEW_NAME);
+    return this;
+  }
+
+  /**
+   * Wires the View Leaderboard use case to the stats screen's Leaderboard button.
+   * Call after the stats and leaderboard views are added.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLeaderboardUseCase() {
+    final LeaderboardOutputBoundary leaderboardPresenter =
+        new LeaderboardPresenter(leaderboardViewModel);
+    final LeaderboardInputBoundary leaderboardInteractor = new LeaderboardInteractor(
+        createLeaderboardDataAccess(playerDataAccessObject),
+        playerDataAccessObject, playerDataAccessObject,
+        leaderboardPresenter);
+    final ExecutorService leaderboardLoader = Executors.newSingleThreadExecutor(runnable -> {
+      final Thread thread = new Thread(runnable, "leaderboard-loader");
+      thread.setDaemon(true);
+      return thread;
+    });
+    final LeaderboardController leaderboardController =
+        new LeaderboardController(leaderboardInteractor, leaderboardLoader);
+
+    statsView.addLeaderboardListener(event ->
+        openLeaderboard(leaderboardController, ViewPlayerStatsViewModel.VIEW_NAME));
+    return this;
+  }
+
+  /**
+   * Uses the online LootLocker leaderboard when a game key is found,
+   * otherwise ranks the players saved in players.csv.
+   *
+   * @param players the player file, used when there is no LootLocker key
+   * @return the leaderboard data source to use
+   */
+  private static LeaderboardDataAccessInterface createLeaderboardDataAccess(
+      FilePlayerDataAccessObject players) {
+    final String gameKey = findLootLockerGameKey();
+    if (gameKey == null) {
+      System.out.println("Leaderboard: no LootLocker key found, using players.csv. "
+          + "Looked for " + LOOTLOCKER_GAME_KEY_VARIABLE + " and "
+          + Path.of(LOOTLOCKER_KEY_FILE).toAbsolutePath());
+      return new LocalLeaderboardDataAccessObject(players::getAllPlayers);
     }
+    System.out.println("Leaderboard: using LootLocker");
+    return new LootLockerLeaderboardDataAccessObject(
+        HttpTransport.javaHttpClient(), gameKey, LOOTLOCKER_LEADERBOARD_KEY);
+  }
 
-    /**
-     * Adds the login screen.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLoginView() {
-        loginViewModel = new LoginViewModel();
-        loginView = new LoginView(loginViewModel);
-        cardPanel.add(loginView, LoginViewModel.VIEW_NAME);
-        return this;
+  /**
+   * Finds the LootLocker game key: first the LOOTLOCKER_GAME_KEY environment variable,
+   * then the game_key line in lootlocker.properties next to players.csv.
+   *
+   * @return the key, or null if neither is set
+   */
+  private static String findLootLockerGameKey() {
+    final String fromEnvironment = System.getenv(LOOTLOCKER_GAME_KEY_VARIABLE);
+    if (fromEnvironment != null && !fromEnvironment.isBlank()) {
+      return fromEnvironment.trim();
     }
-
-    /**
-     * Adds the sign up screen.
-     *
-     * @return this builder
-     */
-    public AppBuilder addSignupView() {
-        signupViewModel = new SignupViewModel();
-        signupView = new SignupView(signupViewModel);
-        cardPanel.add(signupView, SignupViewModel.VIEW_NAME);
-        return this;
+    final Path keyFile = Path.of(LOOTLOCKER_KEY_FILE);
+    if (!Files.exists(keyFile)) {
+      return null;
     }
-
-    /**
-     * Adds the (placeholder) lobby, where login goes on success.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLobbyView() {
-        lobbyViewModel = new LobbyViewModel();
-        lobbyView = new LobbyView(lobbyViewModel);
-
-        lobbyView.addViewStatsListener(event -> {
-            statsView.refreshStatistics();
-            viewManagerModel.setState(
-                    ViewPlayerStatsViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
-
-        cardPanel.add(lobbyView, LobbyViewModel.VIEW_NAME);
-        return this;
+    final Properties properties = new Properties();
+    try (Reader reader = Files.newBufferedReader(keyFile)) {
+      properties.load(reader);
+    } catch (IOException e) {
+      System.err.println("Leaderboard: couldn't read " + keyFile.toAbsolutePath()
+          + ": " + e.getMessage());
+      return null;
     }
+    final String fromFile = properties.getProperty("game_key");
+    return fromFile == null || fromFile.isBlank() ? null : fromFile.trim();
+  }
 
-    /**
-     * Creates and registers the player statistics screen.
-     *
-     * @return this builder
-     */
-    public AppBuilder addViewPlayerStatsView() {
-        statsViewModel = new ViewPlayerStatsViewModel();
-        statsView =
-                ViewPlayerStatsFactory.create(
-                        playerDataAccessObject,
-                        playerDataAccessObject,
-                        statsViewModel);
+  /**
+   * Reloads the leaderboard, remembers where to go back to, and shows it.
+   *
+   * @param controller the leaderboard controller
+   * @param returnView the view name the back button returns to
+   */
+  private void openLeaderboard(LeaderboardController controller, String returnView) {
+    leaderboardReturnView = returnView;
+    controller.execute();
+    viewManagerModel.setState(LeaderboardViewModel.VIEW_NAME);
+    viewManagerModel.notifyViewChanged();
+  }
 
-        statsView.addBackListener(event -> {
-            viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
+  /**
+   * Adds the in-game screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addInGameView() {
+    inGameViewModel = new InGameViewModel();
+    inGameView = new InGameView(inGameViewModel);
+    cardPanel.add(inGameView, InGameViewModel.VIEW_NAME);
+    return this;
+  }
 
-        cardPanel.add(
-                statsView,
-                ViewPlayerStatsViewModel.VIEW_NAME);
+  /**
+   * Wires the Login use case. Call after the login, sign up and lobby views are added.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLoginUseCase() {
+    final LoginOutputBoundary loginPresenter = new LoginPresenter(
+        viewManagerModel, loginViewModel, signupViewModel, lobbyViewModel);
+    final LoginInputBoundary loginInteractor = new LoginInteractor(
+        playerDataAccessObject, loginPresenter);
+    final LoginController loginController = new LoginController(loginInteractor);
+    loginView.setLoginController(loginController);
+    return this;
+  }
 
-        return this;
-    }
+  /**
+   * Wires the Sign Up use case. Call after the login and sign up views are added.
+   *
+   * @return this builder
+   */
+  public AppBuilder addSignupUseCase() {
+    final SignupOutputBoundary signupPresenter = new SignupPresenter(
+        viewManagerModel, signupViewModel, loginViewModel);
+    final SignupInputBoundary signupInteractor = new SignupInteractor(
+        playerDataAccessObject, signupPresenter, new PlayerDataFactory());
+    final SignupController signupController = new SignupController(signupInteractor);
+    signupView.setSignupController(signupController);
+    return this;
+  }
 
-    /**
-     * Adds the "Most Wins" leaderboard screen. Its back button returns to whichever
-     * screen opened it.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLeaderboardView() {
-        leaderboardViewModel = new LeaderboardViewModel();
-        leaderboardView = new LeaderboardView(leaderboardViewModel);
+  /**
+   * Wires the Play Card use case to the in-game screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addPlayCardUseCase() {
+    final PlayCardOutputBoundary playCardOutputBoundary = new PlayCardPresenter(
+        viewManagerModel, inGameViewModel);
 
-        leaderboardView.addBackListener(event -> {
-            viewManagerModel.setState(leaderboardReturnView);
-            viewManagerModel.notifyViewChanged();
-        });
+    final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
+        gameDataAccessObject, playCardOutputBoundary, cardPlayService);
 
-        cardPanel.add(leaderboardView, LeaderboardViewModel.VIEW_NAME);
-        return this;
-    }
+    final PlayCardController playCardController = new PlayCardController(playCardInteractor);
+    inGameView.setPlayCardController(playCardController);
+    return this;
+  }
 
-    /**
-     * Wires the View Leaderboard use case to the stats screen's Leaderboard button.
-     * Call after the stats and leaderboard views are added.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLeaderboardUseCase() {
-        final LeaderboardOutputBoundary leaderboardPresenter =
-                new LeaderboardPresenter(leaderboardViewModel);
-        final LeaderboardInputBoundary leaderboardInteractor = new LeaderboardInteractor(
-                createLeaderboardDataAccess(playerDataAccessObject),
-                playerDataAccessObject, playerDataAccessObject,
-                leaderboardPresenter);
-        final ExecutorService leaderboardLoader = Executors.newSingleThreadExecutor(runnable -> {
-            final Thread thread = new Thread(runnable, "leaderboard-loader");
-            thread.setDaemon(true);
-            return thread;
-        });
-        final LeaderboardController leaderboardController =
-                new LeaderboardController(leaderboardInteractor, leaderboardLoader);
+  /**
+   * Wires the Start Game action from the lobby to the start-game use case.
+   *
+   * @return this builder
+   */
+  public AppBuilder addStartGameUseCase() {
+    final StartGameOutputBoundary startGamePresenter = new StartGamePresenter(
+        viewManagerModel, inGameViewModel);
+    final StartGameInputBoundary startGameInteractor = new StartGameInteractor(
+        gameDataAccessObject, startGamePresenter, new DeckFactory(),
+        new PlayerFactory(), new GameFactory());
+    final StartGameController startGameController =
+        new StartGameController(startGameInteractor);
 
-        statsView.addLeaderboardListener(event ->
-                openLeaderboard(leaderboardController, ViewPlayerStatsViewModel.VIEW_NAME));
-        return this;
-    }
+    lobbyView.addStartGameListener(event -> {
+      final Integer cardsDealt = GameSetupView.showDialog(lobbyView);
+      if (cardsDealt != null) {
+        startGameController.execute(
+            lobbyViewModel.getState().getUsername(),
+            cardsDealt);
+      }
+    });
+    return this;
+  }
 
-    /**
-     * Uses the online LootLocker leaderboard when a game key is found,
-     * otherwise ranks the players saved in players.csv.
-     */
-    private static LeaderboardDataAccessInterface createLeaderboardDataAccess(
-            FilePlayerDataAccessObject players) {
-        final String gameKey = findLootLockerGameKey();
-        if (gameKey == null) {
-            System.out.println("Leaderboard: no LootLocker key found, using players.csv. Looked for "
-                    + LOOTLOCKER_GAME_KEY_VARIABLE + " and " + Path.of(LOOTLOCKER_KEY_FILE).toAbsolutePath());
-            return new LocalLeaderboardDataAccessObject(players::getAllPlayers);
-        }
-        System.out.println("Leaderboard: using LootLocker");
-        return new LootLockerLeaderboardDataAccessObject(
-                HttpTransport.javaHttpClient(), gameKey, LOOTLOCKER_LEADERBOARD_KEY);
-    }
+  /**
+   * Wires the Declare UNO use case to the in-game screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addDeclareUnoUseCase() {
+    final DeclareUnoOutputBoundary presenter =
+        new DeclareUnoPresenter(inGameViewModel);
 
-    /**
-     * Finds the LootLocker game key: first the LOOTLOCKER_GAME_KEY environment variable,
-     * then the game_key line in lootlocker.properties next to players.csv.
-     *
-     * @return the key, or null if neither is set
-     */
-    private static String findLootLockerGameKey() {
-        final String fromEnvironment = System.getenv(LOOTLOCKER_GAME_KEY_VARIABLE);
-        if (fromEnvironment != null && !fromEnvironment.isBlank()) {
-            return fromEnvironment.trim();
-        }
-        final Path keyFile = Path.of(LOOTLOCKER_KEY_FILE);
-        if (!Files.exists(keyFile)) {
-            return null;
-        }
-        final Properties properties = new Properties();
-        try (Reader reader = Files.newBufferedReader(keyFile)) {
-            properties.load(reader);
-        }
-        catch (IOException e) {
-            System.err.println("Leaderboard: couldn't read " + keyFile.toAbsolutePath() + ": " + e.getMessage());
-            return null;
-        }
-        final String fromFile = properties.getProperty("game_key");
-        return fromFile == null || fromFile.isBlank() ? null : fromFile.trim();
-    }
+    final DeclareUnoInputBoundary interactor =
+        new DeclareUnoInteractor(gameDataAccessObject, presenter);
 
-    /** Reloads the leaderboard, remembers where to go back to, and shows it. */
-    private void openLeaderboard(LeaderboardController controller, String returnView) {
-        leaderboardReturnView = returnView;
-        controller.execute();
-        viewManagerModel.setState(LeaderboardViewModel.VIEW_NAME);
-        viewManagerModel.notifyViewChanged();
-    }
+    final DeclareUnoController controller =
+        new DeclareUnoController(interactor);
 
-    public AppBuilder addInGameView() {
-        inGameViewModel = new InGameViewModel();
-        inGameView = new InGameView(inGameViewModel);
-        cardPanel.add(inGameView, InGameViewModel.VIEW_NAME);
-        return this;
-    }
+    inGameView.setDeclareUnoController(controller);
 
-    /**
-     * Wires the Login use case. Call after the login, sign up and lobby views are added.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLoginUseCase() {
-        final LoginOutputBoundary loginPresenter = new LoginPresenter(
-                viewManagerModel, loginViewModel, signupViewModel, lobbyViewModel);
-        final LoginInputBoundary loginInteractor = new LoginInteractor(
-                playerDataAccessObject, loginPresenter);
-        LoginController loginController = new LoginController(loginInteractor);
-        loginView.setLoginController(loginController);
-        return this;
-    }
+    return this;
+  }
 
-    /**
-     * Wires the Sign Up use case. Call after the login and sign up views are added.
-     *
-     * @return this builder
-     */
-    public AppBuilder addSignupUseCase() {
-        final SignupOutputBoundary signupPresenter = new SignupPresenter(
-                viewManagerModel, signupViewModel, loginViewModel);
-        final SignupInputBoundary signupInteractor = new SignupInteractor(
-                playerDataAccessObject, signupPresenter, new PlayerDataFactory());
-        SignupController signupController = new SignupController(signupInteractor);
-        signupView.setSignupController(signupController);
-        return this;
-    }
+  /**
+   * Wires the Draw Card use case to the in-game screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addDrawCardUseCase() {
+    final DrawCardOutputBoundary presenter =
+        new DrawCardPresenter(inGameViewModel);
 
-    public AppBuilder addPlayCardUseCase() {
-        final PlayCardOutputBoundary playCardOutputBoundary = new PlayCardPresenter(
-                viewManagerModel, inGameViewModel);
+    final DrawCardInputBoundary interactor =
+        new DrawCardInteractor(gameDataAccessObject, presenter);
 
-        final PlayCardInputBoundary playCardInteractor = new PlayCardInteractor(
-                gameDataAccessObject, playCardOutputBoundary, cardPlayService);
+    final DrawCardController controller =
+        new DrawCardController(interactor);
 
-        final PlayCardController playCardController = new PlayCardController(playCardInteractor);
-        inGameView.setPlayCardController(playCardController);
-        return this;
-    }
+    inGameView.setDrawCardController(controller);
 
-    /**
-     * Wires the Start Game action from the lobby to the start-game use case.
-     *
-     * @return this builder
-     */
-    public AppBuilder addStartGameUseCase() {
-        final StartGameOutputBoundary startGamePresenter = new StartGamePresenter(
-                viewManagerModel, inGameViewModel);
-        final StartGameInputBoundary startGameInteractor = new StartGameInteractor(
-                gameDataAccessObject, startGamePresenter, new DeckFactory(),
-                new PlayerFactory(), new GameFactory());
-        final StartGameController startGameController = new StartGameController(startGameInteractor);
+    return this;
+  }
 
-        lobbyView.addStartGameListener(event ->
-        {final Integer cardsDealt = GameSetupView.showDialog(lobbyView);
+  /**
+   * Creates the window, starting on the login screen.
+   *
+   * @return the application window, ready to show
+   */
+  public JFrame build() {
+    final JFrame application = new JFrame("UNO Desktop");
+    application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+    application.add(cardPanel);
 
-        if (cardsDealt != null) {
-            startGameController.execute(
-                    lobbyViewModel.getState().getUsername(),
-                    cardsDealt);
-        }
-        });
-        return this;
-    }
+    viewManagerModel.setState(LoginViewModel.VIEW_NAME);
+    viewManagerModel.notifyViewChanged();
+    return application;
+  }
 
-    public AppBuilder addDeclareUnoUseCase() {
+  /**
+   * Connects the lobby's logout action to the Logout use case.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLogoutUseCase() {
+    final LogoutOutputBoundary presenter =
+        new LogoutPresenter(
+            viewManagerModel,
+            loginViewModel,
+            lobbyViewModel,
+            statsViewModel,
+            completeGameViewModel);
 
-        final DeclareUnoOutputBoundary presenter =
-                new DeclareUnoPresenter(inGameViewModel);
+    final LogoutInputBoundary interactor =
+        new LogoutInteractor(playerDataAccessObject, presenter);
 
-        final DeclareUnoInputBoundary interactor =
-                new DeclareUnoInteractor(gameDataAccessObject, presenter);
+    final LogoutController controller =
+        new LogoutController(interactor);
 
-        final DeclareUnoController controller =
-                new DeclareUnoController(interactor);
+    lobbyView.addLogoutListener(event -> controller.execute());
+    return this;
+  }
 
-        inGameView.setDeclareUnoController(controller);
+  /**
+   * Creates the result screen and connects automatic game completion.
+   *
+   * @return this builder
+   */
+  public AppBuilder addCompleteGameView() {
+    final CompleteGameOutputBoundary presenter =
+        new CompleteGamePresenter(
+            viewManagerModel, completeGameViewModel);
 
-        return this;
-    }
+    final CompleteGameInputBoundary interactor =
+        new CompleteGameInteractor(
+            gameDataAccessObject,
+            playerDataAccessObject,
+            playerDataAccessObject,
+            presenter);
 
-    public AppBuilder addDrawCardUseCase() {
-        final DrawCardOutputBoundary presenter =
-                new DrawCardPresenter(inGameViewModel);
+    final CompleteGameController controller =
+        new CompleteGameController(interactor);
 
-        final DrawCardInputBoundary interactor =
-                new DrawCardInteractor(gameDataAccessObject, presenter);
+    final CompleteGameView completeGameView =
+        new CompleteGameView(completeGameViewModel, controller);
 
-        final DrawCardController controller =
-                new DrawCardController(interactor);
+    completeGameView.addBackListener(event -> {
+      viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
+      viewManagerModel.notifyViewChanged();
+    });
 
-        inGameView.setDrawCardController(controller);
+    cardPanel.add(
+        completeGameView, CompleteGameViewModel.VIEW_NAME);
 
-        return this;
-    }
+    inGameViewModel.addListener(
+        new CompleteGameTrigger(inGameViewModel, controller));
 
-    /**
-     * Creates the window, starting on the login screen.
-     *
-     * @return the application window, ready to show
-     */
-    public JFrame build() {
-        final JFrame application = new JFrame("UNO Desktop");
-        application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        application.add(cardPanel);
+    return this;
+  }
 
-        viewManagerModel.setState(LoginViewModel.VIEW_NAME);
-        viewManagerModel.notifyViewChanged();
-        return application;
-    }
+  /**
+   * Wires the bots' turns to the in-game screen.
+   *
+   * @return this builder
+   */
+  public AppBuilder addBotTurnsUseCase() {
+    final BotTurnsOutputBoundary presenter =
+        new BotTurnsPresenter(inGameViewModel);
 
-    /**
-     * Connects the lobby's logout action to the Logout use case.
-     *
-     * @return this builder
-     */
-    public AppBuilder addLogoutUseCase() {
-        final LogoutOutputBoundary presenter =
-                new LogoutPresenter(
-                        viewManagerModel,
-                        loginViewModel,
-                        lobbyViewModel,
-                        statsViewModel,
-                        completeGameViewModel);
+    final BotTurnsInputBoundary interactor =
+        new BotTurnsInteractor(
+            gameDataAccessObject,
+            presenter,
+            cardPlayService);
 
-        final LogoutInputBoundary interactor =
-                new LogoutInteractor(playerDataAccessObject, presenter);
+    final BotTurnsController controller =
+        new BotTurnsController(interactor);
 
-        final LogoutController controller =
-                new LogoutController(interactor);
+    inGameView.setBotTurnsController(controller);
 
-        lobbyView.addLogoutListener(event -> controller.execute());
-        return this;
-    }
-    /**
-     * Creates the result screen and connects automatic game completion.
-     *
-     * @return this builder
-     */
-    public AppBuilder addCompleteGameView() {
-        final CompleteGameOutputBoundary presenter =
-                new CompleteGamePresenter(
-                        viewManagerModel, completeGameViewModel);
-
-        final CompleteGameInputBoundary interactor =
-                new CompleteGameInteractor(
-                        gameDataAccessObject,
-                        playerDataAccessObject,
-                        playerDataAccessObject,
-                        presenter);
-
-        final CompleteGameController controller =
-                new CompleteGameController(interactor);
-
-        final CompleteGameView completeGameView =
-                new CompleteGameView(completeGameViewModel, controller);
-
-        completeGameView.addBackListener(event -> {
-            viewManagerModel.setState(LobbyViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
-
-        cardPanel.add(
-                completeGameView, CompleteGameViewModel.VIEW_NAME);
-
-        inGameViewModel.addListener(
-                new CompleteGameTrigger(inGameViewModel, controller));
-
-        return this;
-    }
-
-    public AppBuilder addBotTurnsUseCase() {
-        final BotTurnsOutputBoundary presenter =
-                new BotTurnsPresenter(inGameViewModel);
-
-        final BotTurnsInputBoundary interactor =
-                new BotTurnsInteractor(
-                        gameDataAccessObject,
-                        presenter,
-                        cardPlayService);
-
-        final BotTurnsController controller =
-                new BotTurnsController(interactor);
-
-        inGameView.setBotTurnsController(controller);
-
-        return this;
-    }
+    return this;
+  }
 }

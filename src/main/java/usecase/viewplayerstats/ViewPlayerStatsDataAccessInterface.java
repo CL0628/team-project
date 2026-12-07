@@ -1,6 +1,6 @@
 package usecase.viewplayerstats;
 
-import entity.playerData;
+import entity.PlayerData;
 
 /**
  * Provides player account data required by statistics queries.
@@ -13,5 +13,5 @@ public interface ViewPlayerStatsDataAccessInterface {
      * @param playerId the identifier of the player to find
      * @return the player's account, or null if no account exists
      */
-    playerData getPlayerData(String playerId);
+    PlayerData getPlayerData(String playerId);
 }
