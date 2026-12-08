@@ -2,9 +2,8 @@ package view;
 
 import interfaceadapter.ViewManagerModel;
 import interfaceadapter.ViewManagerModelListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.CardLayout;
+import javax.swing.JPanel;
 
 /**
  * Shows whichever screen the ViewManagerModel says should be showing.

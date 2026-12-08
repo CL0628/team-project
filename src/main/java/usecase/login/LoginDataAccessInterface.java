@@ -1,6 +1,6 @@
 package usecase.login;
 
-import entity.playerData;
+import entity.PlayerData;
 
 /**
  * What the Login use case needs from storage.
@@ -21,7 +21,7 @@ public interface LoginDataAccessInterface {
      * @param username the username to look up
      * @return the player's account, or null if there is none
      */
-    playerData getPlayerData(String username);
+    PlayerData getPlayerData(String username);
 
     /**
      * Records who is logged in, so other use cases (like viewing stats) know.

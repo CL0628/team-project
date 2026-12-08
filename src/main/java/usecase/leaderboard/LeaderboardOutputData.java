@@ -1,7 +1,6 @@
 package usecase.leaderboard;
 
 import entity.LeaderboardEntry;
-
 import java.util.List;
 
 /**

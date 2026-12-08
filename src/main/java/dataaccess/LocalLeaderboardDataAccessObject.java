@@ -2,26 +2,25 @@ package dataaccess;
 
 import entity.LeaderboardEntry;
 import entity.LeaderboardRanking;
-import entity.playerData;
-import usecase.leaderboard.LeaderboardDataAccessException;
-import usecase.leaderboard.LeaderboardDataAccessInterface;
-
+import entity.PlayerData;
 import java.util.List;
 import java.util.function.Supplier;
+import usecase.leaderboard.LeaderboardDataAccessException;
+import usecase.leaderboard.LeaderboardDataAccessInterface;
 
 /**
  * Ranks the players saved on this computer (players.csv). Used when LootLocker isn't set up.
  */
 public class LocalLeaderboardDataAccessObject implements LeaderboardDataAccessInterface {
 
-    private final Supplier<List<playerData>> players;
+    private final Supplier<List<PlayerData>> players;
 
     /**
      * Creates the DAO.
      *
      * @param players supplies every saved player, e.g. playerDataAccessObject::getAllPlayers
      */
-    public LocalLeaderboardDataAccessObject(Supplier<List<playerData>> players) {
+    public LocalLeaderboardDataAccessObject(Supplier<List<PlayerData>> players) {
         this.players = players;
     }
 
@@ -38,7 +37,8 @@ public class LocalLeaderboardDataAccessObject implements LeaderboardDataAccessIn
     }
 
     @Override
-    public LeaderboardEntry getEntryForPlayer(String playerId) throws LeaderboardDataAccessException {
+    public LeaderboardEntry getEntryForPlayer(String playerId)
+            throws LeaderboardDataAccessException {
         for (LeaderboardEntry entry : rankAll()) {
             if (entry.getPlayerId().equals(playerId)) {
                 return entry;
@@ -50,8 +50,7 @@ public class LocalLeaderboardDataAccessObject implements LeaderboardDataAccessIn
     private List<LeaderboardEntry> rankAll() throws LeaderboardDataAccessException {
         try {
             return LeaderboardRanking.rank(players.get());
-        }
-        catch (IllegalStateException e) {
+        } catch (IllegalStateException e) {
             throw new LeaderboardDataAccessException("Couldn't read the player file", e);
         }
     }

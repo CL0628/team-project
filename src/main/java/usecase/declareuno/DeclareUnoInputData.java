@@ -1,4 +1,4 @@
-package usecase.declareUno;
+package usecase.declareuno;
 
 /**
  * The input data for declaring UNO.

@@ -1,6 +1,6 @@
 package usecase.login;
 
-import entity.playerData;
+import entity.PlayerData;
 
 /**
  * The Login Interactor: checks the username and password against the stored account.
@@ -39,7 +39,7 @@ public class LoginInteractor implements LoginInputBoundary {
             return;
         }
 
-        final playerData player = dataAccess.getPlayerData(username);
+        final PlayerData player = dataAccess.getPlayerData(username);
         if (!player.getPassword().equals(password)) {
             presenter.prepareFailView("Incorrect password.");
             return;

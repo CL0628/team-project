@@ -1,12 +1,11 @@
 package interfaceadapter.leaderboard;
 
 import entity.LeaderboardEntry;
-import usecase.leaderboard.LeaderboardOutputBoundary;
-import usecase.leaderboard.LeaderboardOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import usecase.leaderboard.LeaderboardOutputBoundary;
+import usecase.leaderboard.LeaderboardOutputData;
 
 /**
  * Turns the ranked players into display text for the leaderboard screen.
@@ -47,8 +46,7 @@ public final class LeaderboardPresenter implements LeaderboardOutputBoundary {
             if (i < PODIUM_SIZE) {
                 podium.add(new LeaderboardState.PodiumSlot(
                         entry.getPlayerId(), winsText(entry.getWins())));
-            }
-            else {
+            } else {
                 rows.add(new LeaderboardState.Row(
                         rankText(entry), entry.getPlayerId(),
                         String.valueOf(entry.getWins()), entry.getPlayerId().equals(myId)));
@@ -57,7 +55,8 @@ public final class LeaderboardPresenter implements LeaderboardOutputBoundary {
 
         LeaderboardState.Row youRow = null;
         if (me != null && !outputData.isCurrentPlayerInTop()) {
-            youRow = new LeaderboardState.Row(rankText(me), "You", String.valueOf(me.getWins()), true);
+            youRow = new LeaderboardState.Row(rankText(me),
+                    "You", String.valueOf(me.getWins()), true);
         }
 
         final String message = top.isEmpty() ? EMPTY_MESSAGE : null;

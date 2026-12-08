@@ -15,18 +15,37 @@ public class SignupViewModel {
     private final List<SignupViewModelListener> listeners = new ArrayList<>();
     private SignupState state = new SignupState();
 
+    /**
+     * Returns the current state of the sign up screen.
+     *
+     * @return the current state
+     */
     public SignupState getState() {
         return state;
     }
 
+    /**
+     * Replaces the state of the sign up screen. Call notifyStateChanged() afterwards
+     * so the view updates.
+     *
+     * @param state the new state
+     */
     public void setState(SignupState state) {
         this.state = state;
     }
 
+    /**
+     * Registers a listener, usually the SignupView, to be told when the state changes.
+     *
+     * @param listener the listener to add
+     */
     public void addListener(SignupViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Tells every registered listener that the state has changed.
+     */
     public void notifyStateChanged() {
         for (SignupViewModelListener listener : listeners) {
             listener.stateChanged();

@@ -4,22 +4,33 @@ import interfaceadapter.signup.SignupController;
 import interfaceadapter.signup.SignupState;
 import interfaceadapter.signup.SignupViewModel;
 import interfaceadapter.signup.SignupViewModelListener;
-
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.font.TextAttribute;
 import java.util.Map;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
- * The Sign Up screen. Shows a username box, a password box, a password confirm box, a Sign Up button and a
- * "Log in" link on top of the UNO background.
+ * The Sign Up screen. Shows a username box, a password box, a password confirm box,
+ * a Sign Up button and a "Log in" link on top of the UNO background.
  *
  * <p>Keeps the SignupState up to date as the user types, calls the SignupController when
- * the user clicks, and redraws itself when the SignupViewModel changes.</p>
+ * the user clicks, and redraws itself when the SignupViewModel changes.
  */
 public class SignupView extends BackgroundPanel implements SignupViewModelListener {
     private static final int FORM_WIDTH = 380;   // width of the boxes and the button
@@ -47,20 +58,20 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         setPreferredSize(new Dimension(1080, 610));
         setLayout(new BorderLayout());
 
-        JPanel form = new JPanel();
+        final JPanel form = new JPanel();
         form.setOpaque(false);
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
 
-        JLabel title = new JLabel("Create an Account");
+        final JLabel title = new JLabel("Create an Account");
         title.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 36));
         title.setForeground(new Color(255, 255, 255, 215));
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        RoundedInputField usernameBox = new RoundedInputField(
+        final RoundedInputField usernameBox = new RoundedInputField(
                 usernameInputField, "Username", RoundedInputField.IconType.USER);
-        RoundedInputField passwordBox = new RoundedInputField(
+        final RoundedInputField passwordBox = new RoundedInputField(
                 passwordInputField, "Password", RoundedInputField.IconType.LOCK);
-        RoundedInputField passwordconfirmBox = new RoundedInputField(
+        final RoundedInputField passwordconfirmBox = new RoundedInputField(
                 passwordconfirmInputField, "Confirm Password", RoundedInputField.IconType.LOCK);
         usernameBox.setAlignmentX(Component.CENTER_ALIGNMENT);
         passwordBox.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -80,7 +91,7 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         form.add(buildLogInRow());
 
         // ---- Left column: centres the form vertically ----
-        JPanel leftColumn = new JPanel(new GridBagLayout());
+        final JPanel leftColumn = new JPanel(new GridBagLayout());
         leftColumn.setOpaque(false);
         leftColumn.setPreferredSize(new Dimension(460, 0));
         leftColumn.add(form);
@@ -93,12 +104,12 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         errorLabel.setForeground(new Color(255, 200, 185));
 
-        JPanel area = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
+        final JPanel area = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
         area.setOpaque(false);
         area.setAlignmentX(Component.CENTER_ALIGNMENT);
         area.add(errorLabel);
 
-        Dimension size = new Dimension(FORM_WIDTH, 24);
+        final Dimension size = new Dimension(FORM_WIDTH, 24);
         area.setPreferredSize(size);
         area.setMaximumSize(size);
         return area;
@@ -106,9 +117,9 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
 
     /** "Already have an account? Login" with "Login" as an orange link. */
     private JPanel buildLogInRow() {
-        Font font = new Font(Font.SANS_SERIF, Font.PLAIN, 16);
+        final Font font = new Font(Font.SANS_SERIF, Font.PLAIN, 16);
 
-        JLabel prompt = new JLabel("Already have an account?");
+        final JLabel prompt = new JLabel("Already have an account?");
         prompt.setFont(font);
         prompt.setForeground(new Color(255, 255, 255, 225));
 
@@ -117,8 +128,9 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         loginLink.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // Underline the link while the mouse is over it
-        Map<TextAttribute, Object> underline = Map.of(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
-        Font underlined = font.deriveFont(underline);
+        final Map<TextAttribute, Object> underline =
+                Map.of(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        final Font underlined = font.deriveFont(underline);
         loginLink.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -136,7 +148,7 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
             }
         });
 
-        JPanel row = new JPanel();
+        final JPanel row = new JPanel();
         row.setLayout(new BoxLayout(row, BoxLayout.X_AXIS));
         row.setOpaque(false);
         row.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -168,7 +180,8 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         if (!new String(passwordInputField.getPassword()).equals(state.getPassword())) {
             passwordInputField.setText(state.getPassword());
         }
-        if (!new String(passwordconfirmInputField.getPassword()).equals(state.getRepeatPassword())) {
+        final String typedRepeat = new String(passwordconfirmInputField.getPassword());
+        if (!typedRepeat.equals(state.getRepeatPassword())) {
             passwordconfirmInputField.setText(state.getRepeatPassword());
         }
         // A single space keeps the label's height when there's no error
@@ -184,7 +197,8 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
         usernameInputField.getDocument().addDocumentListener(onAnyChange(
                 () -> signupViewModel.getState().setUsername(usernameInputField.getText())));
         passwordInputField.getDocument().addDocumentListener(onAnyChange(
-                () -> signupViewModel.getState().setPassword(new String(passwordInputField.getPassword()))));
+                () -> signupViewModel.getState().setPassword(
+                        new String(passwordInputField.getPassword()))));
         passwordconfirmInputField.getDocument().addDocumentListener(onAnyChange(
                 () -> signupViewModel.getState().setRepeatPassword(
                         new String(passwordconfirmInputField.getPassword()))));
@@ -200,7 +214,8 @@ public class SignupView extends BackgroundPanel implements SignupViewModelListen
      */
     private void submit() {
         final SignupState state = signupViewModel.getState();
-        signupController.execute(state.getUsername(), state.getPassword(), state.getRepeatPassword());
+        signupController.execute(state.getUsername(), state.getPassword(),
+                state.getRepeatPassword());
     }
 
     /**

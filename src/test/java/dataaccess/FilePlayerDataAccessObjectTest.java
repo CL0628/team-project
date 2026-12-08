@@ -1,6 +1,6 @@
 package dataaccess;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -13,7 +13,7 @@ class FilePlayerDataAccessObjectTest {
     void reloadsUpdatedStatsFromCsv(@TempDir Path directory) {
         final String file = directory.resolve("players.csv").toString();
         final FilePlayerDataAccessObject dao = new FilePlayerDataAccessObject(file);
-        final playerData player = new playerData("alice", "test-password");
+        final PlayerData player = new PlayerData("alice", "test-password");
         player.setGamesPlayed(10);
         player.setGameWin(4);
         player.setUnoCallsMade(3);
@@ -24,7 +24,7 @@ class FilePlayerDataAccessObjectTest {
         dao.save(player);
 
         final FilePlayerDataAccessObject reopened = new FilePlayerDataAccessObject(file);
-        final playerData loaded = reopened.getPlayerData("alice");
+        final PlayerData loaded = reopened.getPlayerData("alice");
         assertNotNull(loaded);
         assertEquals(11, loaded.getGamesPlayed());
         assertEquals(5, loaded.getGameWin());

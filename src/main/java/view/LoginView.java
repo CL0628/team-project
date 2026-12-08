@@ -25,13 +25,12 @@ import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-
 /**
  * The login screen. Shows a username box, a password box, a Login button and a
  * "Sign Up" link on top of the UNO background.
  *
  * <p>Keeps the LoginState up to date as the user types, calls the LoginController when
- * the user clicks, and redraws itself when the LoginViewModel changes.</p>
+ * the user clicks, and redraws itself when the LoginViewModel changes.
  */
 public class LoginView extends BackgroundPanel implements LoginViewModelListener {
 
@@ -59,18 +58,18 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
         setPreferredSize(new Dimension(1080, 610));
         setLayout(new BorderLayout());
 
-        JPanel form = new JPanel();
+        final JPanel form = new JPanel();
         form.setOpaque(false);
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
 
-        JLabel title = new JLabel("Welcome Back");
+        final JLabel title = new JLabel("Welcome Back");
         title.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 36));
         title.setForeground(new Color(255, 255, 255, 215));
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        RoundedInputField usernameBox = new RoundedInputField(
+        final RoundedInputField usernameBox = new RoundedInputField(
                 usernameInputField, "Username", RoundedInputField.IconType.USER);
-        RoundedInputField passwordBox = new RoundedInputField(
+        final RoundedInputField passwordBox = new RoundedInputField(
                 passwordInputField, "Password", RoundedInputField.IconType.LOCK);
         usernameBox.setAlignmentX(Component.CENTER_ALIGNMENT);
         passwordBox.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -87,7 +86,7 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
         form.add(buildSignUpRow());
 
         // ---- Left column: centres the form vertically ----
-        JPanel leftColumn = new JPanel(new GridBagLayout());
+        final JPanel leftColumn = new JPanel(new GridBagLayout());
         leftColumn.setOpaque(false);
         leftColumn.setPreferredSize(new Dimension(460, 0));
         leftColumn.add(form);
@@ -100,12 +99,12 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
         errorLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
         errorLabel.setForeground(new Color(255, 200, 185));
 
-        JPanel area = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
+        final JPanel area = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
         area.setOpaque(false);
         area.setAlignmentX(Component.CENTER_ALIGNMENT);
         area.add(errorLabel);
 
-        Dimension size = new Dimension(FORM_WIDTH, 24);
+        final Dimension size = new Dimension(FORM_WIDTH, 24);
         area.setPreferredSize(size);
         area.setMaximumSize(size);
         return area;
@@ -113,9 +112,9 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
 
     /** "Don't have an account? Sign Up" with "Sign Up" as an orange link. */
     private JPanel buildSignUpRow() {
-        Font font = new Font(Font.SANS_SERIF, Font.PLAIN, 16);
+        final Font font = new Font(Font.SANS_SERIF, Font.PLAIN, 16);
 
-        JLabel prompt = new JLabel("Don't have an account?");
+        final JLabel prompt = new JLabel("Don't have an account?");
         prompt.setFont(font);
         prompt.setForeground(new Color(255, 255, 255, 225));
 
@@ -124,9 +123,9 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
         signUpLink.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // Underline the link while the mouse is over it
-        Map<TextAttribute, Object> underline = Map.of(TextAttribute.UNDERLINE,
-                TextAttribute.UNDERLINE_ON);
-        Font underlined = font.deriveFont(underline);
+        final Map<TextAttribute, Object> underline =
+                Map.of(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        final Font underlined = font.deriveFont(underline);
         signUpLink.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -144,7 +143,7 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
             }
         });
 
-        JPanel row = new JPanel();
+        final JPanel row = new JPanel();
         row.setLayout(new BoxLayout(row, BoxLayout.X_AXIS));
         row.setOpaque(false);
         row.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -187,8 +186,8 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
      */
     private void wireInputs() {
         usernameInputField.getDocument().addDocumentListener(
-                onAnyChange(() ->
-                        loginViewModel.getState().setUsername(usernameInputField.getText())));
+                onAnyChange(() -> loginViewModel.getState().setUsername(
+                        usernameInputField.getText())));
         passwordInputField.getDocument().addDocumentListener(
                 onAnyChange(() -> loginViewModel.getState().setPassword(
                         new String(passwordInputField.getPassword()))));

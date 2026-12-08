@@ -3,7 +3,7 @@ package dataaccess;
 import entity.Game;
 import usecase.botturns.BotTurnsDataAccessInterface;
 import usecase.completegame.CompleteGameDataAccessInterface;
-import usecase.declareUno.DeclareUnoDataAccessInterface;
+import usecase.declareuno.DeclareUnoDataAccessInterface;
 import usecase.drawcard.DrawCardDataAccessInterface;
 import usecase.playcard.PlayCardDataAccessInterface;
 import usecase.startgame.StartGameDataAccessInterface;

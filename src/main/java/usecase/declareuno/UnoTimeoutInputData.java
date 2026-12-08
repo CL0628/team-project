@@ -1,4 +1,4 @@
-package usecase.declareUno;
+package usecase.declareuno;
 
 /**
  * Identifies the UNO declaration window whose timer expired.

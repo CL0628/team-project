@@ -1,6 +1,6 @@
 package usecase.viewplayerstats;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.util.Objects;
 
 /**
@@ -46,7 +46,7 @@ public final class ViewPlayerStatsInteractor
             return;
         }
 
-        playerData player;
+        PlayerData player;
 
         try {
             player = dataAccess.getPlayerData(playerId);

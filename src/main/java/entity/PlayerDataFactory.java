@@ -12,7 +12,7 @@ public class PlayerDataFactory {
      * @param password the password
      * @return the new account
      */
-    public playerData create(String id, String password) {
-        return new playerData(id, password);
+    public PlayerData create(String id, String password) {
+        return new PlayerData(id, password);
     }
 }
