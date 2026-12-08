@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.ViewManagerModel;
-import interface_adapter.ViewManagerModelListener;
+import interfaceadapter.ViewManagerModel;
+import interfaceadapter.ViewManagerModelListener;
 
 import javax.swing.*;
 import java.awt.*;

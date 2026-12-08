@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.leaderboard.LeaderboardState;
-import interface_adapter.leaderboard.LeaderboardViewModel;
+import interfaceadapter.leaderboard.LeaderboardState;
+import interfaceadapter.leaderboard.LeaderboardViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.JButton;
