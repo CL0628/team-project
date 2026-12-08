@@ -18,8 +18,8 @@ public final class ViewPlayerStatsInteractor
      * Creates the use case with its required interfaces.
      *
      * @param dataAccess access to stored player data
-     * @param session access to the current player's identity
-     * @param presenter receives success or failure results
+     * @param session    access to the current player's identity
+     * @param presenter  receives success or failure results
      */
     public ViewPlayerStatsInteractor(
             ViewPlayerStatsDataAccessInterface dataAccess,
@@ -75,8 +75,7 @@ public final class ViewPlayerStatsInteractor
                         gamesPlayed,
                         player.getGameWin(),
                         winRate,
-                        player.getUnoCallsMade(),
-                        player.getAchievements());
+                        player.getUnoCallsMade());
 
         presenter.presentSuccess(outputData);
     }

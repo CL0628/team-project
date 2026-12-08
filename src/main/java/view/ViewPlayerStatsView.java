@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.viewplayerstats.ViewPlayerStatsController;
-import interface_adapter.viewplayerstats.ViewPlayerStatsState;
-import interface_adapter.viewplayerstats.ViewPlayerStatsViewModel;
+import interfaceadapter.viewplayerstats.ViewPlayerStatsController;
+import interfaceadapter.viewplayerstats.ViewPlayerStatsState;
+import interfaceadapter.viewplayerstats.ViewPlayerStatsViewModel;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -14,11 +14,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Objects;
 import javax.swing.BorderFactory;
-import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
@@ -49,9 +46,6 @@ public final class ViewPlayerStatsView extends BackgroundPanel
 
     private final JLabel errorLabel = new JLabel(" ");
 
-    private final DefaultListModel<String> achievementsModel =
-            new DefaultListModel<>();
-
     /**
      * Creates the statistics screen and connects its refresh action.
      *
@@ -71,7 +65,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         content.setBackground(new Color(250, 247, 244));
         content.setBorder(
                 BorderFactory.createEmptyBorder(24, 28, 24, 28));
-        content.setPreferredSize(new Dimension(520, 500));
+        content.setPreferredSize(new Dimension(520, 400));
 
         JLabel title = new JLabel(
                 "Player Statistics", SwingConstants.CENTER);
@@ -87,20 +81,7 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         addStatRow(stats, "Win rate", winRateLabel);
         addStatRow(stats, "UNO calls", unoCallsMadeLabel);
 
-        JList<String> achievementsList =
-                new JList<>(achievementsModel);
-
-        JScrollPane achievementsPane =
-                new JScrollPane(achievementsList);
-        achievementsPane.setBorder(
-                BorderFactory.createTitledBorder("Achievements"));
-        achievementsPane.setPreferredSize(new Dimension(400, 110));
-
-        JPanel details = new JPanel(new BorderLayout(0, 20));
-        details.setOpaque(false);
-        details.add(stats, BorderLayout.NORTH);
-        details.add(achievementsPane, BorderLayout.CENTER);
-        content.add(details, BorderLayout.CENTER);
+        content.add(stats, BorderLayout.CENTER);
 
         errorLabel.setForeground(new Color(160, 25, 25));
 
@@ -212,11 +193,6 @@ public final class ViewPlayerStatsView extends BackgroundPanel
         gameWinLabel.setText(state.getGameWinText());
         winRateLabel.setText(state.getWinRateText());
         unoCallsMadeLabel.setText(state.getUnoCallsMadeText());
-
-        achievementsModel.clear();
-        for (String achievement : state.getAchievements()) {
-            achievementsModel.addElement(achievement);
-        }
 
         String error = state.getErrorMessage();
         errorLabel.setText(error.isEmpty() ? " " : error);
