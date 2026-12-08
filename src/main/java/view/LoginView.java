@@ -4,15 +4,27 @@ import interface_adapter.login.LoginController;
 import interface_adapter.login.LoginState;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.login.LoginViewModelListener;
-
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.font.TextAttribute;
 import java.util.Map;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+
 
 /**
  * The login screen. Shows a username box, a password box, a Login button and a
@@ -112,7 +124,8 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
         signUpLink.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // Underline the link while the mouse is over it
-        Map<TextAttribute, Object> underline = Map.of(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        Map<TextAttribute, Object> underline = Map.of(TextAttribute.UNDERLINE,
+                TextAttribute.UNDERLINE_ON);
         Font underlined = font.deriveFont(underline);
         signUpLink.addMouseListener(new MouseAdapter() {
             @Override
@@ -174,7 +187,8 @@ public class LoginView extends BackgroundPanel implements LoginViewModelListener
      */
     private void wireInputs() {
         usernameInputField.getDocument().addDocumentListener(
-                onAnyChange(() -> loginViewModel.getState().setUsername(usernameInputField.getText())));
+                onAnyChange(() ->
+                        loginViewModel.getState().setUsername(usernameInputField.getText())));
         passwordInputField.getDocument().addDocumentListener(
                 onAnyChange(() -> loginViewModel.getState().setPassword(
                         new String(passwordInputField.getPassword()))));
