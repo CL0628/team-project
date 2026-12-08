@@ -52,7 +52,6 @@ public final class ViewPlayerStatsPreview {
         player.setGamesPlayed(10);
         player.setGameWin(6);
         player.setUnoCallsMade(8);
-        player.addAchievement("First Win");
         return player;
     }
 }
