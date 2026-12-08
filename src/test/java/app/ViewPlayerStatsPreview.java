@@ -1,8 +1,8 @@
 package app;
 
 import entity.playerData;
-import use_case.viewplayerstats.ViewPlayerStatsDataAccessInterface;
-import use_case.viewplayerstats.ViewPlayerStatsSessionInterface;
+import usecase.viewplayerstats.ViewPlayerStatsDataAccessInterface;
+import usecase.viewplayerstats.ViewPlayerStatsSessionInterface;
 import view.ViewPlayerStatsView;
 
 import javax.swing.*;
@@ -52,7 +52,6 @@ public final class ViewPlayerStatsPreview {
         player.setGamesPlayed(10);
         player.setGameWin(6);
         player.setUnoCallsMade(8);
-        player.addAchievement("First Win");
         return player;
     }
 }

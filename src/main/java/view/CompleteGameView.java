@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.completegame.CompleteGameController;
-import interface_adapter.completegame.CompleteGameState;
-import interface_adapter.completegame.CompleteGameViewModel;
+import interfaceadapter.completegame.CompleteGameController;
+import interfaceadapter.completegame.CompleteGameState;
+import interfaceadapter.completegame.CompleteGameViewModel;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;

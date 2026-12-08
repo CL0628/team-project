@@ -30,7 +30,7 @@ public class SkipCard extends ColoredCard implements CardEffect {
     }
 
     /**
-     * Getter for CardType
+     * Getter for CardType.
      *
      * @return CardType
      */

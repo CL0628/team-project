@@ -1,9 +1,5 @@
 package entity;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 /**
  * Represents a player's account and stats.
  */
@@ -17,9 +13,6 @@ public class playerData {
     private int gameWin;
     private float winRate;
     private int unoCallsMade;
-    
-    // ---------------- achievements ----------------
-    private final List<String> achievements = new ArrayList<>();
 
     public playerData(String id, String password) {
         setId(id);
@@ -78,22 +71,35 @@ public class playerData {
         this.unoCallsMade = unoCallsMade;
     }
 
-    // ---------------- achievements ----------------
-    public List<String> getAchievements() {
-        return Collections.unmodifiableList(achievements);
+    /**
+     * Captures the player's current game statistics.
+     *
+     * @return a snapshot of the current statistics
+     */
+    public StatsMemento saveStatsSnapshot() {
+        return new StatsMemento(gamesPlayed, gameWin);
     }
 
-
-    public void addAchievement(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Achievement name cannot be empty.");
-        }
-        if (!achievements.contains(name)) {
-            achievements.add(name);
-        }
+    /**
+     * Restores the player's game statistics from a snapshot.
+     *
+     * @param snapshot the statistics to restore
+     */
+    public void restoreStatsSnapshot(StatsMemento snapshot) {
+        this.gamesPlayed = snapshot.gamesPlayed;
+        this.gameWin = snapshot.gameWin;
     }
 
-    public boolean hasAchievement(String name) {
-        return achievements.contains(name);
+    /**
+     * Stores the game statistics before a save attempt.
+     */
+    public static final class StatsMemento {
+        private final int gamesPlayed;
+        private final int gameWin;
+
+        private StatsMemento(int gamesPlayed, int gameWin) {
+            this.gamesPlayed = gamesPlayed;
+            this.gameWin = gameWin;
+        }
     }
 }
