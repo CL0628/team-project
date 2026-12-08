@@ -62,7 +62,12 @@ public class DrawCardInteractor implements DrawCardInputBoundary {
 
         try {
             final int pendingCount = game.getPendingDrawCount();
-            final int drawCount = pendingCount > 0 ? pendingCount : 1;
+            final int drawCount;
+            if (pendingCount > 0) {
+                drawCount = pendingCount;
+            } else {
+                drawCount = 1;
+            }
 
             game.drawCardsForCurrentPlayer(drawCount);
             game.clearPendingDraw();
