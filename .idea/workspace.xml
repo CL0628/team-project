@@ -6,13 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="b5bbbfaa-e8ec-4332-86fe-25498b2b9f93" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dataaccess/FilePlayerDataAccessObject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dataaccess/FilePlayerDataAccessObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/playerData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/playerData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/viewplayerstats/ViewPlayerStatsPresenter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/viewplayerstats/ViewPlayerStatsPresenter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/interface_adapter/viewplayerstats/ViewPlayerStatsState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/interface_adapter/viewplayerstats/ViewPlayerStatsState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/usecase/completegame/CompleteGameInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/usecase/completegame/CompleteGameInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/usecase/viewplayerstats/ViewPlayerStatsInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/usecase/viewplayerstats/ViewPlayerStatsInteractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/usecase/viewplayerstats/ViewPlayerStatsOutputData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/usecase/viewplayerstats/ViewPlayerStatsOutputData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/players.csv" beforeDir="false" afterPath="$PROJECT_DIR$/players.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/app/ViewPlayerStatsPreview.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/app/ViewPlayerStatsPreview.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/interface_adapter/ingame/InGamePresentationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/interface_adapter/ingame/InGamePresentationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6643429070482556" />
-      <entry key="MS500" value="1.921468194892681" />
-      <entry key="S2" value="2.173618584662105" />
-      <entry key="S5" value="3.7857772693452896" />
-      <entry key="S10" value="5.780008562410049" />
-      <entry key="S30" value="8.334194574758417" />
-      <entry key="S60" value="10.868174174342858" />
-      <entry key="M2" value="19.350453418926158" />
-      <entry key="M5" value="41.42233762988508" />
-      <entry key="M10" value="63.24037729631892" />
-      <entry key="M15" value="76.42827144116231" />
-      <entry key="M30" value="97.24618421198882" />
-      <entry key="H1" value="114.9151075785891" />
-      <entry key="H2" value="156.04891301917914" />
-      <entry key="H4" value="372.0108130661607" />
-      <entry key="D1" value="1579.9549999851145" />
-      <entry key="W1" value="2114.063856345533" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000552226977" />
+      <entry key="S5" value="1.012559011671439" />
+      <entry key="S10" value="1.8919413380834769" />
+      <entry key="S30" value="17.51975726532263" />
+      <entry key="S60" value="41.0427758550712" />
+      <entry key="M2" value="84.22323259463542" />
+      <entry key="M5" value="192.55168513654408" />
+      <entry key="M10" value="323.8948040627483" />
+      <entry key="M15" value="416.9942693396264" />
+      <entry key="M30" value="573.6386412320878" />
+      <entry key="H1" value="693.8677883142215" />
+      <entry key="H2" value="770.0317312979194" />
+      <entry key="H4" value="819.4094695277056" />
+      <entry key="D1" value="1640.011805632672" />
+      <entry key="W1" value="2784.4655288104777" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="7.996736862659347E-36" />
-      <entry key="MS500" value="9.562744693189694E-8" />
-      <entry key="S2" value="0.017585132309721037" />
-      <entry key="S5" value="0.19863614801106022" />
-      <entry key="S10" value="0.44583711488476774" />
-      <entry key="S30" value="0.8474721753286236" />
-      <entry key="S60" value="1.3056833228579179" />
-      <entry key="M2" value="2.033369153749506" />
-      <entry key="M5" value="3.350524011037546" />
-      <entry key="M10" value="4.4886835352147045" />
-      <entry key="M15" value="5.10854278529049" />
-      <entry key="M30" value="6.020831563671473" />
-      <entry key="H1" value="6.768070458121028" />
-      <entry key="H2" value="8.402929697899213" />
-      <entry key="H4" value="17.28046890032945" />
-      <entry key="D1" value="66.47487839120174" />
-      <entry key="W1" value="87.7657981025576" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="1.1991103744586832E-221" />
+      <entry key="M5" value="1.0798660967138553E-88" />
+      <entry key="M10" value="2.548282509430749E-44" />
+      <entry key="M15" value="1.6257337646936064E-29" />
+      <entry key="M30" value="1.0740702142051706E-14" />
+      <entry key="H1" value="2.8585972321542885E-7" />
+      <entry key="H2" value="0.0017269301782757158" />
+      <entry key="H4" value="0.2477293979304369" />
+      <entry key="D1" value="32.763821830582955" />
+      <entry key="W1" value="79.32874665518095" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3932164739876731" />
-      <entry key="MS500" value="1.844454190100722" />
-      <entry key="S2" value="2.156779170816902" />
-      <entry key="S5" value="3.9242291784202425" />
-      <entry key="S10" value="6.1665028826054185" />
-      <entry key="S30" value="9.142539429083136" />
-      <entry key="S60" value="12.13568669439067" />
-      <entry key="M2" value="21.347011061401833" />
-      <entry key="M5" value="44.74230386110881" />
-      <entry key="M10" value="67.70654922253276" />
-      <entry key="M15" value="81.51911157751826" />
-      <entry key="M30" value="103.25593498005588" />
-      <entry key="H1" value="121.67653811212499" />
-      <entry key="H2" value="164.44438965734213" />
-      <entry key="H4" value="389.22966670558446" />
-      <entry key="D1" value="1645.805591923677" />
-      <entry key="W1" value="2200.8947995403873" />
+      <entry key="MS100" value="0.9075191553171609" />
+      <entry key="MS500" value="0.9807790039885513" />
+      <entry key="S2" value="0.9951597769694145" />
+      <entry key="S5" value="1.0106139116280393" />
+      <entry key="S10" value="1.8907586131161784" />
+      <entry key="S30" value="17.518144869093337" />
+      <entry key="S60" value="41.04107167664171" />
+      <entry key="M2" value="84.22155607028147" />
+      <entry key="M5" value="192.55015598868854" />
+      <entry key="M10" value="323.89352396744647" />
+      <entry key="M15" value="416.9931770688589" />
+      <entry key="M30" value="573.6378966663117" />
+      <entry key="H1" value="693.8673407774675" />
+      <entry key="H2" value="770.0332088523126" />
+      <entry key="H4" value="819.6561845574488" />
+      <entry key="D1" value="1672.4679087340887" />
+      <entry key="W1" value="2862.949286077543" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -122,17 +119,19 @@
     "Application.Main.executor": "Run",
     "Application.ViewPlayerStatsPreview.executor": "Debug",
     "JUnit.InGamePresentationTest.executor": "Run",
+    "JUnit.PlayCardInteractorIntegrationTest.playingWildUpdatesActiveGameAndPublishesUnoWindow.executor": "Run",
     "JUnit.PlayCardInteractorTest.executor": "Run",
     "JUnit.PlayCardInteractorTest.failurePlayMatchingColorCardTest.executor": "Run",
     "JUnit.PlayCardInteractorTest.successPlayMatchingColorCardTest.executor": "Run",
     "JUnit.PlayCardInteractorTest.successPlayMatchingNumberCardTest.executor": "Run",
+    "JUnit.StartGameInteractorIntegrationTest.startingFromLobbyStoresGameAndOpensInGameView.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "fix",
+    "git-widget-placeholder": "catherine-cleanup",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/judyd/IdeaProjects/team-project/src/main/resources/icons",
@@ -177,15 +176,18 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ViewPlayerStatsPreview" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="app.ViewPlayerStatsPreview" />
+    <configuration name="PlayCardInteractorIntegrationTest.playingWildUpdatesActiveGameAndPublishesUnoWindow" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="TeamProject" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="app.*" />
+          <option name="PATTERN" value="interactorIntegrationTests.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
+      <option name="PACKAGE_NAME" value="interactorIntegrationTests" />
+      <option name="MAIN_CLASS_NAME" value="interactorIntegrationTests.PlayCardInteractorIntegrationTest" />
+      <option name="METHOD_NAME" value="playingWildUpdatesActiveGameAndPublishesUnoWindow" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -201,22 +203,6 @@
       <option name="PACKAGE_NAME" value="playcard" />
       <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="PlayCardInteractorTest.failurePlayMatchingColorCardTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="TeamProject" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="playcard.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="playcard" />
-      <option name="MAIN_CLASS_NAME" value="playcard.PlayCardInteractorTest" />
-      <option name="METHOD_NAME" value="failurePlayMatchingColorCardTest" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -237,13 +223,29 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="StartGameInteractorIntegrationTest.startingFromLobbyStoresGameAndOpensInGameView" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="TeamProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="interactorIntegrationTests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="interactorIntegrationTests" />
+      <option name="MAIN_CLASS_NAME" value="interactorIntegrationTests.StartGameInteractorIntegrationTest" />
+      <option name="METHOD_NAME" value="startingFromLobbyStoresGameAndOpensInGameView" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Application.Main" />
-        <item itemvalue="JUnit.PlayCardInteractorTest.successPlayMatchingColorCardTest" />
-        <item itemvalue="JUnit.PlayCardInteractorTest.failurePlayMatchingColorCardTest" />
+        <item itemvalue="JUnit.PlayCardInteractorIntegrationTest.playingWildUpdatesActiveGameAndPublishesUnoWindow" />
+        <item itemvalue="JUnit.StartGameInteractorIntegrationTest.startingFromLobbyStoresGameAndOpensInGameView" />
         <item itemvalue="JUnit.PlayCardInteractorTest" />
-        <item itemvalue="Application.ViewPlayerStatsPreview" />
+        <item itemvalue="JUnit.PlayCardInteractorTest.successPlayMatchingColorCardTest" />
       </list>
     </recent_temporary>
   </component>
@@ -294,8 +296,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/test/java/playcard/PlayCardInteractorTest.java</url>
-          <line>122</line>
-          <properties class="playcard.PlayCardInteractorTest" method="successPlayMatchingNumberCardTest">
+          <line>113</line>
+          <properties class="playcard.PlayCardInteractorTest">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
