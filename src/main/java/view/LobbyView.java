@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.lobby.LobbyViewModel;
-import interface_adapter.lobby.LobbyViewModelListener;
+import interfaceadapter.lobby.LobbyViewModel;
+import interfaceadapter.lobby.LobbyViewModelListener;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;

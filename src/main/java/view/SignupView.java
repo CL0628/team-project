@@ -1,9 +1,9 @@
 package view;
 
-import interface_adapter.signup.SignupController;
-import interface_adapter.signup.SignupState;
-import interface_adapter.signup.SignupViewModel;
-import interface_adapter.signup.SignupViewModelListener;
+import interfaceadapter.signup.SignupController;
+import interfaceadapter.signup.SignupState;
+import interfaceadapter.signup.SignupViewModel;
+import interfaceadapter.signup.SignupViewModelListener;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
