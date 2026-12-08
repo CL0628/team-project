@@ -1,10 +1,9 @@
 package interfaceadapter.leaderboard;
 
-import usecase.leaderboard.LeaderboardInputBoundary;
-import usecase.leaderboard.LeaderboardInputData;
-
 import java.util.Objects;
 import java.util.concurrent.Executor;
+import usecase.leaderboard.LeaderboardInputBoundary;
+import usecase.leaderboard.LeaderboardInputData;
 
 /**
  * Starts the View Leaderboard use case. It runs on the given executor, so loading

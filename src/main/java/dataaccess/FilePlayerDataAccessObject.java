@@ -1,6 +1,6 @@
 package dataaccess;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -32,23 +32,23 @@ import usecase.viewplayerstats.ViewPlayerStatsSessionInterface;
  * column is ignored and dropped the next time the file is saved.</p>
  */
 public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
-    SignupDataAccessInterface,
-    ViewPlayerStatsDataAccessInterface,
-    ViewPlayerStatsSessionInterface,
-    LeaderboardPlayerDataAccessInterface,
-    LeaderboardSessionInterface,
-    LogoutSessionInterface,
-    CompleteGamePlayerDataAccessInterface,
-    CompleteGameSessionInterface {
+        SignupDataAccessInterface,
+        ViewPlayerStatsDataAccessInterface,
+        ViewPlayerStatsSessionInterface,
+        LeaderboardPlayerDataAccessInterface,
+        LeaderboardSessionInterface,
+        LogoutSessionInterface,
+        CompleteGamePlayerDataAccessInterface,
+        CompleteGameSessionInterface {
 
     private static final String HEADER =
-        "username,password,games_played,game_win,uno_calls_made";
+            "username,password,games_played,game_win,uno_calls_made";
     private static final int COLUMNS = 5;
     /** The header written by older versions, which also saved achievements. */
     private static final String LEGACY_HEADER = HEADER + ",achievements";
 
     private final File csvFile;
-    private final Map<String, playerData> players = new LinkedHashMap<>();
+    private final Map<String, PlayerData> players = new LinkedHashMap<>();
     private String currentPlayerId;
 
     /**
@@ -82,7 +82,7 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.isBlank()) {
-                    final playerData player = parse(line, columns);
+                    final PlayerData player = parse(line, columns);
                     players.put(player.getId(), player);
                 }
             }
@@ -91,19 +91,19 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
         }
     }
 
-    private static playerData parse(String line, int columns) {
+    private static PlayerData parse(String line, int columns) {
         final String[] col = line.split(",", -1);
         if (col.length != columns) {
             throw new IllegalStateException("Bad line in player file: " + line);
         }
-        final playerData player = new playerData(decode(col[0]), decode(col[1]));
+        final PlayerData player = new PlayerData(decode(col[0]), decode(col[1]));
         player.setGamesPlayed(Integer.parseInt(col[2]));
         player.setGameWin(Integer.parseInt(col[3]));
         player.setUnoCallsMade(Integer.parseInt(col[4]));
         return player;
     }
 
-    private static String format(playerData player) {
+    private static String format(PlayerData player) {
         return String.join(",",
             encode(player.getId()),
             encode(player.getPassword()),
@@ -117,7 +117,7 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
                  Files.newBufferedWriter(csvFile.toPath(), StandardCharsets.UTF_8)) {
             writer.write(HEADER);
             writer.newLine();
-            for (playerData player : players.values()) {
+            for (PlayerData player : players.values()) {
                 writer.write(format(player));
                 writer.newLine();
             }
@@ -151,13 +151,13 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
      * @param player the account to save
      */
     @Override
-    public void save(playerData player) {
+    public void save(PlayerData player) {
         players.put(player.getId(), player);
         writeFile();
     }
 
     @Override
-    public playerData getPlayerData(String username) {
+    public PlayerData getPlayerData(String username) {
         return players.get(username);
     }
 
@@ -166,7 +166,7 @@ public class FilePlayerDataAccessObject implements LoginDataAccessInterface,
      *
      * @return all players
      */
-    public List<playerData> getAllPlayers() {
+    public List<PlayerData> getAllPlayers() {
         return new ArrayList<>(players.values());
     }
 

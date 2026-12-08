@@ -6,7 +6,7 @@ import entity.GameSetting;
 import entity.Player;
 import entity.card.CardColor;
 import entity.card.NumberCard;
-import entity.playerData;
+import entity.PlayerData;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +20,7 @@ class CompleteGameInteractorTest {
 
     @Test
     void restoresStatsAfterFailedSaveAndRecordsRetryOnlyOnce() {
-        final playerData account = new playerData(PLAYER_ID, "test-password");
+        final PlayerData account = new PlayerData(PLAYER_ID, "test-password");
         account.setGamesPlayed(10);
         account.setGameWin(4);
         final Game game = finishedGame();
@@ -67,20 +67,20 @@ class CompleteGameInteractorTest {
     }
 
     private static final class FailsFirstSave implements CompleteGamePlayerDataAccessInterface {
-        private final playerData account;
+        private final PlayerData account;
         private int saveAttempts;
 
-        private FailsFirstSave(playerData account) {
+        private FailsFirstSave(PlayerData account) {
             this.account = account;
         }
 
         @Override
-        public playerData getPlayerData(String playerId) {
+        public PlayerData getPlayerData(String playerId) {
             return account.getId().equals(playerId) ? account : null;
         }
 
         @Override
-        public void save(playerData player) {
+        public void save(PlayerData player) {
             saveAttempts++;
             assertEquals(11, player.getGamesPlayed(), "Save must receive the updated games played");
             assertEquals(5, player.getGameWin(), "Save must receive the updated wins");

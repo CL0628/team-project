@@ -1,6 +1,5 @@
 import app.AppBuilder;
-
-import javax.swing.*;
+import javax.swing.JFrame;
 
 /**
  * Starts the UNO Desktop application.
@@ -13,7 +12,7 @@ public class Main {
      * @param args command-line arguments (not used)
      */
     public static void main(String[] args) {
-        JFrame application = new AppBuilder()
+        final JFrame application = new AppBuilder()
                 .addLoginView()
                 .addSignupView()
                 .addLobbyView()

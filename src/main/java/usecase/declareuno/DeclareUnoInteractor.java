@@ -1,4 +1,4 @@
-package usecase.declareUno;
+package usecase.declareuno;
 
 import entity.Game;
 import entity.Player;

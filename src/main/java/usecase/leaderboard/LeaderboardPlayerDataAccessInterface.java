@@ -1,6 +1,6 @@
 package usecase.leaderboard;
 
-import entity.playerData;
+import entity.PlayerData;
 
 /**
  * Gives the leaderboard use case a player's saved stats (their local win count).
@@ -13,5 +13,5 @@ public interface LeaderboardPlayerDataAccessInterface {
      * @param playerId the player's username
      * @return the player's data, or null if there is no such player
      */
-    playerData getPlayerData(String playerId);
+    PlayerData getPlayerData(String playerId);
 }

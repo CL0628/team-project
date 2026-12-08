@@ -1,8 +1,7 @@
 package usecase.leaderboard;
 
 import entity.LeaderboardEntry;
-import entity.playerData;
-
+import entity.PlayerData;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -45,7 +44,7 @@ public final class LeaderboardInteractor implements LeaderboardInputBoundary {
 
         final String currentId = session.getCurrentPlayerId();
         final boolean loggedIn = currentId != null && !currentId.isBlank();
-        final playerData currentPlayer = loggedIn ? players.getPlayerData(currentId) : null;
+        final PlayerData currentPlayer = loggedIn ? players.getPlayerData(currentId) : null;
         final int localWins = currentPlayer == null ? 0 : currentPlayer.getGameWin();
         final int count = Math.max(1, inputData.getCount());
 
@@ -60,15 +59,16 @@ public final class LeaderboardInteractor implements LeaderboardInputBoundary {
                 top = top.subList(0, count);
             }
 
-            LeaderboardEntry currentEntry = loggedIn ? leaderboard.getEntryForPlayer(currentId) : null;
-            if (currentEntry == null && currentPlayer != null) {
+            LeaderboardEntry currentEntry =
+                    loggedIn ? leaderboard.getEntryForPlayer(currentId) : null;
+            if (currentEntry == null
+                    && currentPlayer != null) {
                 currentEntry = new LeaderboardEntry(0, currentId, localWins);
             }
             final boolean inTop = currentEntry != null && containsPlayer(top, currentId);
 
             presenter.prepareSuccessView(new LeaderboardOutputData(top, currentEntry, inTop));
-        }
-        catch (LeaderboardDataAccessException e) {
+        } catch (LeaderboardDataAccessException e) {
             presenter.prepareFailView(LOAD_FAILED_MESSAGE);
         }
     }

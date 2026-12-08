@@ -1,6 +1,6 @@
 package app;
 
-import entity.playerData;
+import entity.PlayerData;
 import usecase.viewplayerstats.ViewPlayerStatsDataAccessInterface;
 import usecase.viewplayerstats.ViewPlayerStatsSessionInterface;
 import view.ViewPlayerStatsView;
@@ -17,7 +17,7 @@ public final class ViewPlayerStatsPreview {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            playerData samplePlayer = createSamplePlayer();
+            PlayerData samplePlayer = createSamplePlayer();
 
             // Returns sample data when the requested player exists.
             ViewPlayerStatsDataAccessInterface dataAccess = playerId -> {
@@ -47,8 +47,8 @@ public final class ViewPlayerStatsPreview {
      * Creates sample statistics without saving an account
      * or playing games.
      */
-    private static playerData createSamplePlayer() {
-        playerData player = new playerData("Eric", "preview-only");
+    private static PlayerData createSamplePlayer() {
+        PlayerData player = new PlayerData("Eric", "preview-only");
         player.setGamesPlayed(10);
         player.setGameWin(6);
         player.setUnoCallsMade(8);

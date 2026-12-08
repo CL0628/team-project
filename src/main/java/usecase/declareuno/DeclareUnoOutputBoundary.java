@@ -1,4 +1,4 @@
-package usecase.declareUno;
+package usecase.declareuno;
 
 /**
  * The output boundary for declaring UNO.

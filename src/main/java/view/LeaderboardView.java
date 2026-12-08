@@ -2,11 +2,6 @@ package view;
 
 import interfaceadapter.leaderboard.LeaderboardState;
 import interfaceadapter.leaderboard.LeaderboardViewModel;
-
-import javax.imageio.ImageIO;
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -26,12 +21,16 @@ import java.io.InputStream;
 import java.net.URL;
 import java.util.List;
 import java.util.Objects;
+import javax.imageio.ImageIO;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 /**
  * The "Most Wins" leaderboard screen. It only draws the LeaderboardState it is given.
  *
  * <p>The layout is designed at 1280x720 and scaled to fit the window, so it matches
- * the other 1080x610 screens. Images live in src/main/resources/leaderboard/.</p>
+ * the other 1080x610 screens. Images live in src/main/resources/leaderboard/.
  */
 public final class LeaderboardView extends JPanel implements PropertyChangeListener {
 
@@ -120,8 +119,7 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         if ("state".equals(event.getPropertyName())) {
             if (SwingUtilities.isEventDispatchThread()) {
                 repaint();
-            }
-            else {
+            } else {
                 SwingUtilities.invokeLater(this::repaint);
             }
         }
@@ -144,10 +142,14 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         final Graphics2D g = (Graphics2D) graphics.create();
-        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
+                RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.setRenderingHint(RenderingHints.KEY_RENDERING,
+                RenderingHints.VALUE_RENDER_QUALITY);
 
         // The background fills the whole panel; everything else keeps the design's proportions
         draw(g, background, 0, 0, getWidth(), getHeight());
@@ -218,7 +220,8 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         final int avatarW = winner ? 88 : 72;
         final int avatarH = winner ? 96 : 78;
         final int avatarTop = nameBaseline - (int) nameSize - 4 - avatarH;
-        draw(g, winner ? avatar : avatarSmall, centerX - avatarW / 2, avatarTop, avatarW, avatarH);
+        final BufferedImage avatarImage = winner ? avatar : avatarSmall;
+        draw(g, avatarImage, centerX - avatarW / 2, avatarTop, avatarW, avatarH);
 
         if (winner) {
             final int crownTop = avatarTop - 26;
@@ -292,7 +295,8 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         return (getHeight() - DESIGN_H * scale) / 2;
     }
 
-    private static LeaderboardState.PodiumSlot slot(List<LeaderboardState.PodiumSlot> podium, int index) {
+    private static LeaderboardState.PodiumSlot slot(List<LeaderboardState.PodiumSlot> podium,
+                                                    int index) {
         return index < podium.size() ? podium.get(index) : null;
     }
 
@@ -302,8 +306,8 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         }
     }
 
-    private static void drawCentered(Graphics2D g, String text, Font font, int centerX, int baseline,
-                                     int maxWidth) {
+    private static void drawCentered(Graphics2D g, String text, Font font, int centerX,
+                                     int baseline, int maxWidth) {
         final FontMetrics fm = g.getFontMetrics(font);
         final String fitted = fit(text, fm, maxWidth);
         g.setFont(font);
@@ -311,7 +315,8 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         g.drawString(fitted, centerX - fm.stringWidth(fitted) / 2, baseline);
     }
 
-    private static void drawRightAligned(Graphics2D g, String text, Font font, int rightX, int baseline) {
+    private static void drawRightAligned(Graphics2D g, String text, Font font, int rightX,
+                                         int baseline) {
         g.setFont(font);
         g.drawString(text, rightX - g.getFontMetrics(font).stringWidth(text), baseline);
     }
@@ -349,21 +354,25 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
         }
         try {
             return ImageIO.read(url);
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             System.err.println("Could not read leaderboard image: " + e.getMessage());
             return null;
         }
     }
 
-    /** Loads the Fredoka font if it's in resources, otherwise uses the built-in sans-serif font. */
+    /**
+     * Loads the Fredoka font if it's in resources, otherwise uses the built-in sans-serif font.
+     *
+     * @param fileName      the font file's path inside the leaderboard resources folder
+     * @param fallbackStyle the style of the built-in font to use if the file is missing
+     * @return the loaded font, or the built-in fallback
+     */
     private static Font loadFont(String fileName, int fallbackStyle) {
         try (InputStream in = LeaderboardView.class.getResourceAsStream(IMAGE_DIR + fileName)) {
             if (in != null) {
                 return Font.createFont(Font.TRUETYPE_FONT, in);
             }
-        }
-        catch (IOException | FontFormatException e) {
+        } catch (IOException | FontFormatException e) {
             System.err.println("Could not load font " + fileName + ": " + e.getMessage());
         }
         return new Font(Font.SANS_SERIF, fallbackStyle, 12);
@@ -394,7 +403,8 @@ public final class LeaderboardView extends JPanel implements PropertyChangeListe
                 return;
             }
             final Graphics2D g = (Graphics2D) graphics.create();
-            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
             if (getModel().isPressed()) {
                 g.setColor(new Color(0, 0, 0, 40));

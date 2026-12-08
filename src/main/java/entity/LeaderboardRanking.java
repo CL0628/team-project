@@ -22,19 +22,19 @@ public final class LeaderboardRanking {
      * @param players every player, in any order
      * @return ranked entries for players with at least one win, best first
      */
-    public static List<LeaderboardEntry> rank(List<playerData> players) {
-        final List<playerData> winners = new ArrayList<>();
-        for (playerData player : players) {
+    public static List<LeaderboardEntry> rank(List<PlayerData> players) {
+        final List<PlayerData> winners = new ArrayList<>();
+        for (PlayerData player : players) {
             if (player.getGameWin() > 0) {
                 winners.add(player);
             }
         }
-        winners.sort(Comparator.comparingInt(playerData::getGameWin).reversed()
-                .thenComparing(playerData::getId, String.CASE_INSENSITIVE_ORDER));
+        winners.sort(Comparator.comparingInt(PlayerData::getGameWin).reversed()
+                .thenComparing(PlayerData::getId, String.CASE_INSENSITIVE_ORDER));
 
         final List<LeaderboardEntry> entries = new ArrayList<>();
         for (int i = 0; i < winners.size(); i++) {
-            final playerData player = winners.get(i);
+            final PlayerData player = winners.get(i);
             entries.add(new LeaderboardEntry(i + 1, player.getId(), player.getGameWin()));
         }
         return entries;
