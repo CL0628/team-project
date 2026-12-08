@@ -11,8 +11,6 @@ import entity.card.NumberCard;
 import interfaceadapter.ViewManagerModel;
 import interfaceadapter.playcard.PlayCardPresenter;
 import org.junit.jupiter.api.Test;
-import usecase.botturns.BotTurnsInputBoundary;
-import usecase.botturns.BotTurnsInteractor;
 import usecase.ingame.CardPlayService;
 import usecase.ingame.InGameSnapshot;
 import usecase.ingame.PlayerSnapshot;
@@ -39,7 +37,7 @@ class InGamePresentationTest {
                 "alice", "alice", List.of(new NumberCard(CardColor.RED, 4)),
                 List.of(new PlayerSnapshot("bot", 3, true)),
                 new NumberCard(CardColor.YELLOW, 1), 41, Direction.CLOCKWISE,
-                true, false, null);
+                true, false, null, "game-1", "uno-1", CardColor.YELLOW);
         final PlayCardOutputData output = new PlayCardOutputData(
                 new NumberCard(CardColor.RED, 4), snapshot.getLocalPlayerHand(), "bot",
                 CardColor.RED, "Card played.", false, null, snapshot);
@@ -97,15 +95,14 @@ class InGamePresentationTest {
 
         final InGameViewModel viewModel = new InGameViewModel();
         CardPlayService cardPlayService = new CardPlayService();
-        BotTurnsInputBoundary botTurns = new BotTurnsInteractor(cardPlayService);
         final PlayCardInteractor interactor = new PlayCardInteractor(gameDataAccess,
-                new PlayCardPresenter(new ViewManagerModel(), viewModel), cardPlayService, botTurns);
+                new PlayCardPresenter(new ViewManagerModel(), viewModel), cardPlayService);
 
         interactor.execute(new PlayCardInputData("Alice", 0, null));
 
         final InGameState state = viewModel.getState();
         assertEquals("Alice", state.getLocalPlayerId());
-        assertEquals("Alice", state.getActivePlayerId());
+        assertEquals("Maya", state.getActivePlayerId());
         assertEquals(List.of(aliceRemainingCard), state.getCurrentPlayerHand());
         assertTrue(state.isDeclareUnoVisible());
         assertSame(alicePlayableCard, state.getTopDiscardCard());
