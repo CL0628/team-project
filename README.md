@@ -7,7 +7,7 @@
 ### Team Members
 - Catherine Li
 - Judy Dai
-- Eric Guan
+- Hejie Guan
 - Yunjie Zhu
 ---
 
