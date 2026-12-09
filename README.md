@@ -1,17 +1,5 @@
 # Team Project
 
-Please keep this up-to-date with information about your project throughout the term.
-
-The readme should include information such as:
-- a summary of what your application is all about
-- a list of the user stories, along with who is responsible for each one
-- information about the API(s) that your project uses
-- screenshots or animations demonstrating current functionality
-
-By keeping this README up-to-date,
-your team will find it easier to prepare for the final presentation
-at the end of the term.
-
 # Project Name: UNO Desktop!
 
 ## Team Information
@@ -96,7 +84,6 @@ Project Description: a digital version of UNO game!
 
 ### 1. LoginUseCase
 
-- **Name:** LoginUseCase
 - **Primary Actor:** User
 - **Precondition:** User account exists.
 - **Trigger:** User opens the app.
@@ -109,17 +96,36 @@ Project Description: a digital version of UNO game!
     - **User does not have an account:** User clicks the sign-up button.
     - **User inputs an incorrect username or password:** System displays a notification, and the user retries logging in.
 
-### 2. LogOut
+### 2. LogOutUseCase
 
-- **Name:** LogOut
+- **Primary Actor** — Player
+- **Precondition** — The player is logged in and is in the game lobby.
+- **Trigger** — The player clicks their username in the lobby to log out.
+- **Main Success Scenario**
+    1. The system clears the current login session.
+    2. The system resets the login form and clears the player-specific information displayed in the lobby, statistics, and game results views.
+    3. The system returns the player to the login screen.
+- **Success Outcome** — The player is logged out and their account and saved statistics are retained.
+- **Extensions** — None.
 
-### 3. SignUp
+### 3. SignUpUseCase
 
-- **Name:** SignUp
+- **Primary Actor** — User
+- **Precondition** — The user is on the login screen.
+- **Trigger** — The user clicks the "Sign Up" link.
+- **Main Success Scenario**
+    1. The system displays the sign-up form.
+    2. The user enters a username, a password, and the same password again, then clicks "Sign Up."
+    3. The system checks that the username and password are present, the username has no leading or trailing whitespace, the passwords match, and the username is available.
+    4. The system creates and saves the account with zero games played.
+    5. The system returns the user to the login screen with their new username filled in.
+- **Success Outcome** — The new account is ready to log in.
+- **Extensions**
+    - **Invalid details or username already taken** — The system displays an error on the sign-up form, and the user can correct the details and try again.
+    - **User chooses to log in instead** — The user clicks "Log in" to return to the login screen without creating an account.
 
-### 4. Play with Bot
+### 4. StartGame
 
-- **Name:** Play with Bot
 - **Primary Actor:** User
 - **Precondition:** The user is on the main menu.
 - **Trigger:** The user selects "Start Game" (or "Play with Bots" if multiplayer is added).
@@ -132,7 +138,6 @@ Project Description: a digital version of UNO game!
 
 ### 5. CompleteGame
 
-- **Name:** CompleteGame
 - **Primary Actor:** None (event-triggered use case)
 - **Preconditions:**
     - A game is currently in progress.
@@ -148,7 +153,6 @@ Project Description: a digital version of UNO game!
 
 ### 6. ViewPlayerStats
 
-- **Name:** ViewPlayerStats
 - **Primary Actor:** Player
 - **Preconditions:**
     - Player account exists.
@@ -165,7 +169,6 @@ Project Description: a digital version of UNO game!
 
 ### 7. Play Card
 
-- **Name:** Play Card
 - **Primary Actor:** User
 - **Precondition:** The user has a playable card.
     - **Playable cards include:**
@@ -200,7 +203,6 @@ Project Description: a digital version of UNO game!
 
 ### 8. Draw Card
 
-- **Name:** Draw Card
 - **Primary Actor:** User
 - **Precondition:** The player has no playable cards, or they wish to draw a card for strategic purposes.
 - **Trigger:** The user clicks the deck.
@@ -211,7 +213,6 @@ Project Description: a digital version of UNO game!
 
 ### 9. Declare UNO
 
-- **Name:** Declare UNO
 - **Primary Actor:** User
 - **Precondition:** The player has only one card left in their hand.
 - **Trigger:** User clicks the UNO button that appears when they have one card left in their hand.
@@ -223,28 +224,40 @@ Project Description: a digital version of UNO game!
     - The game continues.
 - **Success Outcome:** User wins the game.
 
+### 10. BotTurns
+
+- **Primary Actor** — Computer-controlled player
+- **Preconditions**
+    - A game is in progress and the current player is a bot.
+    - No UNO declaration window is open.
+- **Trigger** — The game schedules the bot's turn after a short delay.
+- **Main Success Scenario**
+    1. The system checks the bot's hand for playable cards, taking any pending draw penalty into account.
+    2. The bot plays the first playable card in its hand. For a Wild card, it chooses the colour it has most often in its hand.
+    3. The system applies the card's effects and checks whether the bot won. If the game continues, the system advances the turn. The bot declares UNO automatically if it has one card left.
+    4. The system saves the updated game state and refreshes the table with a message describing the bot's action.
+- **Extensions**
+    - **No playable card** — The bot draws one card or the full pending draw penalty. The system clears the penalty and passes the turn.
+    - **Another bot is next** — The game schedules that bot's turn automatically.
+- **Success Outcome** — The table shows the result of the bot's turn, and play continues with the next player or ends if the bot won.
+
 ---
 
 ## Minimal Viable Product (MVP)
 
 | Team Member | MVP Use Case |
 |-------------|--------------|
-| Catherine | playcard, drawcard, declareUno <br/> Entities: Hand, Card|
-| Judy | signup, logout, login <br/> Entities: DiscardPile, Deck |
-| Eric | viewplayerstats, completegame <br/> Entities: Game, GameSettings|
-| Yunjie Zhu   | playwithbot (start with main menu) <br/> Entities: Player, BotPlayer|
-
-SignUp, Logout, Login
-Entities: DiscardPile, Deck
-
-
+| Catherine | playcard, startGame <br/> Entities: Card, Deck|
+| Judy | signup, login, leaderboard <br/> Entities:  |
+| Eric | viewplayerstats, completegame, logout <br/> Entities: Game, GameSettings|
+| Yunjie Zhu   | botturns, declareUno, drawCard <br/> Entities: Player, BotPlayer|
 
 ---
 
 ## Entities
 
 ### Card
-![card.png](src/images/uml-diagrams/card.png)
+![card.png](diagrams/card.png)
 
 Represents an individual UNO card and serves as the abstract base entity for all card types.
 
@@ -254,7 +267,7 @@ Represents an individual UNO card and serves as the abstract base entity for all
   - WildDrawFourCard extends WildCard.
 
 ### Deck
-![deck.png](src/images/uml-diagrams/deck.png)
+![deck.png](diagrams/deck.png)
 
 Represents the draw pile of cards.# Deck Class
 - **Purpose:** Manages the UNO deck and card availability.
@@ -266,7 +279,7 @@ Represents the draw pile of cards.# Deck Class
 
 ### Player
 
-![player.png](src/images/uml-diagrams/player.png)
+![player.png](diagrams/player.png)
 
 Represents an individual UNO player.
 
@@ -286,7 +299,7 @@ Extends `Player` and represents a bot player.
 
 ### Game
 
-![game.png](src/images/uml-diagrams/game.png)
+![game.png](diagrams/game.png)
 
 Represents a single UNO game and manages its current state, including players, card piles, turn order, direction, and active colour.
 
@@ -320,7 +333,7 @@ Represents a single UNO game and manages its current state, including players, c
 
 ### GameSettings
 
-![gameSetting.png](src/images/uml-diagrams/gameSetting.png)
+![gameSetting.png](diagrams/gameSetting.png)
 
 Represents the configuration of a UNO game, used to initialize a new game.
 
@@ -339,30 +352,41 @@ Represents the configuration of a UNO game, used to initialize a new game.
 
 ## API Usage
 
-**API Name: TrophyAPI**
+UNO Desktop uses the LootLocker Game API for a shared wins leaderboard. When the online leaderboard is configured and a player opens it, the app submits their saved win total if it is greater than zero, then loads the top nine entries and the signed-in player's rank. LootLocker guest sessions identify leaderboard players by username. UNO Desktop account credentials and game statistics are stored locally in `players.csv`.
 
-**Documentation:** https://docs.trophy.so/getting-started/introduction
+Guest sessions, score submission, and rank lookups are documented in the [LootLocker Game API reference](https://ref.lootlocker.com/game-api/).
 
-**How it is used in the program:** leaderboard, achievements
+### Enable the online leaderboard
 
----
+1. In the LootLocker Web Console, create a Player Leaderboard with the key `uno_leaderboard`. Sort scores in descending order and allow score submissions from the Game API. [LootLocker leaderboard setup](https://docs.lootlocker.com/game-systems/leaderboards/how-to/configure-leaderboard-in-web-console/)
+2. Set `LOOTLOCKER_GAME_KEY` in the app's environment or create `lootlocker.properties` in the app's working directory with `game_key=YOUR_LOOTLOCKER_GAME_KEY`. The environment variable takes precedence.
 
-## Design Diagrams
-
-### UML Class Diagram
-
-![card.png](src/images/uml-diagrams/card.png)
-
-### Sequence Diagrams
+If neither setting supplies a game key, the app ranks the accounts in `players.csv` locally.
 
 ---
 
 ## How to Run
 
-[Instructions for running the program.]
+Install JDK 11 or newer and Maven. From the project root, run the following command to open UNO Desktop.
 
----
+```sh
+mvn compile exec:java -Dexec.mainClass=Main
+```
 
-## Notes
+Sign up or log in, then select **Start Game** in the lobby to play against bots.
 
-[Any additional project information.]
+### Screenshots
+
+![Login and sign-up screen](diagrams/loginSignupView.png)
+
+![Game lobby](diagrams/lobbyView.png)
+
+![Game setup screen](diagrams/startgameView.png)
+
+![UNO game in progress](diagrams/ingameView.png)
+
+![Game results screen](diagrams/gameCompleteView.png)
+
+![Player statistics screen](diagrams/playerstatsview.png)
+
+![Wins leaderboard](diagrams/leaderboardView.png)

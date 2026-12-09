@@ -4,7 +4,7 @@ import dataaccess.FilePlayerDataAccessObject;
 import dataaccess.HttpTransport;
 import dataaccess.LocalLeaderboardDataAccessObject;
 import dataaccess.LootLockerLeaderboardDataAccessObject;
-import entity.playerData;
+import entity.PlayerData;
 import interfaceadapter.leaderboard.LeaderboardController;
 import interfaceadapter.leaderboard.LeaderboardPresenter;
 import interfaceadapter.leaderboard.LeaderboardState;
@@ -132,7 +132,7 @@ class LeaderboardIntegrationTest {
   void lootLockerScoreIsReplacedNotAddedWhenOpenedAgain(@TempDir Path dir) {
     final FakeLootLockerServer server = new FakeLootLockerServer();
     final FilePlayerDataAccessObject players = playersFile(dir);
-    final playerData judy = addPlayer(players, "judy", 2);
+    final PlayerData judy = addPlayer(players, "judy", 2);
     players.setCurrentPlayerId("judy");
     final LootLockerLeaderboardDataAccessObject lootLocker =
         new LootLockerLeaderboardDataAccessObject(server, "game-key", "wins");
@@ -171,8 +171,8 @@ class LeaderboardIntegrationTest {
     return new FilePlayerDataAccessObject(dir.resolve("players.csv").toString());
   }
 
-  private static playerData addPlayer(FilePlayerDataAccessObject players, String id, int wins) {
-    final playerData player = new playerData(id, "pw");
+  private static PlayerData addPlayer(FilePlayerDataAccessObject players, String id, int wins) {
+    final PlayerData player = new PlayerData(id, "pw");
     player.setGameWin(wins);
     player.setGamesPlayed(wins);
     players.save(player);

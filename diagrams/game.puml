@@ -3,21 +3,21 @@
 package entity {
     class Game {
         - gameId: String {readOnly}
-        - settings: gameSetting {readOnly}
+        - settings: GameSetting {readOnly}
         - players: List<Player> {readOnly}
-        - drawPile: Deck {readOnly}
-        - discardPile: List<Card> {readOnly}
+        - cardPileManager: CardPileManager {readOnly}
+        - turnManager: TurnManager {readOnly}
 
-        - currentPlayerIndex: int
-        - direction: Direction
         - currentColor: CardColor
         - winnerId: String
-        - skipPending: boolean
+        - pendingUnoPlayer: Player
+        - unoWindowId: String
+        - pendingDrawCount: int = 0
 
-        + Game(settings: gameSetting, players: List<Player>, drawPile: Deck, firstDiscard: Card, initialColor: CardColor)
+        + Game(settings: GameSetting, players: List<Player>, drawPile: Deck, firstDiscard: Card, initialColor: CardColor)
 
         + getGameId(): String
-        + getSettings(): gameSetting
+        + getSettings(): GameSetting
         + getPlayers(): List<Player>
         + getDrawPile(): Deck
         + getDiscardPile(): List<Card>
@@ -25,12 +25,17 @@ package entity {
         + getDirection(): Direction
         + getCurrentColor(): CardColor
         + getCurrentPlayer(): Player
+        + getNextPlayer(): Player
         + getTopDiscard(): Card
 
         + advanceTurn(): void
         + checkForWinner(): void
         + isFinished(): boolean
         + getWinnerId(): String
+        + getPendingDrawCount(): int
+        + stackDrawFour(): void
+        + stackDrawTwo(): void
+        + clearPendingDraw(): void
         + skipNextPlayer(): void
         + reverseDirection(): void
         + changeColor(newColor: CardColor): void
@@ -38,6 +43,12 @@ package entity {
         + canPlayCard(card: Card): boolean
         + drawCardsForCurrentPlayer(count: int): void
         + drawCardsForNextPlayer(count: int): void
+
+        + openUnoWindow(player: Player): void
+        + getPendingUnoPlayer(): Player
+        + getUnoWindowId(): String
+        + closeUnoWindow(): void
+        + applyPendingUnoPenalty(): boolean
     }
 }
 

@@ -1,6 +1,9 @@
-package interfaceadapter.leaderboard;
+package interfaceadapterTests;
 
 import entity.LeaderboardEntry;
+import interfaceadapter.leaderboard.LeaderboardPresenter;
+import interfaceadapter.leaderboard.LeaderboardState;
+import interfaceadapter.leaderboard.LeaderboardViewModel;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,7 +40,7 @@ class LeaderboardPresenterTest {
     assertTrue(state.getPodium().isEmpty());
     assertTrue(state.getRows().isEmpty());
     assertNull(state.getYouRow());
-    assertEquals(LeaderboardPresenter.LOADING_MESSAGE, state.getMessage());
+    assertEquals("Loading…", state.getMessage());
     assertEquals(1, stateChanges);
   }
 
@@ -101,7 +104,7 @@ class LeaderboardPresenterTest {
     final LeaderboardEntry me = new LeaderboardEntry(0, "newbie", 0);
     presenter.prepareSuccessView(output(me, false, entry(1, "ab", 3)));
 
-    assertEquals(LeaderboardPresenter.UNRANKED, viewModel.getState().getYouRow().getRankText());
+    assertEquals("–", viewModel.getState().getYouRow().getRankText());
     assertEquals("0", viewModel.getState().getYouRow().getWinsText());
   }
 
@@ -110,7 +113,7 @@ class LeaderboardPresenterTest {
     presenter.prepareSuccessView(output(null, false));
 
     final LeaderboardState state = viewModel.getState();
-    assertEquals(LeaderboardPresenter.EMPTY_MESSAGE, state.getMessage());
+    assertEquals("No wins yet. Be the first!", state.getMessage());
     assertTrue(state.getPodium().isEmpty());
     assertTrue(state.getRows().isEmpty());
   }
@@ -130,15 +133,22 @@ class LeaderboardPresenterTest {
 
   @Test
   void winsTextUsesSingularForOneWin() {
-    assertEquals("1 win", LeaderboardPresenter.winsText(1));
-    assertEquals("0 wins", LeaderboardPresenter.winsText(0));
-    assertEquals("2 wins", LeaderboardPresenter.winsText(2));
+    presenter.prepareSuccessView(output(null, false,
+        entry(1, "ab", 2), entry(2, "a", 1), entry(3, "x", 0)));
+
+    final List<LeaderboardState.PodiumSlot> podium = viewModel.getState().getPodium();
+    assertEquals("2 wins", podium.get(0).getWinsText());
+    assertEquals("1 win", podium.get(1).getWinsText());
+    assertEquals("0 wins", podium.get(2).getWinsText());
   }
 
   @Test
   void rankTextFormatsRankedAndUnrankedEntries() {
-    assertEquals("#1", LeaderboardPresenter.rankText(entry(1, "ab", 3)));
-    assertEquals("–", LeaderboardPresenter.rankText(new LeaderboardEntry(0, "x", 0)));
+    presenter.prepareSuccessView(output(entry(1, "ab", 3), false));
+    assertEquals("#1", viewModel.getState().getYouRow().getRankText());
+
+    presenter.prepareSuccessView(output(new LeaderboardEntry(0, "x", 0), false));
+    assertEquals("–", viewModel.getState().getYouRow().getRankText());
   }
 
   @Test

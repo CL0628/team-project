@@ -58,7 +58,7 @@ class LeaderboardRankingTest {
 
   @Test
   void rankingDoesNotChangeTheInputList() {
-    final List<playerData> input = new ArrayList<>(List.of(player("low", 1), player("high", 5)));
+    final List<PlayerData> input = new ArrayList<>(List.of(player("low", 1), player("high", 5)));
 
     LeaderboardRanking.rank(input);
 
@@ -88,8 +88,8 @@ class LeaderboardRankingTest {
     assertThrows(IllegalArgumentException.class, () -> new LeaderboardEntry(1, "  ", 0));
   }
 
-  private static playerData player(String id, int wins) {
-    final playerData player = new playerData(id, "pw");
+  private static PlayerData player(String id, int wins) {
+    final PlayerData player = new PlayerData(id, "pw");
     player.setGameWin(wins);
     return player;
   }

@@ -1,7 +1,7 @@
 package dataaccess;
 
 import entity.LeaderboardEntry;
-import entity.playerData;
+import entity.PlayerData;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class LocalLeaderboardDataAccessObjectTest {
 
-  private final List<playerData> players = new ArrayList<>();
+  private final List<PlayerData> players = new ArrayList<>();
   private final LocalLeaderboardDataAccessObject dao =
       new LocalLeaderboardDataAccessObject(() -> new ArrayList<>(players));
 
@@ -64,7 +64,7 @@ class LocalLeaderboardDataAccessObjectTest {
 
   @Test
   void latestWinsAreUsedEveryTime() throws LeaderboardDataAccessException {
-    final playerData lica = player("lica", 1);
+    final PlayerData lica = player("lica", 1);
     players.add(player("ab", 3));
     players.add(lica);
     assertEquals(2, dao.getEntryForPlayer("lica").getRank());
@@ -96,8 +96,8 @@ class LocalLeaderboardDataAccessObjectTest {
     assertThrows(LeaderboardDataAccessException.class, () -> broken.getEntryForPlayer("ab"));
   }
 
-  private static playerData player(String id, int wins) {
-    final playerData player = new playerData(id, "pw");
+  private static PlayerData player(String id, int wins) {
+    final PlayerData player = new PlayerData(id, "pw");
     player.setGameWin(wins);
     return player;
   }

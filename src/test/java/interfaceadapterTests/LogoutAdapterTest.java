@@ -1,10 +1,12 @@
-package interfaceadapter.logout;
+package interfaceadapterTests;
 
 import interfaceadapter.ViewManagerModel;
 import interfaceadapter.completegame.CompleteGameState;
 import interfaceadapter.completegame.CompleteGameViewModel;
 import interfaceadapter.lobby.LobbyViewModel;
 import interfaceadapter.login.LoginViewModel;
+import interfaceadapter.logout.LogoutController;
+import interfaceadapter.logout.LogoutPresenter;
 import interfaceadapter.viewplayerstats.ViewPlayerStatsState;
 import interfaceadapter.viewplayerstats.ViewPlayerStatsViewModel;
 import org.junit.jupiter.api.BeforeEach;

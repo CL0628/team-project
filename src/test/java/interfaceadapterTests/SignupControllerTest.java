@@ -1,5 +1,6 @@
-package interfaceadapter.signup;
+package interfaceadapterTests;
 
+import interfaceadapter.signup.SignupController;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

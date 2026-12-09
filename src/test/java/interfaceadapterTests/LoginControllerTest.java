@@ -1,5 +1,6 @@
-package interfaceadapter.login;
+package interfaceadapterTests;
 
+import interfaceadapter.login.LoginController;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

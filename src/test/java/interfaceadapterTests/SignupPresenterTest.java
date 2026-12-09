@@ -1,8 +1,11 @@
-package interfaceadapter.signup;
+package interfaceadapterTests;
 
 import interfaceadapter.ViewManagerModel;
 import interfaceadapter.login.LoginState;
 import interfaceadapter.login.LoginViewModel;
+import interfaceadapter.signup.SignupPresenter;
+import interfaceadapter.signup.SignupState;
+import interfaceadapter.signup.SignupViewModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import usecase.signup.SignupOutputData;

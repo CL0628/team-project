@@ -1,7 +1,7 @@
 package interactorUnitTests;
 
 import entity.PlayerDataFactory;
-import entity.playerData;
+import entity.PlayerData;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -36,7 +36,7 @@ class SignupInteractorTest {
     assertEquals("alice", presenter.successData.getUsername());
     assertNull(presenter.failMessage);
 
-    final playerData saved = dao.players.get("alice");
+    final PlayerData saved = dao.players.get("alice");
     assertNotNull(saved);
     assertEquals("alice", saved.getId());
     assertEquals("secret", saved.getPassword());
@@ -101,7 +101,7 @@ class SignupInteractorTest {
 
   @Test
   void takenUsernameFailsAndKeepsOriginalAccount() {
-    final playerData original = new playerData("alice", "original");
+    final PlayerData original = new PlayerData("alice", "original");
     dao.players.put("alice", original);
 
     interactor.execute(new SignupInputData("alice", "other", "other"));
@@ -112,7 +112,7 @@ class SignupInteractorTest {
 
   @Test
   void usernameCheckIsCaseSensitive() {
-    dao.players.put("alice", new playerData("alice", "original"));
+    dao.players.put("alice", new PlayerData("alice", "original"));
 
     interactor.execute(new SignupInputData("Alice", "secret", "secret"));
 
@@ -141,7 +141,7 @@ class SignupInteractorTest {
   }
 
   private static final class InMemorySignupDataAccess implements SignupDataAccessInterface {
-    private final Map<String, playerData> players = new HashMap<>();
+    private final Map<String, PlayerData> players = new HashMap<>();
     private int saveCount;
     private boolean existsCalled;
 
@@ -152,7 +152,7 @@ class SignupInteractorTest {
     }
 
     @Override
-    public void save(playerData player) {
+    public void save(PlayerData player) {
       saveCount++;
       players.put(player.getId(), player);
     }

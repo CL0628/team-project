@@ -1,6 +1,6 @@
 package interactorUnitTests;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -27,7 +27,7 @@ class LoginInteractorTest {
 
   @Test
   void correctCredentialsLogInAndSetCurrentPlayer() {
-    dao.players.put("alice", new playerData("alice", "secret"));
+    dao.players.put("alice", new PlayerData("alice", "secret"));
 
     interactor.execute(new LoginInputData("alice", "secret"));
 
@@ -69,7 +69,7 @@ class LoginInteractorTest {
 
   @Test
   void wrongPasswordFails() {
-    dao.players.put("alice", new playerData("alice", "secret"));
+    dao.players.put("alice", new PlayerData("alice", "secret"));
 
     interactor.execute(new LoginInputData("alice", "wrong"));
 
@@ -78,7 +78,7 @@ class LoginInteractorTest {
 
   @Test
   void passwordCheckIsCaseSensitive() {
-    dao.players.put("alice", new playerData("alice", "secret"));
+    dao.players.put("alice", new PlayerData("alice", "secret"));
 
     interactor.execute(new LoginInputData("alice", "SECRET"));
 
@@ -87,7 +87,7 @@ class LoginInteractorTest {
 
   @Test
   void usernameLookupIsCaseSensitive() {
-    dao.players.put("alice", new playerData("alice", "secret"));
+    dao.players.put("alice", new PlayerData("alice", "secret"));
 
     interactor.execute(new LoginInputData("Alice", "secret"));
 
@@ -96,7 +96,7 @@ class LoginInteractorTest {
 
   @Test
   void failedLoginKeepsPreviouslyLoggedInPlayer() {
-    dao.players.put("alice", new playerData("alice", "secret"));
+    dao.players.put("alice", new PlayerData("alice", "secret"));
     dao.currentPlayerId = "someone-else";
 
     interactor.execute(new LoginInputData("alice", "wrong"));
@@ -119,7 +119,7 @@ class LoginInteractorTest {
   }
 
   private static final class InMemoryLoginDataAccess implements LoginDataAccessInterface {
-    private final Map<String, playerData> players = new HashMap<>();
+    private final Map<String, PlayerData> players = new HashMap<>();
     private String currentPlayerId;
     private int setCurrentCount;
 
@@ -129,7 +129,7 @@ class LoginInteractorTest {
     }
 
     @Override
-    public playerData getPlayerData(String username) {
+    public PlayerData getPlayerData(String username) {
       return players.get(username);
     }
 

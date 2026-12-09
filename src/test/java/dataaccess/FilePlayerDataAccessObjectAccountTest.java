@@ -1,6 +1,6 @@
 package dataaccess;
 
-import entity.playerData;
+import entity.PlayerData;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -49,7 +49,7 @@ class FilePlayerDataAccessObjectAccountTest {
     final FilePlayerDataAccessObject dao = new FilePlayerDataAccessObject(file);
 
     assertFalse(dao.existsById("alice"));
-    dao.save(new playerData("alice", "secret"));
+    dao.save(new PlayerData("alice", "secret"));
     assertTrue(dao.existsById("alice"));
 
     final FilePlayerDataAccessObject reopened = new FilePlayerDataAccessObject(file);
@@ -62,9 +62,9 @@ class FilePlayerDataAccessObjectAccountTest {
     final String file = dir.resolve("players.csv").toString();
     final FilePlayerDataAccessObject dao = new FilePlayerDataAccessObject(file);
 
-    dao.save(new playerData("Yunjie Zhu", "a,b,c %20 é"));
+    dao.save(new PlayerData("Yunjie Zhu", "a,b,c %20 é"));
 
-    final playerData loaded = new FilePlayerDataAccessObject(file).getPlayerData("Yunjie Zhu");
+    final PlayerData loaded = new FilePlayerDataAccessObject(file).getPlayerData("Yunjie Zhu");
     assertEquals("Yunjie Zhu", loaded.getId());
     assertEquals("a,b,c %20 é", loaded.getPassword());
   }
@@ -80,10 +80,10 @@ class FilePlayerDataAccessObjectAccountTest {
   void getAllPlayersKeepsSaveOrderAndReturnsACopy(@TempDir Path dir) {
     final FilePlayerDataAccessObject dao =
         new FilePlayerDataAccessObject(dir.resolve("players.csv").toString());
-    dao.save(new playerData("b", "pw"));
-    dao.save(new playerData("a", "pw"));
+    dao.save(new PlayerData("b", "pw"));
+    dao.save(new PlayerData("a", "pw"));
 
-    final List<playerData> all = dao.getAllPlayers();
+    final List<PlayerData> all = dao.getAllPlayers();
     assertEquals("b", all.get(0).getId());
     assertEquals("a", all.get(1).getId());
 
@@ -107,7 +107,7 @@ class FilePlayerDataAccessObjectAccountTest {
   void sessionIsNotSavedToTheFile(@TempDir Path dir) {
     final String file = dir.resolve("players.csv").toString();
     final FilePlayerDataAccessObject dao = new FilePlayerDataAccessObject(file);
-    dao.save(new playerData("alice", "secret"));
+    dao.save(new PlayerData("alice", "secret"));
     dao.setCurrentPlayerId("alice");
 
     assertNull(new FilePlayerDataAccessObject(file).getCurrentPlayerId());
@@ -131,7 +131,7 @@ class FilePlayerDataAccessObjectAccountTest {
     Files.write(file, List.of(HEADER + ",achievements", "alice,secret,3,1,2,first_win"),
         StandardCharsets.UTF_8);
 
-    final playerData alice = new FilePlayerDataAccessObject(file.toString()).getPlayerData("alice");
+    final PlayerData alice = new FilePlayerDataAccessObject(file.toString()).getPlayerData("alice");
 
     assertEquals(3, alice.getGamesPlayed());
     assertEquals(1, alice.getGameWin());
@@ -145,7 +145,7 @@ class FilePlayerDataAccessObjectAccountTest {
         StandardCharsets.UTF_8);
     final FilePlayerDataAccessObject dao = new FilePlayerDataAccessObject(file.toString());
 
-    dao.save(new playerData("bob", "pw"));
+    dao.save(new PlayerData("bob", "pw"));
 
     final List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
     assertEquals(HEADER, lines.get(0));

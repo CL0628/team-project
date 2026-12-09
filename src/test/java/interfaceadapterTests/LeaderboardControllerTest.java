@@ -1,5 +1,6 @@
-package interfaceadapter.leaderboard;
+package interfaceadapterTests;
 
+import interfaceadapter.leaderboard.LeaderboardController;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;

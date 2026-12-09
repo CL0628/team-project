@@ -13,7 +13,7 @@ class PlayerDataTest {
 
   @Test
   void newPlayerHasCredentialsAndZeroStats() {
-    final playerData player = new playerData("alice", "secret");
+    final PlayerData player = new PlayerData("alice", "secret");
 
     assertEquals("alice", player.getId());
     assertEquals("secret", player.getPassword());
@@ -24,21 +24,21 @@ class PlayerDataTest {
 
   @Test
   void emptyIdIsRejected() {
-    assertThrows(IllegalArgumentException.class, () -> new playerData(null, "secret"));
-    assertThrows(IllegalArgumentException.class, () -> new playerData("", "secret"));
-    assertThrows(IllegalArgumentException.class, () -> new playerData("   ", "secret"));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData(null, "secret"));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData("", "secret"));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData("   ", "secret"));
   }
 
   @Test
   void emptyPasswordIsRejected() {
-    assertThrows(IllegalArgumentException.class, () -> new playerData("alice", null));
-    assertThrows(IllegalArgumentException.class, () -> new playerData("alice", ""));
-    assertThrows(IllegalArgumentException.class, () -> new playerData("alice", "   "));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData("alice", null));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData("alice", ""));
+    assertThrows(IllegalArgumentException.class, () -> new PlayerData("alice", "   "));
   }
 
   @Test
   void settingAnEmptyIdOrPasswordLaterIsRejectedAndKeepsOldValue() {
-    final playerData player = new playerData("alice", "secret");
+    final PlayerData player = new PlayerData("alice", "secret");
 
     assertThrows(IllegalArgumentException.class, () -> player.setId(" "));
     assertThrows(IllegalArgumentException.class, () -> player.setPassword(""));
@@ -49,7 +49,7 @@ class PlayerDataTest {
 
   @Test
   void statsCanBeUpdated() {
-    final playerData player = new playerData("alice", "secret");
+    final PlayerData player = new PlayerData("alice", "secret");
     player.setGamesPlayed(10);
     player.setGameWin(4);
     player.setUnoCallsMade(7);
@@ -61,7 +61,7 @@ class PlayerDataTest {
 
   @Test
   void winRateIsWinsDividedByGamesPlayed() {
-    final playerData player = new playerData("alice", "secret");
+    final PlayerData player = new PlayerData("alice", "secret");
     player.setGamesPlayed(8);
     player.setGameWin(2);
 
@@ -70,10 +70,10 @@ class PlayerDataTest {
 
   @Test
   void snapshotRestoresGamesPlayedAndWins() {
-    final playerData player = new playerData("alice", "secret");
+    final PlayerData player = new PlayerData("alice", "secret");
     player.setGamesPlayed(5);
     player.setGameWin(2);
-    final playerData.StatsMemento snapshot = player.saveStatsSnapshot();
+    final PlayerData.StatsMemento snapshot = player.saveStatsSnapshot();
 
     player.setGamesPlayed(6);
     player.setGameWin(3);
@@ -87,8 +87,8 @@ class PlayerDataTest {
   void factoryCreatesSeparatePlayersWithGivenCredentials() {
     final PlayerDataFactory factory = new PlayerDataFactory();
 
-    final playerData first = factory.create("alice", "secret");
-    final playerData second = factory.create("alice", "secret");
+    final PlayerData first = factory.create("alice", "secret");
+    final PlayerData second = factory.create("alice", "secret");
 
     assertEquals("alice", first.getId());
     assertEquals("secret", first.getPassword());

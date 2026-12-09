@@ -1,7 +1,7 @@
 package interactorUnitTests;
 
 import entity.LeaderboardEntry;
-import entity.playerData;
+import entity.PlayerData;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -32,7 +32,7 @@ class LeaderboardInteractorTest {
   private static final String LOAD_FAILED = "Couldn't load the leaderboard. Try again later.";
 
   private final FakeLeaderboard leaderboard = new FakeLeaderboard();
-  private final Map<String, playerData> savedPlayers = new HashMap<>();
+  private final Map<String, PlayerData> savedPlayers = new HashMap<>();
   private final LeaderboardPlayerDataAccessInterface players = savedPlayers::get;
   private String currentPlayerId;
   private final LeaderboardSessionInterface session = () -> currentPlayerId;
@@ -238,7 +238,7 @@ class LeaderboardInteractorTest {
   }
 
   private void login(String id, int wins) {
-    final playerData player = new playerData(id, "pw");
+    final PlayerData player = new PlayerData(id, "pw");
     player.setGameWin(wins);
     savedPlayers.put(id, player);
     currentPlayerId = id;

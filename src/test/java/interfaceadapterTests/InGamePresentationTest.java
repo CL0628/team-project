@@ -1,15 +1,19 @@
-package interfaceadapter.ingame;
+package interfaceadapterTests;
 
 import dataaccess.InMemoryGameDataAccessObject;
 import entity.Deck;
 import entity.Direction;
 import entity.Game;
-import entity.Player;
 import entity.GameSetting;
+import entity.Player;
 import entity.card.CardColor;
 import entity.card.NumberCard;
 import interfaceadapter.ViewManagerModel;
+import interfaceadapter.ingame.InGameState;
+import interfaceadapter.ingame.InGameViewModel;
 import interfaceadapter.playcard.PlayCardPresenter;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import usecase.ingame.CardPlayService;
 import usecase.ingame.InGameSnapshot;
@@ -17,9 +21,6 @@ import usecase.ingame.PlayerSnapshot;
 import usecase.playcard.PlayCardInputData;
 import usecase.playcard.PlayCardInteractor;
 import usecase.playcard.PlayCardOutputData;
-
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
